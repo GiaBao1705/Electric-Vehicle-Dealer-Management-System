@@ -147,8 +147,9 @@ java -jar build\libs\api-1.0.0-SNAPSHOT.jar
 
 There is no docker-compose file in this repository for the API service. Use the commands below to run DB + API in Docker.
 
-- docker compose -f '.docker/compose.local.yaml' --profile local up -d --build
-
+```cmd
+ docker compose -f '.docker/compose.local.yaml' --profile local up -d --build
+```
 1) Create a network (optional but recommended)
 
 ```cmd

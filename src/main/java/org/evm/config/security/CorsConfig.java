@@ -25,11 +25,10 @@ public class CorsConfig {
             @SuppressWarnings("null")
             public void addCorsMappings(@NotNull CorsRegistry registry) {
                 registry.addMapping("/**")
-                        .allowedOrigins(getCorsAllowed())
-                        .allowedMethods("*")
+                        .allowedOriginPatterns(getCorsAllowed())
+                        .allowedMethods("GET", "HEAD", "POST", "PUT", "DELETE", "OPTIONS", "PATCH")
                         .allowCredentials(true)
                         .allowedHeaders("*")
-                        .allowedMethods("GET", "HEAD", "POST", "PUT", "DELETE", "OPTIONS", "PATCH")
                         .exposedHeaders("*");
             }
         };
@@ -38,7 +37,8 @@ public class CorsConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
-        configuration.setAllowedOrigins(Arrays.asList(getCorsAllowed()));
+        // Use patterns to support wildcard entries (e.g., "*") while allowCredentials(true)
+        configuration.setAllowedOriginPatterns(Arrays.asList(getCorsAllowed()));
         configuration.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "HEAD", "PATCH", "OPTIONS"));
         configuration.setAllowedHeaders(Arrays.asList(
                 "Accept",
@@ -52,7 +52,9 @@ public class CorsConfig {
                 "x-device-fingerprint",
                 "x-device-name",
                 "x-ip-address",
-                "x-location"));
+                "x-location",
+                "x-xsrf-token"
+        ));
         configuration.setAllowCredentials(true);
         configuration.setExposedHeaders(Arrays.asList(
                 "Accept",
@@ -66,7 +68,8 @@ public class CorsConfig {
                 "x-device-fingerprint",
                 "x-device-name",
                 "x-ip-address",
-                "x-location"));
+                "x-location"
+        ));
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/**", configuration);
         return source;
@@ -75,7 +78,7 @@ public class CorsConfig {
     private String[] getCorsAllowed() {
         List<String> corsAllowOrigins = new ArrayList<>();
         corsAllowOrigins.add("http://localhost:3000");
-        var origin = hostConfig.getOriginAllows().split(",");
+        var origin = hostConfig.getOriginAllows() != null ? hostConfig.getOriginAllows().split(",") : new String[0];
         if (origin.length > 0) {
             corsAllowOrigins.addAll(Arrays.asList(origin));
         }

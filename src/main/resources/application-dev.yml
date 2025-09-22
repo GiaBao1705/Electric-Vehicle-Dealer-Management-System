@@ -44,12 +44,12 @@ security:
                 key: ${JWT_REFRESH_KEY}
                 max-age: ${JWT_REFRESH_EX:8000}
     host:
-        origin-allows: ${ORIGIN_ALLOWS:}
-        base-host: ${BASE_HOST:}
+        origin-allows: ${ORIGIN_ALLOWS:*}
+        base-host: ${BASE_HOST:localhost:8080}
         front-end: ${FRONTEND_URL:http://localhost:3000}
         swagger-context-path: ${SWAGGER_CONTEXT_PATH:/api/v1}
         develop-mode: ${DEVELOP_MODE:true}
-        swagger-host: ${SWAGGER_HOST:}
+        swagger-host: ${SWAGGER_HOST:localhost:8080}
 
 management:
     endpoints:
