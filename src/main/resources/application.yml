@@ -1,0 +1,6 @@
+spring:
+  application:
+    name: APIServer
+  ## applied application-dev config
+  profiles:
+    active: dev

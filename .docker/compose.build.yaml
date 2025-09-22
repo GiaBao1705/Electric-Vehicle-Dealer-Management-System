@@ -1,0 +1,22 @@
+services:
+    api-services:
+        image: ${REGISTRY}/api-service:latest
+        build:
+            context: ..
+            dockerfile: Dockerfile
+            tags:
+                - ${REGISTRY}/api-service:${TAG}
+        profiles:
+            - backend
+            - build
+            - api
+
+    api-docs:
+        image: ${REGISTRY}/evm-api-docs:latest
+        build:
+            context: ../api-docs
+            dockerfile: ./Dockerfile
+        profiles:
+            - backend
+            - build
+            - docs

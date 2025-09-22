@@ -1,0 +1,69 @@
+services:
+    database-services:
+        container_name: database_local_service
+        image: postgres:latest
+        restart: always
+        environment:
+            POSTGRES_DB: ${DB_NAME:-evm_db}
+            POSTGRES_USER: ${DB_USERNAME:-postgres}
+            POSTGRES_PASSWORD: ${DB_PASSWORD:-12345}
+        networks:
+            - evm-local-networks
+        profiles:
+            - database
+            - local
+            - storage
+
+    evm-api:
+        container_name: evm-local-api-server
+        image: evm-api:latest
+        restart: always
+        build:
+            context: ..
+            dockerfile: Dockerfile
+        networks:
+            - evm-local-networks
+        environment:
+            SPRING_PROFILES_ACTIVE: dev
+            DB_HOST: database-services
+            DB_PORT: 5432
+            DB_NAME: ${DB_NAME:-evm_db}
+            DB_USERNAME: ${DB_USERNAME:-postgres}
+            DB_PASSWORD: ${DB_PASSWORD:-12345}
+            CONTEXT_PATH: /api/v1
+            PORT: 8080
+            JWT_ACCESS_KEY: ${JWT_ACCESS_KEY:-default-access-key}
+            JWT_REFRESH_KEY: ${JWT_REFRESH_KEY:-default-refresh-key}
+            JWT_2FA_KEY: ${JWT_2FA_KEY:-default-2fa-key}
+            JWT_ACCESS_EX: 3000
+            JWT_REFRESH_EX: 8000
+            JWT_2FA_EX: 3000
+            ORIGIN_ALLOWS: ${ORIGIN_ALLOWS:-*}
+            BASE_HOST: ${BASE_HOST:-localhost}
+            FRONTEND_URL: ${FRONTEND_URL:-http://localhost:3000}
+        ports:
+            - "8080:8080"
+        profiles:
+            - backend
+            - local
+            - main
+        depends_on:
+            - database-services
+
+#  api-docs:
+#    container_name: api_docs
+#    image: api-docs:latest
+#    build:
+#      context: ../api-docs
+#      dockerfile: Dockerfile
+#    restart: always
+#    networks:
+#      - evm-local-networks
+#    profiles:
+#      - backend
+#      - local
+#      - docs
+
+networks:
+    evm-local-networks:
+        name: evm-local-networks

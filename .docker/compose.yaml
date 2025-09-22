@@ -1,0 +1,53 @@
+services:
+    evm-api:
+        container_name: api-server
+        image: evm-api
+        restart: always
+        networks:
+            - evm-network
+        environment:
+            SPRING_PROFILES_ACTIVE: docker
+            DB_PORT: 5432
+            DB_HOST: evm_db
+            DB_NAME: ${DB_NAME}
+            DB_USERNAME: ${DB_USERNAME}
+            DB_PASSWORD: ${DB_PASSWORD}
+            PORT: 8080
+            JWT_ACCESS_KEY: ${JWT_ACCESS_KEY}
+            JWT_REFRESH_KEY: ${JWT_REFRESH_KEY}
+            JWT_2FA_KEY: ${JWT_2FA_KEY}
+            JWT_ACCESS_EX: ${JWT_ACCESS_EX:-3000}
+            JWT_REFRESH_EX: ${JWT_REFRESH_EX:-30000}
+        build:
+            context: ..
+            dockerfile: Dockerfile
+
+        ports:
+            - "0:8080"
+        depends_on:
+            evm_db:
+                condition: service_healthy
+    evm_db:
+        container_name: evm-postgres
+        image: postgres:17.6
+        environment:
+            POSTGRES_DB: evm_db
+            POSTGRES_USER: postgres
+            POSTGRES_PASSWORD: 12345
+        ports:
+            - "5431:5432"
+        healthcheck:
+            test: ["CMD-SHELL", "pg_isready -U postgres"]
+            interval: 5s
+            timeout: 5s
+            retries: 10
+        volumes:
+            - pgdata:/var/lib/postgresql/data
+
+volumes:
+    pgdata:
+
+networks:
+    evm-network:
+        name: evm-network
+        external: true
