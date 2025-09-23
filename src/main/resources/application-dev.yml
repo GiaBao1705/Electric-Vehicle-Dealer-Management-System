@@ -68,6 +68,7 @@ springdoc:
         tags-sorter: alpha
         filter: true
         path: /swagger-ui
+        doc-expansion: none
 
 logging:
     level:

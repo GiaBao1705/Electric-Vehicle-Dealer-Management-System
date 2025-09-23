@@ -29,7 +29,7 @@ public class SwaggerConfig {
                 List<Server> serverList = getServerList();
 
                 Contact contact = new Contact()
-                                .name("evm System Development Team")
+                                .name("EVM System Development Team")
                                 .email("khanhtien.dev@gmail.com");
 
                 License license = new License()
@@ -37,7 +37,7 @@ public class SwaggerConfig {
                                 .url("https://opensource.org/licenses/MIT");
 
                 Info info = new Info()
-                                .title("evm API")
+                                .title("EVM API")
                                 .version("1.0.0")
                                 .contact(contact)
                                 .license(license);
