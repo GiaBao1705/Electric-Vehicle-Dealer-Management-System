@@ -8,6 +8,7 @@ import org.evm.domain.dto.auth.request.AuthRequest;
 import org.evm.domain.dto.auth.response.AuthResponse;
 import org.evm.lib.base.dto.BaseResponse;
 import org.evm.service.AuthService;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -23,7 +24,8 @@ public class AuthenticationController {
             description = "Authenticate user with username/password and return JWT tokens."
     )
     @PostMapping("/login")
-    public BaseResponse<AuthResponse> login(@Valid @RequestBody AuthRequest request) {
-        return authService.login(request);
+    public ResponseEntity<BaseResponse<AuthResponse>> login(@Valid @RequestBody AuthRequest request) {
+        var response = authService.login(request);
+        return ResponseEntity.status(response.getStatus()).body(response);
     }
 }
