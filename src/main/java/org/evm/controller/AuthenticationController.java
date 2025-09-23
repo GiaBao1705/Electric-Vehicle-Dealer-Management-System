@@ -19,13 +19,12 @@ public class AuthenticationController {
 
     private final AuthService authService;
 
-    @Operation(
-            summary = "Login with username and password",
-            description = "Authenticate user with username/password and return JWT tokens."
-    )
     @PostMapping("/login")
+    @Operation(
+            summary = "Login with username and password"
+    )
     public ResponseEntity<BaseResponse<AuthResponse>> login(@Valid @RequestBody AuthRequest request) {
-        var response = authService.login(request);
-        return ResponseEntity.status(response.getStatus()).body(response);
+        var result = authService.login(request);
+        return ResponseEntity.status(result.getStatus()).body(result);
     }
 }

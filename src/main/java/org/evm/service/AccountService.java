@@ -8,11 +8,11 @@ import java.util.List;
 import java.util.UUID;
 
 public interface AccountService {
-    List<AccountDto> getAllAccount();
+    BaseResponse<List<AccountDto>> getAllAccount();
 
-    AccountDto getAccountById(UUID id);
+    BaseResponse<AccountDto> getAccountById(UUID id);
 
     BaseResponse<AccountDto> createAccount(RegisterAccountRequest request);
 
-    AccountDto updateAccount(UUID id, AccountDto accountDto);
+    BaseResponse<AccountDto> updateAccount(AccountDto accountDto);
 }

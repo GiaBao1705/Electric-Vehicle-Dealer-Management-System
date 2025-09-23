@@ -1,5 +1,6 @@
 package org.evm.controller;
 
+import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.evm.domain.dto.AccountDto;
 import org.evm.domain.dto.account.request.RegisterAccountRequest;
@@ -21,27 +22,39 @@ public class AccountController {
     private final AccountService accountService;
 
     @PostMapping
-    public BaseResponse<AccountDto> createAccount(@RequestBody RegisterAccountRequest request) {
-        return accountService.createAccount(request);
+    @Operation(
+            summary = "Create a new user account"
+    )
+    public ResponseEntity<BaseResponse<AccountDto>> createAccount(@RequestBody RegisterAccountRequest request) {
+        var response = accountService.createAccount(request);
+        return ResponseEntity.status(response.getStatus()).body(response);
     }
 
     @GetMapping({ "{id}" })
-    public ResponseEntity<AccountDto> getAccountById(@PathVariable("id") UUID id) {
-        AccountDto accountDto = accountService.getAccountById(id);
-        return ResponseEntity.ok(accountDto);
+    @Operation(
+            summary = "Get account by ID"
+    )
+    public ResponseEntity<BaseResponse<AccountDto>> getAccountById(@PathVariable("id") UUID id) {
+        var result = accountService.getAccountById(id);
+        return ResponseEntity.status(result.getStatus()).body(result);
     }
 
     @GetMapping
-    public ResponseEntity<List<AccountDto>> getAllAccounts() {
-        List<AccountDto> accountDto = accountService.getAllAccount();
-        return ResponseEntity.ok(accountDto);
+    @Operation(
+            summary = "Get all accounts"
+    )
+    public ResponseEntity<BaseResponse<List<AccountDto>>> getAllAccounts() {
+        var result = accountService.getAllAccount();
+        return ResponseEntity.status(result.getStatus()).body(result);
     }
 
-    @PutMapping({ "{id}" })
-    public ResponseEntity<AccountDto> updateAccount(@PathVariable("id") UUID id,
-            @RequestBody AccountDto updateAccountDto) {
-        AccountDto accountDto = accountService.updateAccount(id, updateAccountDto);
-        return ResponseEntity.ok(accountDto);
+    @PutMapping()
+    @Operation(
+            summary = "Update account by ID"
+    )
+    public ResponseEntity<BaseResponse<AccountDto>> updateAccount(@RequestBody AccountDto updateAccountDto) {
+        var result = accountService.updateAccount(updateAccountDto);
+        return ResponseEntity.status(200).body(result);
     }
 
 }

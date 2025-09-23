@@ -1,10 +1,11 @@
 package org.evm.service.implement;
 
+import jakarta.persistence.EntityNotFoundException;
 import org.evm.domain.dto.AccountDto;
 import org.evm.domain.dto.account.request.RegisterAccountRequest;
 import org.evm.domain.entity.Account;
-import org.evm.exception.ResourceNotFoundException;
 import org.evm.lib.base.dto.BaseResponse;
+import org.evm.lib.base.exception.BaseException;
 import org.evm.mapper.AccountMapper;
 import org.evm.repository.AccountRepository;
 import org.evm.service.AccountService;
@@ -23,42 +24,48 @@ public class AccountServiceImpl implements AccountService{
 
     @Override
     public BaseResponse<AccountDto> createAccount(RegisterAccountRequest request) {
-
-        Account account = Account.builder()
-                .username(request.getUsername())
-                .hashPassworld(request.getPassword())
-                .build();
-        Account savedAccount = accountRepository.save(account);
-
-        return BaseResponse.success("success", AccountMapper.mapToAccountDto(savedAccount));
+        var account = Account.builder()
+                    .email(request.getEmail())
+                    .username(request.getUsername())
+                    .hashPassworld(request.getPassword())
+                    .phoneNumber(request.getPhoneNumber())
+                    .build();
+        try {
+            Account savedAccount = accountRepository.save(account);
+            return BaseResponse.success("success", AccountMapper.mapToAccountDto(savedAccount));
+        } catch (BaseException e) {
+            throw new BaseException(e.getErrorCode());
+        }
     }
 
     @Override
-    public List<AccountDto> getAllAccount() {
-        List<Account> accounts = accountRepository.findAll();
+    public BaseResponse<List<AccountDto>> getAllAccount() {
+        var accounts = accountRepository.findAll();
         List<AccountDto> accountDtos = new ArrayList<>();
         for (Account account : accounts) {
             accountDtos.add(AccountMapper.mapToAccountDto(account));
         }
-        return accountDtos;
+        return BaseResponse.success("success", accountDtos);
     }
 
     @Override
-    public AccountDto getAccountById(UUID id) {
-        Account account = accountRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Account not found with id: " + id));
-        return AccountMapper.mapToAccountDto(account);
+    public BaseResponse<AccountDto> getAccountById(UUID id) {
+        var account = accountRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Account not found with id: " + id));
+        return BaseResponse.success("success", AccountMapper.mapToAccountDto(account));
     }
 
     @Override
-    public AccountDto updateAccount(UUID id, AccountDto accountDto) {
-        Account account = accountRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Account not found with id: " + id));
-
-        account.setHashPassworld(accountDto.getPassword());
-        Account updateAccountObj = accountRepository.save(account);
-
-        return AccountMapper.mapToAccountDto(updateAccountObj);
+    public BaseResponse<AccountDto> updateAccount(AccountDto accountDto) {
+        var account = accountRepository.findById(accountDto.getId())
+                .orElseThrow(() -> new EntityNotFoundException("Account not found with id: " + accountDto.getId()));
+        try {
+            account.setHashPassworld(accountDto.getPassword());
+            var updateAccountObj = accountRepository.save(account);
+            return BaseResponse.success("success", AccountMapper.mapToAccountDto(updateAccountObj));
+        } catch (RuntimeException e) {
+            throw new RuntimeException(e.getMessage());
+        }
     }
 
 }

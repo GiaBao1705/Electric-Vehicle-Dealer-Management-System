@@ -12,5 +12,6 @@ import lombok.NoArgsConstructor;
 public class RegisterAccountRequest {
     private String username;
     private String password;
-    private String rePassword;
+    private String email;
+    private String phoneNumber;
 }
