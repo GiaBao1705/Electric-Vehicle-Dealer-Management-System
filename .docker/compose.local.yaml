@@ -20,7 +20,7 @@ services:
           retries: 10
 
     evm-api:
-        container_name: evm-local-api-server
+        container_name: evm-local-server
         image: evm-api:latest
         restart: always
         build:
@@ -29,10 +29,9 @@ services:
         networks:
             - evm-local-networks
         environment:
-            SPRING_PROFILES_ACTIVE: dev
             DB_HOST: database-services
-            DB_PORT: 5432
             DB_NAME: ${DB_NAME:-evm_db}
+            DB_PORT: 5432
             DB_USERNAME: ${DB_USERNAME:-postgres}
             DB_PASSWORD: ${DB_PASSWORD:-12345}
             CONTEXT_PATH: /api/v1
@@ -50,7 +49,7 @@ services:
         profiles:
             - backend
             - local
-            - main
+            - api
         depends_on:
             - database-services
 

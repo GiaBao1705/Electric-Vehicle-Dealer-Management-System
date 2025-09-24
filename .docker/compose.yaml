@@ -2,14 +2,12 @@ services:
     evm-api:
         container_name: api-server
         image: evm-api:latest
-        restart: always
+        restart: on-failure:5
         env_file: ../.env
         networks:
             - evm-network
-        environment:
-            SPRING_PROFILES_ACTIVE: prod
         ports:
-            - "8000:8080"
+            - "8080:8080"
         build:
             context: ..
             dockerfile: Dockerfile
@@ -22,8 +20,8 @@ services:
             evm_db:
                 condition: service_healthy
     evm_db:
-        container_name: evm-postgres
-        image: postgres:17.6
+        container_name: evm_db-postgres
+        image: postgres:latest
         env_file: ../.env
         environment:
             POSTGRES_DB: evm_db
@@ -41,7 +39,7 @@ services:
 
 volumes:
     pgdata:
-
+        driver: local
 networks:
     evm-network:
         name: evm-network

@@ -75,9 +75,9 @@ INSERT INTO accounts (
 )
 VALUES (
            uuid_generate_v4 (),
-           'user@evm.local',
-           'user',
-           crypt ('User#123', gen_salt ('bf', 10)),
+           'staff@evm.local',
+           'staff',
+           crypt ('Staff#123', gen_salt ('bf', 10)),
            '+10000000002',
            TRUE,
            now(),
