@@ -9,6 +9,7 @@ import io.swagger.v3.oas.models.security.SecurityRequirement;
 import io.swagger.v3.oas.models.security.SecurityScheme;
 import io.swagger.v3.oas.models.servers.Server;
 import lombok.RequiredArgsConstructor;
+import org.evm.config.security.HostConfig;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -23,6 +24,7 @@ public class SwaggerConfig {
         private String contextPath;
         @Value("${server.port}")
         private String port;
+        private final HostConfig hostConfig;
 
         @Bean
         public OpenAPI openAPI() {
@@ -71,6 +73,13 @@ public class SwaggerConfig {
 
         private List<Server> getServerList() {
                 List<Server> serverList = new ArrayList<>();
+                if(!hostConfig.getBaseHost().equals("localhost")) {
+                        var productionServer = new Server();
+                        productionServer.setUrl(String.format("%s%s", hostConfig.getSwaggerHost(), hostConfig.getSwaggerContextPath()));
+                        productionServer.setDescription("Production Server");
+                        serverList.add(productionServer);
+                        return serverList;
+                }
                 var localServer = new Server();
                 localServer.setUrl(String.format("http://localhost:%s%s", port, contextPath));
                 localServer.setDescription("Local Development Server");

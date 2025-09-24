@@ -30,9 +30,9 @@ INSERT INTO roles (
 )
 VALUES (
            nextval('hibernate_sequence'),
-           'USER',
-           'User',
-           'Standard user role',
+           'STAFF',
+           'Staff',
+           'Standard staff role',
            TRUE,
            now(),
            now()
@@ -127,8 +127,8 @@ SELECT uuid_generate_v4 (),
        now()
 FROM accounts a,
      roles r
-WHERE a.email = 'user@evm.local'
-  AND r.code = 'USER'
+WHERE a.email = 'staff@evm.local'
+  AND r.code = 'STAFF'
   AND NOT EXISTS (
     SELECT 1
     FROM account_roles ar

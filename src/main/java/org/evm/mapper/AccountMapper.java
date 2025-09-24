@@ -8,8 +8,8 @@ public class AccountMapper {
         return new AccountDto(
                 account.getId(),
                 account.getEmail(),
-                account.getPhoneNumber(),
                 account.getUsername(),
+                account.getPhoneNumber(),
                 account.getHashPassworld(),
                 account.getCreatedAt(),
                 account.getLastModifiedAt(),
@@ -20,6 +20,7 @@ public class AccountMapper {
         Account account = new Account();
         account.setId(accountDto.getId());
         account.setEmail(accountDto.getEmail());
+        account.setUsername(accountDto.getUsername());
         account.setPhoneNumber(accountDto.getPhoneNumber());
         account.setHashPassworld(accountDto.getPassword());
         account.setCreatedAt(accountDto.getCreatedAt());

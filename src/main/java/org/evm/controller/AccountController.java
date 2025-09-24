@@ -2,6 +2,7 @@ package org.evm.controller;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import org.evm.domain.dto.AccountDto;
 import org.evm.domain.dto.account.request.RegisterAccountRequest;
 import org.evm.lib.base.dto.BaseResponse;
@@ -57,4 +58,11 @@ public class AccountController {
         return ResponseEntity.status(200).body(result);
     }
 
+    @PutMapping("/password")
+    @Operation(
+            summary = "Change account password"
+    )
+    public ResponseEntity<?> changePassword(@Valid @RequestBody AccountDto accountDto) {
+        return ResponseEntity.ok(null);
+    }
 }
