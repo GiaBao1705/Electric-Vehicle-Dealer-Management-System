@@ -1,5 +1,4 @@
 FROM eclipse-temurin:21 as base
-
 WORKDIR /application
 LABEL authors="globalNail"
 

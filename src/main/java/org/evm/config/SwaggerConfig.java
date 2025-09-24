@@ -75,7 +75,7 @@ public class SwaggerConfig {
                 List<Server> serverList = new ArrayList<>();
                 if(!hostConfig.getBaseHost().equals("localhost")) {
                         var productionServer = new Server();
-                        productionServer.setUrl(String.format("%s%s", hostConfig.getSwaggerHost(), hostConfig.getSwaggerContextPath()));
+                        productionServer.setUrl(String.format("http://%s%s", hostConfig.getSwaggerHost(), hostConfig.getSwaggerContextPath()));
                         productionServer.setDescription("Production Server");
                         serverList.add(productionServer);
                         return serverList;

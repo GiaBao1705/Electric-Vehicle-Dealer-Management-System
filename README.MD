@@ -4,14 +4,13 @@ Electric Vehicle Dealer Management System (evm) – a Spring Boot REST API for a
 
 The service uses PostgreSQL for persistence, Spring Security with JWT for auth, and Springdoc/OpenAPI for API docs.
 
-
 ## Tech stack
+
 - Java 21, Gradle
 - Spring Boot 3.5 (Web, Validation, Data JPA, Security)
 - PostgreSQL (JDBC + Hikari)
 - JWT (jjwt)
 - Springdoc OpenAPI (Swagger UI)
-
 
 ## Prerequisites
 
@@ -96,9 +95,9 @@ Common maintenance:
 
 Base URLs (with defaults):
 
-- API: http://localhost:8080/api/v1
-- Swagger UI: http://localhost:8080/api/v1/swagger-ui
-- OpenAPI JSON: http://localhost:8080/api/v1/api-docs
+- API: <http://localhost:8080/api/v1>
+- Swagger UI: <http://localhost:8080/api/v1/swagger-ui>
+- OpenAPI JSON: <http://localhost:8080/api/v1/api-docs>
 
 ### Run with Gradle (dev profile)
 
@@ -117,6 +116,7 @@ Note: The Gradle `bootRun` task defaults `SPRING_PROFILES_ACTIVE` to `local` if 
 ### Build a runnable JAR
 
 Run tests and build:
+
 ```cmd
 gradlew.bat clean test build
 ```
@@ -142,7 +142,6 @@ set JWT_REFRESH_KEY=<prod-refresh-secret>
 java -jar build\libs\api-1.0.0-SNAPSHOT.jar
 ```
 
-
 ## Quick start with Docker (API) and PostgreSQL
 
 There is no docker-compose file in this repository for the API service. Use the commands below to run DB + API in Docker.
@@ -150,6 +149,7 @@ There is no docker-compose file in this repository for the API service. Use the 
 ```cmd
  docker compose -f '.docker/compose.local.yaml' --profile local up -d --build
 ```
+
 1) Create a network (optional but recommended)
 
 ```cmd
@@ -244,7 +244,7 @@ With default context path, these are served under `/api/v1`.
 - Wrong profile / missing dev settings
   - `bootRun` defaults to `SPRING_PROFILES_ACTIVE=local` when not set. Explicitly set `SPRING_PROFILES_ACTIVE=dev` to load `application-dev.yml`.
 - Swagger not loading
-  - Check the context path and use: http://localhost:8080/api/v1/swagger-ui
+  - Check the context path and use: <http://localhost:8080/api/v1/swagger-ui>
 
 ## Notes
 
