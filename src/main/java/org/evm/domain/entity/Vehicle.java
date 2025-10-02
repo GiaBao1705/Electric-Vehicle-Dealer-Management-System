@@ -1,11 +1,7 @@
 package org.evm.domain.entity;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-import org.evm.domain.constant.VehicleStatus;
+import lombok.*;
 import org.evm.lib.base.entity.BaseUUIDEntity;
 
 import java.math.BigDecimal;
@@ -15,7 +11,8 @@ import java.util.Set;
 
 @Entity
 @Table(name = ("vehicles"))
-@Data
+@Getter
+@Setter
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder

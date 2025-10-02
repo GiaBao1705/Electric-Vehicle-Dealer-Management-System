@@ -1,23 +1,22 @@
 package org.evm.domain.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Table;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import jakarta.persistence.*;
+import lombok.*;
 import org.evm.lib.base.entity.BaseUUIDEntity;
 
 import java.time.LocalDate;
 
 @Entity
 @Table(name = ("agreements"))
-@Data
+@Getter
+@Setter
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
 public class Agreement extends BaseUUIDEntity {
-    //customer id
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = ("customer_id"), nullable = false)
+    private Customer customer;
     private LocalDate agreementDate;
     private String termsAndConditions;
     private String status; // active, expired, terminated

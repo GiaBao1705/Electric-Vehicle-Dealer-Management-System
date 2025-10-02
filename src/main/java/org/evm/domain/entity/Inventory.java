@@ -16,7 +16,7 @@ public class Inventory extends BaseUUIDEntity {
     private String name;
 
     @Column(nullable = false)
-    private int quantity = 0;
+    private int quantity;
 
     private int minLevel;
     private int maxLevel;

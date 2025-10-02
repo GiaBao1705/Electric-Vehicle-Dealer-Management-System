@@ -1,10 +1,7 @@
 package org.evm.domain.entity;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 import org.evm.domain.constant.PaymentMethod;
 import org.evm.lib.base.entity.BaseUUIDEntity;
 
@@ -13,14 +10,15 @@ import java.time.LocalDateTime;
 
 @Entity
 @Table(name = ("payments"))
-@Data
+@Getter
+@Setter
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
 public class Payment extends BaseUUIDEntity {
 
     @Column(nullable = false)
-    private LocalDateTime payDate = LocalDateTime.now();
+    private LocalDateTime payDate;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)

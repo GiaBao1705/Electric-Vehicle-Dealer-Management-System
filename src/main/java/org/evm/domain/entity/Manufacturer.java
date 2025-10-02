@@ -2,7 +2,6 @@ package org.evm.domain.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
-import org.evm.domain.constant.ManufacturerType;
 import org.evm.lib.base.entity.BaseSequenceEntity;
 
 import java.util.LinkedHashSet;
@@ -27,12 +26,10 @@ public class Manufacturer extends BaseSequenceEntity {
     private String country;
 
     @Column(nullable = false)
-    private boolean active = true;
-
-    @Enumerated(EnumType.STRING)
-    private ManufacturerType type;
+    private boolean active;
 
     @OneToMany(mappedBy = "manufacturer", cascade = CascadeType.ALL, orphanRemoval = true)
+    @Builder.Default
     private Set<Dealer> dealers = new LinkedHashSet<>();
 
 }

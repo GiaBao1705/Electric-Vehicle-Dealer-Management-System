@@ -52,11 +52,11 @@ public class VehicleController {
         return ResponseEntity.ok(null);
     }
 
-    @GetMapping
+    @GetMapping("{dealerId}/stock")
     @Operation(
             summary = "Get vehicles available in stock of a dealer"
     )
-    public ResponseEntity<?> getVehiclesInStock() {
+    public ResponseEntity<?> getVehiclesInStock(UUID dealerId) {
         // Implementation goes here
         return ResponseEntity.ok(null);
     }

@@ -2,17 +2,15 @@ package org.evm.domain.entity;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 import org.evm.lib.base.entity.BaseUUIDEntity;
 
 import java.time.LocalDateTime;
 
 @Entity
 @Table(name = ("test_appointments"))
-@Data
+@Getter
+@Setter
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder

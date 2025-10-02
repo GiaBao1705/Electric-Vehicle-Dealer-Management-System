@@ -2,17 +2,15 @@ package org.evm.domain.entity;
 
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 import org.evm.lib.base.entity.BaseUUIDEntity;
 
 import java.math.BigDecimal;
 
 @Entity
 @Table(name = ("order_items"))
-@Data
+@Getter
+@Setter
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
@@ -27,7 +25,7 @@ public class OrderItem extends BaseUUIDEntity {
     @Column(nullable = false)
     private BigDecimal unitPrice;
 
-    private BigDecimal discountAmount = BigDecimal.ZERO;
+    private BigDecimal discountAmount;
     //    @ManyToOne
 //    @JoinColumn(name = "promotion_id")
 //    private Promotion promotion;

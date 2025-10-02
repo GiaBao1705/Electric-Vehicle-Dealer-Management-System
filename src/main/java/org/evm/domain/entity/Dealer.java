@@ -4,12 +4,12 @@ import jakarta.persistence.*;
 import org.evm.lib.base.entity.BaseUUIDEntity;
 import lombok.*;
 
-import java.util.LinkedHashSet;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
 @Entity
-@Table(name = "dealers")
+@Table(name = ("dealers"))
 @Getter
 @Setter
 @NoArgsConstructor
@@ -20,7 +20,7 @@ public class Dealer extends BaseUUIDEntity {
     @Column(nullable = false, length = 50)
     private String code;
 
-    @Column(name = "dealer_name")
+    @Column(name = ("dealer_name"))
     private String name;
 
     @Column(length = 30)
@@ -40,18 +40,14 @@ public class Dealer extends BaseUUIDEntity {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = ("promotion_id"), referencedColumnName = ("id"))
     private Promotion promotion;
-    
-    @OneToMany(mappedBy = "dealer", cascade = CascadeType.ALL, orphanRemoval = true)
-    @Builder.Default
-    private Set<DealerManufacturer> branches = new LinkedHashSet<>();
 
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     @JoinColumn(name = ("manufacturer_id"), nullable = false)
     private Manufacturer manufacturer;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = ("stock_id"))
-    private Inventory stocks;
+    @Builder.Default
+    @OneToMany(mappedBy = "dealer")
+    private Set<Inventory> stocks = new HashSet<>();
 
     @OneToMany(mappedBy = "dealer")
     private List<Staff> staffs;

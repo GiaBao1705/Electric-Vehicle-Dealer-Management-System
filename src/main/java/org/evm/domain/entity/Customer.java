@@ -6,9 +6,11 @@ import org.evm.lib.base.entity.BaseUUIDEntity;
 import lombok.*;
 
 import java.time.LocalDateTime;
+import java.util.HashSet;
+import java.util.Set;
 
 @Entity
-@Table(name = "customers")
+@Table(name = ("customers"))
 @Getter
 @Setter
 @NoArgsConstructor
@@ -24,5 +26,9 @@ public class Customer extends BaseUUIDEntity {
     private LocalDateTime dob;
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private CustomerType customerType = CustomerType.INDIVIDUAL;
+    private CustomerType customerType;
+
+    @OneToMany(mappedBy = "customer")
+    @Builder.Default
+    private Set<Agreement> agreements = new HashSet<>();
 }

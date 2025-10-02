@@ -22,7 +22,7 @@ public class AuditLog extends BaseUUIDEntity {
     @JoinColumn(name = ("account_id"))
     private Account account;
     @Column(nullable = false)
-    private LocalDateTime at = LocalDateTime.now();
+    private LocalDateTime at;
 
     @Lob
     @Column(columnDefinition = "text")
