@@ -1,10 +1,11 @@
 package org.evm.domain.entity;
 
+import jakarta.persistence.*;
+import org.evm.domain.constant.CustomerType;
 import org.evm.lib.base.entity.BaseUUIDEntity;
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Table;
 import lombok.*;
+
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "customers")
@@ -15,11 +16,13 @@ import lombok.*;
 @Builder
 public class Customer extends BaseUUIDEntity {
     @Column(nullable = false)
-    private String firstName;
-    @Column(nullable = false)
-    private String lastName;
     private String fullName;
+
     private String email;
     private String phone;
     private String address;
+    private LocalDateTime dob;
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private CustomerType customerType = CustomerType.INDIVIDUAL;
 }

@@ -30,14 +30,54 @@ INSERT INTO roles (
 )
 VALUES (
            nextval('hibernate_sequence'),
-           'STAFF',
+           'EVM_STAFF',
+           'EVM Staff',
+           'EVM staff role',
+           TRUE,
+           now(),
+           now()
+       )
+ON CONFLICT (code) DO NOTHING;
+
+INSERT INTO roles (
+    id,
+    code,
+    name,
+    description,
+    is_active,
+    created_date,
+    last_modified_date
+)
+VALUES (
+           nextval('hibernate_sequence'),
+           'DEALER_STAFF',
            'Staff',
            'Standard staff role',
            TRUE,
            now(),
            now()
        )
-ON CONFLICT (code) DO NOTHING;
+    ON CONFLICT (code) DO NOTHING;
+
+INSERT INTO roles (
+    id,
+    code,
+    name,
+    description,
+    is_active,
+    created_date,
+    last_modified_date
+)
+VALUES (
+           nextval('hibernate_sequence'),
+           'DEALER_MANAGER',
+           'Dealer Manager',
+           'Dealer Manager has permissions to manage dealer operations',
+           TRUE,
+           now(),
+           now()
+       )
+    ON CONFLICT (code) DO NOTHING;
 
 -- Seed accounts (bcrypt hash via pgcrypto)
 -- Note: "password" is the column name from JPA (@Column(name="password"))

@@ -1,13 +1,12 @@
 package org.evm.domain.entity;
 
+import jakarta.persistence.*;
 import org.evm.lib.base.entity.BaseUUIDEntity;
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.OneToMany;
-import jakarta.persistence.Table;
 import lombok.*;
 
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 
 @Entity
 @Table(name = "dealers")
@@ -18,14 +17,43 @@ import java.util.List;
 @Builder
 public class Dealer extends BaseUUIDEntity {
 
+    @Column(nullable = false, length = 50)
+    private String code;
+
     @Column(name = "dealer_name")
-    private String dealerName;
-    @Column(name = "address")
+    private String name;
+
+    @Column(length = 30)
+    private String phone;
+
+    @Column(length = 150)
+    private String email;
+
+    @Column(name = ("address"), length = 255)
     private String address;
+
+    //    private String taxCode;
+//
+//    private BigDecimal creditLimit;
+//
+//    private String paymentTerms;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = ("promotion_id"), referencedColumnName = ("id"))
+    private Promotion promotion;
+    
+    @OneToMany(mappedBy = "dealer", cascade = CascadeType.ALL, orphanRemoval = true)
+    @Builder.Default
+    private Set<DealerManufacturer> branches = new LinkedHashSet<>();
+
+    @ManyToOne(optional = false, fetch = FetchType.LAZY)
+    @JoinColumn(name = ("manufacturer_id"), nullable = false)
+    private Manufacturer manufacturer;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = ("stock_id"))
+    private Inventory stocks;
 
     @OneToMany(mappedBy = "dealer")
     private List<Staff> staffs;
 
-    @OneToMany(mappedBy = "dealer")
-    private List<Inventory> inventories;
 }

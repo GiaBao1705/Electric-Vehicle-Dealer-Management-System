@@ -1,6 +1,7 @@
 package org.evm.service.implement;
 
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.evm.repository.AccountRepository;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -15,6 +16,7 @@ import org.evm.domain.entity.AccountRole;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class UserDetailServiceImpl implements UserDetailsService {
 
     private final AccountRepository accountRepository;
@@ -25,7 +27,7 @@ public class UserDetailServiceImpl implements UserDetailsService {
         return accountRepository.findByUsername(username)
                 .map(user -> new User(
                         user.getUsername(),
-                        user.getHashPassworld(),
+                        user.getHashPassword(),
                         (user.getAccountRoles() == null
                                 ? Stream.<AccountRole>empty()
                                 : user.getAccountRoles().stream())
@@ -33,8 +35,7 @@ public class UserDetailServiceImpl implements UserDetailsService {
                                 .filter(code -> code != null && !code.isBlank())
                                 .map(code -> code.startsWith("ROLE_") ? code : "ROLE_" + code)
                                 .map(SimpleGrantedAuthority::new)
-                                .toList()
-                ))
+                                .toList()))
                 .orElseThrow(() -> new UsernameNotFoundException("User not found with username: " + username));
     }
 }

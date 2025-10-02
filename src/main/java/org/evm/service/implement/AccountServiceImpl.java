@@ -18,18 +18,18 @@ import java.util.UUID;
 
 @Service
 @AllArgsConstructor
-public class AccountServiceImpl implements AccountService{
+public class AccountServiceImpl implements AccountService {
 
     private final AccountRepository accountRepository;
 
     @Override
     public BaseResponse<AccountDto> createAccount(RegisterAccountRequest request) {
         var account = Account.builder()
-                    .email(request.getEmail())
-                    .username(request.getUsername())
-                    .hashPassworld(request.getPassword())
-                    .phoneNumber(request.getPhoneNumber())
-                    .build();
+                .email(request.getEmail())
+                .username(request.getUsername())
+                .hashPassword(request.getPassword())
+                .phoneNumber(request.getPhoneNumber())
+                .build();
         try {
             Account savedAccount = accountRepository.save(account);
             return BaseResponse.success("success", AccountMapper.mapToAccountDto(savedAccount));
@@ -60,7 +60,7 @@ public class AccountServiceImpl implements AccountService{
         var account = accountRepository.findById(accountDto.getId())
                 .orElseThrow(() -> new EntityNotFoundException("Account not found with id: " + accountDto.getId()));
         try {
-            account.setHashPassworld(accountDto.getPassword());
+            account.setHashPassword(accountDto.getPassword());
             var updateAccountObj = accountRepository.save(account);
             return BaseResponse.success("success", AccountMapper.mapToAccountDto(updateAccountObj));
         } catch (RuntimeException e) {

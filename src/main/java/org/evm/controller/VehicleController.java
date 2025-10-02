@@ -20,7 +20,7 @@ public class VehicleController {
     @Operation(
             summary = "Create vehicle"
     )
-    public ResponseEntity<?> CreateVehicle(@RequestBody Vehicle vehicle){
+    public ResponseEntity<?> CreateVehicle(@RequestBody Vehicle vehicle) {
         // Implementation goes here
         return ResponseEntity.ok(null);
     }
@@ -29,7 +29,7 @@ public class VehicleController {
     @Operation(
             summary = "Get vehicles"
     )
-    public ResponseEntity<?> getVehicles(){
+    public ResponseEntity<?> getVehicles() {
         // Implementation goes here
         return ResponseEntity.ok(null);
     }
@@ -38,7 +38,7 @@ public class VehicleController {
     @Operation(
             summary = "Get vehicle by ID"
     )
-    public ResponseEntity<?> getVehicleById(@PathVariable UUID id){
+    public ResponseEntity<?> getVehicleById(@PathVariable UUID id) {
         // Implementation goes here
         return ResponseEntity.ok(null);
     }
@@ -47,8 +47,19 @@ public class VehicleController {
     @Operation(
             summary = "Update vehicle"
     )
-    public ResponseEntity<?> updateVehicle(@RequestBody Vehicle vehicle){
+    public ResponseEntity<?> updateVehicle(@RequestBody Vehicle vehicle) {
         // Implementation goes here
         return ResponseEntity.ok(null);
     }
+
+    @GetMapping
+    @Operation(
+            summary = "Get vehicles available in stock of a dealer"
+    )
+    public ResponseEntity<?> getVehiclesInStock() {
+        // Implementation goes here
+        return ResponseEntity.ok(null);
+    }
+
+
 }

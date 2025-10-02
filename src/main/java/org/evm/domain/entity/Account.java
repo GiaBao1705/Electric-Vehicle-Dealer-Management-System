@@ -8,7 +8,7 @@ import lombok.*;
 import java.util.List;
 
 @Entity
-@Table(name = "accounts")
+@Table(name = ("accounts"))
 @Getter
 @Setter
 @NoArgsConstructor
@@ -17,16 +17,16 @@ import java.util.List;
 @Inheritance(strategy = InheritanceType.JOINED)
 public class Account extends BaseUUIDEntity {
 
-    @Column(name = "email", nullable = false, unique = true)
+    @Column(name = ("email"), nullable = false, unique = true)
     private String email;
 
-    @Column(name = "username", nullable = false)
+    @Column(name = ("username"), nullable = false)
     private String username;
 
-    @Column(name = "password", nullable = false)
-    private String hashPassworld;
+    @Column(name = ("password"), nullable = false)
+    private String hashPassword;
 
-    @Column(name = "phone_number", nullable = false, unique = true)
+    @Column(name = ("phone_number"), nullable = false, unique = true)
     private String phoneNumber;
 
     @OneToMany(mappedBy = "account", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)

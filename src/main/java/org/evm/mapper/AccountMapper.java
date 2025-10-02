@@ -10,7 +10,7 @@ public class AccountMapper {
                 account.getEmail(),
                 account.getUsername(),
                 account.getPhoneNumber(),
-                account.getHashPassworld(),
+                account.getHashPassword(),
                 account.getCreatedAt(),
                 account.getLastModifiedAt(),
                 account.getIsActive());
@@ -22,7 +22,7 @@ public class AccountMapper {
         account.setEmail(accountDto.getEmail());
         account.setUsername(accountDto.getUsername());
         account.setPhoneNumber(accountDto.getPhoneNumber());
-        account.setHashPassworld(accountDto.getPassword());
+        account.setHashPassword(accountDto.getPassword());
         account.setCreatedAt(accountDto.getCreatedAt());
         account.setLastModifiedAt(accountDto.getUpdatedAt());
         account.setIsActive(accountDto.getIsActive());

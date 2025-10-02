@@ -58,4 +58,5 @@ gradle-app.setting
 *.class
 *.log
 *.orig
-.env
+.env*
+!.env.examples

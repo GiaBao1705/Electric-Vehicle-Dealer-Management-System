@@ -6,7 +6,7 @@ import org.evm.domain.constant.StaffType;
 import org.evm.lib.base.entity.BaseUUIDEntity;
 
 @Entity
-@Table(name = "staffs")
+@Table(name = ("staffs"))
 @Getter
 @Setter
 @NoArgsConstructor
@@ -14,17 +14,17 @@ import org.evm.lib.base.entity.BaseUUIDEntity;
 @Builder
 public class Staff extends BaseUUIDEntity {
 
-
+    @Column(nullable = false)
     private String fullName;
 
     @Enumerated(EnumType.STRING)
     private StaffType type;
 
     @ManyToOne
-    @JoinColumn(name = "dealer_id")
+    @JoinColumn(name = ("dealer_id"))
     private Dealer dealer;
 
     @OneToOne
-    @JoinColumn(name = "account_id", referencedColumnName = "id")
+    @JoinColumn(name = ("account_id"), referencedColumnName = ("id"))
     private Account account;
 }
