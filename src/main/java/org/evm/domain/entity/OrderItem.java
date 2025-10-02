@@ -20,7 +20,7 @@ public class OrderItem extends BaseUUIDEntity {
     private Order order;
 
     @Column(nullable = false)
-    private int qty;
+    private int quantity;
 
     @Column(nullable = false)
     private BigDecimal unitPrice;
@@ -31,7 +31,5 @@ public class OrderItem extends BaseUUIDEntity {
 //    private Promotion promotion;
     @Column(nullable = false)
     private BigDecimal lineTotal;
-    @ManyToOne
-    @JoinColumn(name = ("allocated_vehicle_id"))
-    private Vehicle allocatedVehicle;
+
 }

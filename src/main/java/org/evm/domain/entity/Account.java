@@ -6,6 +6,7 @@ import jakarta.persistence.*;
 import lombok.*;
 
 import java.util.List;
+import java.util.Set;
 
 @Entity
 @Table(name = ("accounts"))
@@ -31,7 +32,7 @@ public class Account extends BaseUUIDEntity {
 
     @OneToMany(mappedBy = "account", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
     @JsonManagedReference
-    private List<AccountRole> accountRoles;
+    private Set<AccountRole> accountRoles;
 
     @OneToOne(mappedBy = "account")
     private Staff staff;

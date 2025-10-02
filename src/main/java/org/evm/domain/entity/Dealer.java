@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import org.evm.lib.base.entity.BaseUUIDEntity;
 import lombok.*;
 
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -29,7 +30,7 @@ public class Dealer extends BaseUUIDEntity {
     @Column(length = 150)
     private String email;
 
-    @Column(name = ("address"), length = 255)
+    @Column(name = ("address"))
     private String address;
 
     //    private String taxCode;
@@ -47,9 +48,13 @@ public class Dealer extends BaseUUIDEntity {
 
     @Builder.Default
     @OneToMany(mappedBy = "dealer")
-    private Set<Inventory> stocks = new HashSet<>();
+    private List<Inventory> stocks = new ArrayList<>();
 
+    @Builder.Default
     @OneToMany(mappedBy = "dealer")
-    private List<Staff> staffs;
+    private List<Staff> staffs = new ArrayList<>();
 
+    @Builder.Default
+    @OneToMany(mappedBy = "dealer", fetch = FetchType.LAZY)
+    private List<Order> orders = new ArrayList<>();
 }

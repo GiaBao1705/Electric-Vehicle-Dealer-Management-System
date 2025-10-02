@@ -14,12 +14,12 @@ import org.evm.lib.base.entity.BaseUUIDEntity;
 public class VehicleModel extends BaseUUIDEntity {
     private String name;
     private int year;
+    private int horsepower;
 
-//    private String image_url; // URL to an image of the vehicle
 //    private String type; // e.g., Sedan, SUV, Truck
+//    private String image_url; // URL to an image of the vehicle
 //    private String transmission; // e.g., Automatic, Manual
 //    private double engine_size; // in liters
-//    private int horsepower;
 //    private int torque; // in lb-ft
 //    private double fuel_efficiency; // in MPG or MPGe
 //    private String features; // e.g., Sunroof, Navigation, Bluetooth

@@ -17,6 +17,10 @@ import java.time.LocalDateTime;
 @Builder
 public class Payment extends BaseUUIDEntity {
 
+    @ManyToOne
+    @JoinColumn(name = ("customer_id"))
+    private Customer customer;
+
     @Column(nullable = false)
     private LocalDateTime payDate;
 
@@ -35,7 +39,4 @@ public class Payment extends BaseUUIDEntity {
     @JoinColumn(name = ("received_by"))
     private Account receivedBy;
 
-//    @ManyToOne
-//    @JoinColumn(name = ("customer_id"))
-//    private Customer customer;
 }

@@ -1,5 +1,6 @@
 package org.evm.domain.entity;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 import lombok.*;
@@ -17,8 +18,10 @@ import java.time.LocalDateTime;
 @Builder
 public class Promotion extends BaseUUIDEntity {
 
+    @Column(length = 100, nullable = false)
     private String title;
 
+    @Column(length = 200)
     private String description;
     
     private BigDecimal discountPercentage;

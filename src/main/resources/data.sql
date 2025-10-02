@@ -167,8 +167,8 @@ SELECT uuid_generate_v4 (),
        now()
 FROM accounts a,
      roles r
-WHERE a.email = 'staff@evm.local'
-  AND r.code = 'STAFF'
+WHERE a.email = 'dlstaff@evm.local'
+  AND r.code = 'DEALER_STAFF'
   AND NOT EXISTS (
     SELECT 1
     FROM account_roles ar

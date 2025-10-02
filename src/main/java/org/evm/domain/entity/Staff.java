@@ -2,7 +2,7 @@ package org.evm.domain.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
-import org.evm.domain.constant.StaffType;
+import org.evm.domain.constant.RoleType;
 import org.evm.lib.base.entity.BaseUUIDEntity;
 
 @Entity
@@ -16,9 +16,6 @@ public class Staff extends BaseUUIDEntity {
 
     @Column(nullable = false)
     private String fullName;
-
-    @Enumerated(EnumType.STRING)
-    private StaffType type;
 
     @ManyToOne
     @JoinColumn(name = ("dealer_id"))

@@ -52,17 +52,10 @@ public class SwaggerConfig {
                                                 .description("JWT Bearer Token Authentication\n\n" +
                                                                 "Enter your JWT token in the format: `your-jwt-token`\n"
                                                                 +
-                                                                "You can get this token from the `/auth/login` endpoint."))
-                                .addSecuritySchemes("cookieAuth", new SecurityScheme()
-                                                .type(SecurityScheme.Type.APIKEY)
-                                                .in(SecurityScheme.In.COOKIE)
-                                                .name("ACCESS_TOKEN")
-                                                .description("Cookie-based Authentication\n\n" +
-                                                                "The ACCESS_TOKEN cookie is automatically set after successful login."));
+                                                                "You can get this token from the `/auth/login` endpoint."));
 
                 List<SecurityRequirement> securityRequirements = new ArrayList<>();
                 securityRequirements.add(new SecurityRequirement().addList("bearerAuth"));
-                securityRequirements.add(new SecurityRequirement().addList("cookieAuth"));
 
                 return new OpenAPI()
                                 .info(info)
@@ -75,7 +68,7 @@ public class SwaggerConfig {
                 List<Server> serverList = new ArrayList<>();
                 if(!hostConfig.getBaseHost().equals("localhost")) {
                         var productionServer = new Server();
-                        productionServer.setUrl(String.format("http://%s%s", hostConfig.getSwaggerHost(), hostConfig.getSwaggerContextPath()));
+                        productionServer.setUrl(String.format("https://%s%s", hostConfig.getSwaggerHost(), hostConfig.getSwaggerContextPath()));
                         productionServer.setDescription("Production Server");
                         serverList.add(productionServer);
                         return serverList;

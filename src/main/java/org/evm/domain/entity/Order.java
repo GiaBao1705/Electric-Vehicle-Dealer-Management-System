@@ -16,9 +16,10 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 @Builder
 public class Order extends BaseUUIDEntity {
-    //    @ManyToOne
-//    @JoinColumn(name = "dealer_id")
-//    private Dealer dealer;
+    @ManyToOne
+    @JoinColumn(name = ("dealer_id"))
+    private Dealer dealer;
+
     @ManyToOne
     @JoinColumn(name = ("staff_id"))
     private Staff staff;

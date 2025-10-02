@@ -6,7 +6,7 @@ import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "account_roles")
+@Table(name = ("account_roles"))
 @ToString(exclude = {"account", "role"})
 @Getter
 @Setter
@@ -16,12 +16,12 @@ import jakarta.persistence.*;
 public class AccountRole extends BaseUUIDEntity {
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "account_id")
+    @JoinColumn(name = ("account_id"))
     @JsonBackReference
     private Account account;
 
     @ManyToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "role_id")
+    @JoinColumn(name = ("role_id"))
     @JsonBackReference
     private Role role;
 }

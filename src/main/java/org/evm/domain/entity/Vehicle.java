@@ -24,7 +24,7 @@ public class Vehicle extends BaseUUIDEntity {
     @Column(nullable = false, length = 50)
     private String code;
 
-    private OffsetDateTime mfgDate;
+    private OffsetDateTime mfgDate;  // manufacturing date
 
     private BigDecimal price;
 
@@ -38,11 +38,7 @@ public class Vehicle extends BaseUUIDEntity {
 
     @Column(length = 50)
     private String color;
-//    private String status; // e.g., Available, Sold, Reserved
 
-//    @Enumerated(EnumType.STRING)
-//    @Column(nullable = false)
-//    private VehicleStatus status = VehicleStatus.IN_FACTORY;
 
     @OneToMany(mappedBy = "vehicles", cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default
