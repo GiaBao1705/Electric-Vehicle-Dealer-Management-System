@@ -12,6 +12,6 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 public class AuthResponse {
-    private String tokens;
+    private String token;
     private List<String> roles;
 }

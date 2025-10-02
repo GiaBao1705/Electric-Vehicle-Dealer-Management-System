@@ -3,6 +3,7 @@ package org.evm.controller;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
+import org.evm.service.InventoryService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -12,6 +13,7 @@ import org.springframework.web.bind.annotation.*;
 @Tag(name = "Inventory Management", description = "Inventory management endpoints")
 public class InventoryController {
 
+    private final InventoryService inventoryService;
 
     @PostMapping
     @Operation(

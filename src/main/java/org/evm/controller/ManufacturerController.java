@@ -4,6 +4,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.evm.domain.entity.Manufacturer;
+import org.evm.service.ManufacturerService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -14,6 +15,8 @@ import java.util.UUID;
 @RequestMapping(path = "manufacturers")
 @Tag(name = "Manufacturer Management", description = "Manufacturer management endpoints")
 public class ManufacturerController {
+
+    private final ManufacturerService manufacturerService;
 
     @PostMapping
     @Operation(

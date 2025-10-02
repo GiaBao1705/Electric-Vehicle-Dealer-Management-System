@@ -52,4 +52,9 @@ public class AuthServiceImpl implements AuthService {
             return BaseResponse.failure(ErrorCode.INTERNAL_SERVER_ERROR);
         }
     }
+
+    @Override
+    public BaseResponse<AuthResponse> logout() {
+        return BaseResponse.success("Logout successful", null);
+    }
 }

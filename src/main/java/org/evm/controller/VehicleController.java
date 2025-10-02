@@ -4,6 +4,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.evm.domain.entity.Vehicle;
+import org.evm.service.VehicleService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -15,6 +16,7 @@ import java.util.UUID;
 @Tag(name = "Vehicle Management", description = "Vehicle management endpoints")
 public class VehicleController {
 
+    private final VehicleService vehicleService;
 
     @PostMapping
     @Operation(

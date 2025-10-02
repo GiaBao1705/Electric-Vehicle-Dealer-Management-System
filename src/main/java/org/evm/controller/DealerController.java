@@ -1,12 +1,19 @@
 package org.evm.controller;
 
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
-import org.evm.domain.entity.Dealer;
+import org.evm.domain.dto.dealer.request.DealerRequest;
+import org.evm.domain.dto.dealer.response.DealerDto;
+import org.evm.lib.base.dto.BaseResponse;
+import org.evm.service.DealerService;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.UUID;
 
 @RestController
@@ -15,40 +22,44 @@ import java.util.UUID;
 @Tag(name = "Dealer Management", description = "Dealer management endpoints")
 public class DealerController {
 
+    private final DealerService dealerService;
+
     @PostMapping
     @Operation(
             summary = "Create dealer"
     )
-    public ResponseEntity<Dealer> createDealer(@RequestBody Dealer dealer) {
-        // Implementation goes here
-        return ResponseEntity.ok(null);
+    public ResponseEntity<BaseResponse<DealerDto>> createDealer(@Valid @RequestBody DealerRequest request) {
+        var result = dealerService.create(request);
+        return ResponseEntity.status(result.getStatus()).body(result);
     }
 
     @GetMapping
+    @PreAuthorize("hasRole('ADMIN')")
+    @SecurityRequirement(name = "bearerAuth")
     @Operation(
             summary = "Get dealers"
     )
-    public ResponseEntity<?> getDealers() {
-        // Implementation goes here
-        return ResponseEntity.ok(null);
+    public ResponseEntity<BaseResponse<List<DealerDto>>> getDealers() {
+        var result = dealerService.findAll();
+        return ResponseEntity.status(result.getStatus()).body(result);
     }
+
     @GetMapping("/{id}")
     @Operation(
             summary = "Get dealer by ID"
     )
-    public ResponseEntity<?> getDealerById(@PathVariable UUID id) {
-        // Implementation goes here
-        return ResponseEntity.ok(null);
+    public ResponseEntity<BaseResponse<DealerDto>> getDealerById(@PathVariable UUID id) {
+        var result = dealerService.findById(id);
+        return ResponseEntity.status(result.getStatus()).body(result);
     }
 
-    @PutMapping()
+    @PutMapping("/{id}")
     @Operation(
             summary = "Update dealer"
     )
-    public ResponseEntity<?> updateDealer(@RequestBody Dealer dealer)
-    {
-        // Implementation goes here
-        return ResponseEntity.ok(null);
+    public ResponseEntity<BaseResponse<DealerDto>> updateDealer(@PathVariable UUID id, @Valid @RequestBody DealerRequest request) {
+        var result = dealerService.update(id, request);
+        return ResponseEntity.status(result.getStatus()).body(result);
     }
 
 }

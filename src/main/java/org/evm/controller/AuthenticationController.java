@@ -27,4 +27,13 @@ public class AuthenticationController {
         var result = authService.login(request);
         return ResponseEntity.status(result.getStatus()).body(result);
     }
+
+    @PostMapping("/logout")
+    @Operation(
+            summary = "Logout the current user"
+    )
+    public ResponseEntity<BaseResponse<AuthResponse>> logout() {
+        var result = authService.logout();
+        return ResponseEntity.status(result.getStatus()).body(result);
+    }
 }
