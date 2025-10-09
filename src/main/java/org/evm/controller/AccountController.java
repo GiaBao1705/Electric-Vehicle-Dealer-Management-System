@@ -6,6 +6,7 @@ import jakarta.validation.Valid;
 import org.evm.domain.dto.AccountDto;
 import org.evm.domain.dto.request.ChangePasswordRequest;
 import org.evm.domain.dto.request.RegisterAccountRequest;
+import org.evm.domain.dto.response.AccountResponse;
 import org.evm.lib.base.dto.BaseResponse;
 import org.evm.service.AccountService;
 import lombok.AllArgsConstructor;
@@ -27,7 +28,7 @@ public class AccountController {
     @Operation(
             summary = "Create a new user account"
     )
-    public ResponseEntity<BaseResponse<AccountDto>> createAccount(@RequestBody RegisterAccountRequest request) {
+    public ResponseEntity<BaseResponse<AccountResponse>> createAccount(@RequestBody RegisterAccountRequest request) {
         var response = accountService.createAccount(request);
         return ResponseEntity.status(response.getStatus()).body(response);
     }
@@ -36,7 +37,7 @@ public class AccountController {
     @Operation(
             summary = "Get account by ID"
     )
-    public ResponseEntity<BaseResponse<AccountDto>> getAccountById(@PathVariable("id") UUID id) {
+    public ResponseEntity<BaseResponse<AccountResponse>> getAccountById(@PathVariable("id") UUID id) {
         var result = accountService.getAccountById(id);
         return ResponseEntity.status(result.getStatus()).body(result);
     }
@@ -45,7 +46,7 @@ public class AccountController {
     @Operation(
             summary = "Get all accounts"
     )
-    public ResponseEntity<BaseResponse<List<AccountDto>>> getAllAccounts() {
+    public ResponseEntity<BaseResponse<List<AccountResponse>>> getAllAccounts() {
         var result = accountService.getAllAccount();
         return ResponseEntity.status(result.getStatus()).body(result);
     }
@@ -54,8 +55,8 @@ public class AccountController {
     @Operation(
             summary = "Update account by ID"
     )
-    public ResponseEntity<BaseResponse<AccountDto>> updateAccount(@RequestBody AccountDto updateAccountDto) {
-        var result = accountService.updateAccount(updateAccountDto);
+    public ResponseEntity<BaseResponse<AccountResponse>> updateAccount(@RequestBody AccountDto updateAccountResponse) {
+        var result = accountService.updateAccount(updateAccountResponse);
         return ResponseEntity.status(200).body(result);
     }
 

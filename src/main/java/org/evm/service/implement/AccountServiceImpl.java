@@ -3,6 +3,7 @@ package org.evm.service.implement;
 import jakarta.persistence.EntityNotFoundException;
 import org.evm.domain.dto.AccountDto;
 import org.evm.domain.dto.request.RegisterAccountRequest;
+import org.evm.domain.dto.response.AccountResponse;
 import org.evm.domain.entity.Account;
 import org.evm.lib.base.dto.BaseResponse;
 import org.evm.lib.base.exception.BaseException;
@@ -23,7 +24,7 @@ public class AccountServiceImpl implements AccountService {
     private final AccountRepository accountRepository;
 
     @Override
-    public BaseResponse<AccountDto> createAccount(RegisterAccountRequest request) {
+    public BaseResponse<AccountResponse> createAccount(RegisterAccountRequest request) {
         var account = Account.builder()
                 .email(request.getEmail())
                 .username(request.getUsername())
@@ -39,9 +40,9 @@ public class AccountServiceImpl implements AccountService {
     }
 
     @Override
-    public BaseResponse<List<AccountDto>> getAllAccount() {
+    public BaseResponse<List<AccountResponse>> getAllAccount() {
         var accounts = accountRepository.findAll();
-        List<AccountDto> accountDtos = new ArrayList<>();
+        List<AccountResponse> accountDtos = new ArrayList<>();
         for (Account account : accounts) {
             accountDtos.add(AccountMapper.mapToAccountDto(account));
         }
@@ -49,14 +50,14 @@ public class AccountServiceImpl implements AccountService {
     }
 
     @Override
-    public BaseResponse<AccountDto> getAccountById(UUID id) {
+    public BaseResponse<AccountResponse> getAccountById(UUID id) {
         var account = accountRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Account not found with id: " + id));
         return BaseResponse.success("success", AccountMapper.mapToAccountDto(account));
     }
 
     @Override
-    public BaseResponse<AccountDto> updateAccount(AccountDto accountDto) {
+    public BaseResponse<AccountResponse> updateAccount(AccountDto accountDto) {
         var account = accountRepository.findById(accountDto.getId())
                 .orElseThrow(() -> new EntityNotFoundException("Account not found with id: " + accountDto.getId()));
         try {
