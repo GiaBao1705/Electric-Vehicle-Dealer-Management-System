@@ -2,7 +2,7 @@ package org.evm.service.implement;
 
 import jakarta.persistence.EntityNotFoundException;
 import org.evm.domain.dto.AccountDto;
-import org.evm.domain.dto.account.request.RegisterAccountRequest;
+import org.evm.domain.dto.request.RegisterAccountRequest;
 import org.evm.domain.entity.Account;
 import org.evm.lib.base.dto.BaseResponse;
 import org.evm.lib.base.exception.BaseException;

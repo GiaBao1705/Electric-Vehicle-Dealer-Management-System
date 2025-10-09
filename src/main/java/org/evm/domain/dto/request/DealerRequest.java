@@ -1,4 +1,4 @@
-package org.evm.domain.dto.dealer.request;
+package org.evm.domain.dto.request;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;

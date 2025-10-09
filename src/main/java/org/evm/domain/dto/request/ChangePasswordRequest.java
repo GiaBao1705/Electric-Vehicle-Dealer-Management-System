@@ -1,4 +1,4 @@
-package org.evm.domain.dto.account.request;
+package org.evm.domain.dto.request;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;

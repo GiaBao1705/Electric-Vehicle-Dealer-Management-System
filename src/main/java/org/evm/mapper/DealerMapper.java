@@ -1,6 +1,6 @@
 package org.evm.mapper;
 
-import org.evm.domain.dto.dealer.response.DealerResponse;
+import org.evm.domain.dto.response.DealerResponse;
 import org.evm.domain.entity.Dealer;
 
 public class DealerMapper {

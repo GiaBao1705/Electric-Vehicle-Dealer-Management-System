@@ -1,7 +1,7 @@
 package org.evm.service;
 
-import org.evm.domain.dto.dealer.request.DealerRequest;
-import org.evm.domain.dto.dealer.response.DealerResponse;
+import org.evm.domain.dto.request.DealerRequest;
+import org.evm.domain.dto.response.DealerResponse;
 import org.evm.lib.base.dto.BaseResponse;
 
 import java.util.List;

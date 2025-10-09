@@ -1,7 +1,7 @@
 package org.evm.service;
 
 import org.evm.domain.dto.AccountDto;
-import org.evm.domain.dto.account.request.RegisterAccountRequest;
+import org.evm.domain.dto.request.RegisterAccountRequest;
 import org.evm.lib.base.dto.BaseResponse;
 
 import java.util.List;

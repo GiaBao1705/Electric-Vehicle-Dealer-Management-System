@@ -1,4 +1,4 @@
-package org.evm.domain.dto.auth.response;
+package org.evm.domain.dto.response;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;

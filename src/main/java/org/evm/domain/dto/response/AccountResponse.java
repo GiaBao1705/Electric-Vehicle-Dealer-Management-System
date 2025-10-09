@@ -1,4 +1,4 @@
-package org.evm.domain.dto.account.response;
+package org.evm.domain.dto.response;
 
 import org.evm.domain.entity.AccountRole;
 

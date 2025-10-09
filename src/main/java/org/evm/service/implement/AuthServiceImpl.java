@@ -2,8 +2,8 @@ package org.evm.service.implement;
 
 import lombok.RequiredArgsConstructor;
 import org.evm.domain.constant.JwtTokenType;
-import org.evm.domain.dto.auth.request.AuthRequest;
-import org.evm.domain.dto.auth.response.AuthResponse;
+import org.evm.domain.dto.request.AuthRequest;
+import org.evm.domain.dto.response.AuthResponse;
 import org.evm.lib.ErrorCode;
 import org.evm.lib.base.dto.BaseResponse;
 import org.evm.repository.AccountRepository;
@@ -42,7 +42,6 @@ public class AuthServiceImpl implements AuthService {
                     .toList();
             var accessToken = jwtService.generateToken(user.getUsername(), roleNames, JwtTokenType.ACCESS_TOKEN);
             tokenMap.put(JwtTokenType.ACCESS_TOKEN, accessToken);
-
             AuthResponse response = new AuthResponse(accessToken, roleNames);
             return BaseResponse.success("Login successful", response);
 

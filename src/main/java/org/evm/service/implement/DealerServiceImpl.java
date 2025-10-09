@@ -2,8 +2,8 @@ package org.evm.service.implement;
 
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
-import org.evm.domain.dto.dealer.request.DealerRequest;
-import org.evm.domain.dto.dealer.response.DealerResponse;
+import org.evm.domain.dto.request.DealerRequest;
+import org.evm.domain.dto.response.DealerResponse;
 import org.evm.domain.entity.Dealer;
 import org.evm.domain.entity.Manufacturer;
 import org.evm.domain.entity.Promotion;
