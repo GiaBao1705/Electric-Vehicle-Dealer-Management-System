@@ -38,7 +38,7 @@ public enum ErrorCode {
     ACCOUNT_NOT_VERIFY(1012, "This account has not been verified", HttpStatus.UNAUTHORIZED),
     TOKEN_INVALID(1013, "Invalid token", HttpStatus.BAD_REQUEST),
     // 401 - Unauthorized
-    UNAUTHORIZED(1014, "The user is not logged in or the session has expired.", HttpStatus.BAD_REQUEST),
+    UNAUTHORIZED(1014, "The user is not logged in or the session has expired.", HttpStatus.UNAUTHORIZED),
     INVALID_EMAIL_DOMAIN(1015, "Only emails with @fpt.edu.vn or @fe.edu.vn are allowed.", HttpStatus.BAD_REQUEST),
     PASSWORD_CONFIRM_NOT_MATCH(1016, "Password confirmation does not match", HttpStatus.BAD_REQUEST),
 
@@ -172,15 +172,4 @@ public enum ErrorCode {
         this.status = status;
     }
 
-    public int getCode() {
-        return code;
-    }
-
-    public String getMessage() {
-        return message;
-    }
-
-    public HttpStatus getStatus() {
-        return status;
-    }
 }

@@ -4,6 +4,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.evm.domain.dto.AccountDto;
+import org.evm.domain.dto.account.request.ChangePasswordRequest;
 import org.evm.domain.dto.account.request.RegisterAccountRequest;
 import org.evm.lib.base.dto.BaseResponse;
 import org.evm.service.AccountService;
@@ -62,7 +63,7 @@ public class AccountController {
     @Operation(
             summary = "Change account password"
     )
-    public ResponseEntity<?> changePassword(@Valid @RequestBody AccountDto accountDto) {
-        return ResponseEntity.ok(null);
+    public ResponseEntity<?> changePassword(@Valid @RequestBody ChangePasswordRequest request) {
+        return ResponseEntity.ok("Feature not implemented yet");
     }
 }

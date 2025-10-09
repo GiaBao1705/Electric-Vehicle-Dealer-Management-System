@@ -1,6 +1,7 @@
 package org.evm.config.security;
 
 import lombok.RequiredArgsConstructor;
+import org.evm.security.CustomAuthenticationEntryPoint;
 import org.evm.security.JwtAuthenticationFilter;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -17,6 +18,8 @@ public class SecurityConfig {
 
     private final JwtAuthenticationFilter jwtAuthenticationFilter;
     private final CorsConfig corsConfig;
+    private final CustomAuthenticationEntryPoint authenticationEntryPoint;
+
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http.csrf(AbstractHttpConfigurer::disable)
@@ -30,11 +33,12 @@ public class SecurityConfig {
                             "/v3/api-docs/**",
                             "/api-docs",
                             "/api-docs/**",
-                            "/actuator/health",
-                            "/accounts/**"
+                            "/actuator/health"
                         ).permitAll()
 
                         .anyRequest().authenticated())
+                .exceptionHandling(exception -> exception
+                        .authenticationEntryPoint(authenticationEntryPoint))
                 .addFilterBefore(this.jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
         return http.build();
     }

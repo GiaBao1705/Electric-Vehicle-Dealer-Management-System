@@ -5,6 +5,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.time.LocalDateTime;
 import java.util.UUID;
 
 @Data
@@ -17,4 +18,6 @@ public class DealerResponse {
     private String address;
     private String phone;
     private String email;
+    private LocalDateTime createdAt;
+
 }

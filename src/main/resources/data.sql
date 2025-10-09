@@ -115,7 +115,7 @@ INSERT INTO accounts (
 )
 VALUES (
            uuid_generate_v4 (),
-           'staff@evm.local',
+           'dlstaff@evm.local',
            'staff',
            crypt ('Staff#123', gen_salt ('bf', 10)),
            '+10000000002',

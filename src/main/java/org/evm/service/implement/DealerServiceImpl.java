@@ -3,7 +3,7 @@ package org.evm.service.implement;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.evm.domain.dto.dealer.request.DealerRequest;
-import org.evm.domain.dto.dealer.response.DealerDto;
+import org.evm.domain.dto.dealer.response.DealerResponse;
 import org.evm.domain.entity.Dealer;
 import org.evm.domain.entity.Manufacturer;
 import org.evm.domain.entity.Promotion;
@@ -32,7 +32,7 @@ public class DealerServiceImpl implements DealerService {
 
     @Override
     @Transactional
-    public BaseResponse<DealerDto> create(DealerRequest request) {
+    public BaseResponse<DealerResponse> create(DealerRequest request) {
         // uniqueness check
         dealerRepository.findByCode(request.getCode()).ifPresent(d -> {
             throw new BaseException(ErrorCode.CONSTRAINT_VIOLATION);
@@ -58,13 +58,13 @@ public class DealerServiceImpl implements DealerService {
     }
 
     @Override
-    public BaseResponse<List<DealerDto>> findAll() {
+    public BaseResponse<List<DealerResponse>> findAll() {
         var dealers = dealerRepository.findAll().stream().map(DealerMapper::toDto).toList();
         return BaseResponse.success("success", dealers);
     }
 
     @Override
-    public BaseResponse<DealerDto> findById(UUID id) {
+    public BaseResponse<DealerResponse> findById(UUID id) {
         Dealer dealer = dealerRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Dealer not found with id: " + id));
         return BaseResponse.success("success", DealerMapper.toDto(dealer));
@@ -72,7 +72,7 @@ public class DealerServiceImpl implements DealerService {
 
     @Override
     @Transactional
-    public BaseResponse<DealerDto> update(UUID id, DealerRequest request) {
+    public BaseResponse<DealerResponse> update(UUID id, DealerRequest request) {
         Dealer dealer = dealerRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Dealer not found with id: " + id));
         if (!dealer.getCode().equals(request.getCode())) {
