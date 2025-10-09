@@ -1,13 +1,14 @@
 package org.evm.exception;
 
-import org.evm.lib.ErrorCode;
-import org.evm.lib.base.dto.BaseResponse;
+import org.evm.lib.api.ApiResponse;
 import org.evm.lib.base.exception.BaseException;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.validation.ConstraintViolationException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -18,51 +19,76 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
-    @ExceptionHandler(AuthenticationException.class)
+    @ExceptionHandler({
+            AuthenticationException.class,
+            BadCredentialsException.class
+    })
     @ResponseStatus(HttpStatus.UNAUTHORIZED)
-    public BaseResponse<?> handleAuthenticationException(AuthenticationException ex) {
+    public ResponseEntity<ApiResponse<Object>> handleAuthenticationException(AuthenticationException ex) {
         log.warn("[Security] Authentication failed: {}", ex.getMessage());
-        return BaseResponse.failure(ErrorCode.UNAUTHORIZED);
+        var response = ApiResponse.<Object>builder()
+                .success(false)
+                .message(ex.getMessage()).build();
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(response);
     }
 
     @ExceptionHandler(AccessDeniedException.class)
     @ResponseStatus(HttpStatus.FORBIDDEN)
-    public BaseResponse<?> handleAccessDeniedException(AccessDeniedException ex) {
+    public ResponseEntity<ApiResponse<Object>> handleAccessDeniedException(AccessDeniedException ex) {
         log.warn("[Security] Access denied: {}", ex.getMessage());
-        return BaseResponse.failure(ErrorCode.ACCESS_DENIED);
+        var response = ApiResponse.<Object>builder()
+                .success(false)
+                .message(ex.getMessage()).build();
+        return ResponseEntity.status(HttpStatus.FORBIDDEN).body(response);
     }
 
     @ExceptionHandler(EntityNotFoundException.class)
     @ResponseStatus(HttpStatus.NOT_FOUND)
-    public BaseResponse<?> handleEntityNotFound(EntityNotFoundException ex) {
+    public ResponseEntity<ApiResponse<Object>> handleEntityNotFound(EntityNotFoundException ex) {
         log.warn("[Entity] Not found: {}", ex.getMessage());
-        return BaseResponse.failure(ErrorCode.ENTITY_NOT_FOUND);
+        var response = ApiResponse.<Object>builder()
+                .success(false)
+                .message(ex.getMessage()).build();
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
+
     }
 
     @ExceptionHandler(BaseException.class)
-    public BaseResponse<?> handleBaseException(BaseException ex) {
+    public ResponseEntity<ApiResponse<Object>> handleBaseException(BaseException ex) {
         log.error("[Application] BaseException: {}", ex.getMessage());
-        return BaseResponse.failure(ex.getErrorCode());
+        var response = ApiResponse.<Object>builder()
+                .success(false)
+                .message(ex.getMessage()).build();
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
-    public BaseResponse<?> handleValidationError(MethodArgumentNotValidException ex) {
+    public ResponseEntity<ApiResponse<Object>> handleValidationError(MethodArgumentNotValidException ex) {
         log.warn("[Validation] Validation failed: {}", ex.getMessage());
-        return BaseResponse.failure(ErrorCode.VALIDATION_FAILED);
+        var response = ApiResponse.<Object>builder()
+                .success(false)
+                .message(ex.getMessage()).build();
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
     }
 
     @ExceptionHandler(ConstraintViolationException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
-    public BaseResponse<?> handleConstraintViolation(ConstraintViolationException ex) {
+    public ResponseEntity<ApiResponse<Object>> handleConstraintViolation(ConstraintViolationException ex) {
         log.warn("[Validation] Constraint violation: {}", ex.getMessage());
-        return BaseResponse.failure(ErrorCode.CONSTRAINT_VIOLATION);
+        var response = ApiResponse.<Object>builder()
+                .success(false)
+                .message(ex.getMessage()).build();
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
     }
 
     @ExceptionHandler(Exception.class)
     @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
-    public BaseResponse<?> handleGenericException(Exception ex) {
+    public ResponseEntity<ApiResponse<Object>> handleGenericException(Exception ex) {
         log.error("[System] Unexpected error: {}", ex.getMessage(), ex);
-        return BaseResponse.failure(ErrorCode.INTERNAL_SERVER_ERROR);
+        var response = ApiResponse.<Object>builder()
+                .success(false)
+                .message(ex.getMessage()).build();
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
     }
 }

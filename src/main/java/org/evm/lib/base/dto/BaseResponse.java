@@ -8,47 +8,47 @@ import lombok.NoArgsConstructor;
 @Data
 @NoArgsConstructor
 public class BaseResponse<T> {
-    private int status;
+    private boolean success;
     private String message;
     @JsonInclude(JsonInclude.Include.NON_NULL)
     private String error;
     private T data;
 
-    public BaseResponse(int status, String message, T data) {
-        this.status = status;
+    public BaseResponse(boolean success, String message, T data) {
+        this.success = success;
         this.message = message;
         this.data = data;
         this.error = null;
     }
 
-    public BaseResponse(int status, String message, String error, T data) {
-        this.status = status;
+    public BaseResponse(boolean success, String message, String error, T data) {
+        this.success = success;
         this.message = message;
         this.error = error;
         this.data = data;
     }
 
     public static <T> BaseResponse<T> success(T data) {
-        return new BaseResponse<>(200, "Success", data);
+        return new BaseResponse<>(true, "Success", data);
     }
 
     public static <T> BaseResponse<T> success(String message, T data) {
-        return new BaseResponse<>(200, message, data);
+        return new BaseResponse<>(true, message, data);
     }
 
     public static <T> BaseResponse<T> successMessage(String message) {
-        return new BaseResponse<>(200, message, null);
+        return new BaseResponse<>(true, message, null);
     }
 
     public static <T> BaseResponse<T> failure(ErrorCode errorCode) {
-        return new BaseResponse<>(errorCode.getStatus().value(), errorCode.getMessage(), errorCode.name(), null);
+        return new BaseResponse<>(false, errorCode.getMessage(), errorCode.name(), null);
     }
 
     public static <T> BaseResponse<T> error(String message) {
-        return new BaseResponse<>(500, message, null);
+        return new BaseResponse<>(false, message, null);
     }
 
-    public static <T> BaseResponse<T> of(int status, String message, T data) {
+    public static <T> BaseResponse<T> of(boolean status, String message, T data) {
         return new BaseResponse<>(status, message, data);
     }
 }

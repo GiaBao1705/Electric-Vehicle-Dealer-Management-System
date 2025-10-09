@@ -30,7 +30,7 @@ public class DealerController {
     )
     public ResponseEntity<BaseResponse<DealerResponse>> createDealer(@Valid @RequestBody DealerRequest request) {
         var result = dealerService.create(request);
-        return ResponseEntity.status(result.getStatus()).body(result);
+        return ResponseEntity.ok(result);
     }
 
     @GetMapping
@@ -41,7 +41,7 @@ public class DealerController {
     )
     public ResponseEntity<BaseResponse<List<DealerResponse>>> getDealers() {
         var result = dealerService.findAll();
-        return ResponseEntity.status(result.getStatus()).body(result);
+        return ResponseEntity.ok(result);
     }
 
     @GetMapping("/{id}")
@@ -50,7 +50,7 @@ public class DealerController {
     )
     public ResponseEntity<BaseResponse<DealerResponse>> getDealerById(@PathVariable UUID id) {
         var result = dealerService.findById(id);
-        return ResponseEntity.status(result.getStatus()).body(result);
+        return ResponseEntity.ok(result);
     }
 
     @PutMapping("/{id}")
@@ -59,7 +59,7 @@ public class DealerController {
     )
     public ResponseEntity<BaseResponse<DealerResponse>> updateDealer(@PathVariable UUID id, @Valid @RequestBody DealerRequest request) {
         var result = dealerService.update(id, request);
-        return ResponseEntity.status(result.getStatus()).body(result);
+        return ResponseEntity.ok(result);
     }
 
 }

@@ -30,7 +30,7 @@ public class AccountController {
     )
     public ResponseEntity<BaseResponse<AccountResponse>> createAccount(@RequestBody RegisterAccountRequest request) {
         var response = accountService.createAccount(request);
-        return ResponseEntity.status(response.getStatus()).body(response);
+        return ResponseEntity.ok(response);
     }
 
     @GetMapping({ "{id}" })
@@ -39,7 +39,7 @@ public class AccountController {
     )
     public ResponseEntity<BaseResponse<AccountResponse>> getAccountById(@PathVariable("id") UUID id) {
         var result = accountService.getAccountById(id);
-        return ResponseEntity.status(result.getStatus()).body(result);
+        return ResponseEntity.ok(result);
     }
 
     @GetMapping
@@ -48,7 +48,7 @@ public class AccountController {
     )
     public ResponseEntity<BaseResponse<List<AccountResponse>>> getAllAccounts() {
         var result = accountService.getAllAccount();
-        return ResponseEntity.status(result.getStatus()).body(result);
+        return ResponseEntity.ok(result);
     }
 
     @PutMapping()
@@ -57,7 +57,7 @@ public class AccountController {
     )
     public ResponseEntity<BaseResponse<AccountResponse>> updateAccount(@RequestBody AccountDto updateAccountResponse) {
         var result = accountService.updateAccount(updateAccountResponse);
-        return ResponseEntity.status(200).body(result);
+        return ResponseEntity.ok(result);
     }
 
     @PutMapping("/password")
