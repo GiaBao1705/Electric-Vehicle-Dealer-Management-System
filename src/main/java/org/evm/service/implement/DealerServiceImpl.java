@@ -32,10 +32,10 @@ public class DealerServiceImpl implements DealerService {
 
     @Override
     @Transactional
-    public BaseResponse<DealerResponse> create(DealerRequest request) {
+    public DealerResponse create(DealerRequest request) {
         // uniqueness check
         dealerRepository.findByCode(request.getCode()).ifPresent(d -> {
-            throw new BaseException(ErrorCode.CONSTRAINT_VIOLATION);
+            throw new EntityNotFoundException("Dealer with code " + request.getCode() + " not found");
         });
         Manufacturer manufacturer = manufacturerRepository.findById(request.getManufacturerId())
                 .orElseThrow(() -> new EntityNotFoundException("Manufacturer not found with id: " + request.getManufacturerId()));
@@ -54,30 +54,30 @@ public class DealerServiceImpl implements DealerService {
                 .promotion(promotion)
                 .build();
         Dealer saved = dealerRepository.save(dealer);
-        return BaseResponse.success("success", DealerMapper.toDto(saved));
+        return DealerMapper.toDto(saved);
     }
 
     @Override
-    public BaseResponse<List<DealerResponse>> findAll() {
+    public List<DealerResponse> findAll() {
         var dealers = dealerRepository.findAll().stream().map(DealerMapper::toDto).toList();
-        return BaseResponse.success("success", dealers);
+        return dealers;
     }
 
     @Override
-    public BaseResponse<DealerResponse> findById(UUID id) {
+    public DealerResponse findById(UUID id) {
         Dealer dealer = dealerRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Dealer not found with id: " + id));
-        return BaseResponse.success("success", DealerMapper.toDto(dealer));
+        return  DealerMapper.toDto(dealer);
     }
 
     @Override
     @Transactional
-    public BaseResponse<DealerResponse> update(UUID id, DealerRequest request) {
+    public DealerResponse update(UUID id, DealerRequest request) {
         Dealer dealer = dealerRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Dealer not found with id: " + id));
         if (!dealer.getCode().equals(request.getCode())) {
             dealerRepository.findByCode(request.getCode()).ifPresent(d -> {
-                throw new BaseException(ErrorCode.CONSTRAINT_VIOLATION);
+                throw new EntityNotFoundException("Dealer with code " + request.getCode() + " not found");
             });
             dealer.setCode(request.getCode());
         }
@@ -98,7 +98,7 @@ public class DealerServiceImpl implements DealerService {
             dealer.setPromotion(null);
         }
         Dealer updated = dealerRepository.save(dealer);
-        return BaseResponse.success("success", DealerMapper.toDto(updated));
+        return DealerMapper.toDto(updated);
     }
 }
 

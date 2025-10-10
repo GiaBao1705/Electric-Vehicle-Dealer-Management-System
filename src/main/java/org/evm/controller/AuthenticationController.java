@@ -10,6 +10,7 @@ import org.evm.lib.api.ApiResponse;
 import org.evm.lib.api.Responses;
 import org.evm.lib.base.dto.BaseResponse;
 import org.evm.service.AuthService;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -44,8 +45,8 @@ public class AuthenticationController {
     @Operation(
             summary = "Logout the current user"
     )
-    public ResponseEntity<BaseResponse<AuthResponse>> logout() {
+    public ResponseEntity<ApiResponse<AuthResponse>> logout() {
         var result = authService.logout();
-        return ResponseEntity.ok(result);
+        return Responses.<AuthResponse>with(HttpStatus.OK).body(result);
     }
 }

@@ -24,7 +24,7 @@ public class AccountServiceImpl implements AccountService {
     private final AccountRepository accountRepository;
 
     @Override
-    public BaseResponse<AccountResponse> createAccount(RegisterAccountRequest request) {
+    public AccountResponse createAccount(RegisterAccountRequest request) {
         var account = Account.builder()
                 .email(request.getEmail())
                 .username(request.getUsername())
@@ -33,37 +33,37 @@ public class AccountServiceImpl implements AccountService {
                 .build();
         try {
             Account savedAccount = accountRepository.save(account);
-            return BaseResponse.success("success", AccountMapper.mapToAccountDto(savedAccount));
+            return AccountMapper.mapToAccountDto(savedAccount);
         } catch (BaseException e) {
-            throw new BaseException(e.getErrorCode());
+            throw new BaseException("Failed to create account: " + e.getMessage());
         }
     }
 
     @Override
-    public BaseResponse<List<AccountResponse>> getAllAccount() {
+    public List<AccountResponse> getAllAccount() {
         var accounts = accountRepository.findAll();
         List<AccountResponse> accountDtos = new ArrayList<>();
         for (Account account : accounts) {
             accountDtos.add(AccountMapper.mapToAccountDto(account));
         }
-        return BaseResponse.success("success", accountDtos);
+        return accountDtos;
     }
 
     @Override
-    public BaseResponse<AccountResponse> getAccountById(UUID id) {
+    public AccountResponse getAccountById(UUID id) {
         var account = accountRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Account not found with id: " + id));
-        return BaseResponse.success("success", AccountMapper.mapToAccountDto(account));
+        return AccountMapper.mapToAccountDto(account);
     }
 
     @Override
-    public BaseResponse<AccountResponse> updateAccount(AccountDto accountDto) {
+    public AccountResponse updateAccount(AccountDto accountDto) {
         var account = accountRepository.findById(accountDto.getId())
                 .orElseThrow(() -> new EntityNotFoundException("Account not found with id: " + accountDto.getId()));
         try {
             account.setHashPassword(accountDto.getPassword());
             var updateAccountObj = accountRepository.save(account);
-            return BaseResponse.success("success", AccountMapper.mapToAccountDto(updateAccountObj));
+            return AccountMapper.mapToAccountDto(updateAccountObj);
         } catch (RuntimeException e) {
             throw new RuntimeException(e.getMessage());
         }

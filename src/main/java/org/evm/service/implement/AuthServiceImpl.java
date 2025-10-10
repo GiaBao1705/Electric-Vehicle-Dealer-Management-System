@@ -53,7 +53,7 @@ public class AuthServiceImpl implements AuthService {
     }
 
     @Override
-    public BaseResponse<AuthResponse> logout() {
-        return BaseResponse.success("Logout successful", null);
+    public AuthResponse logout() {
+        return null;
     }
 }

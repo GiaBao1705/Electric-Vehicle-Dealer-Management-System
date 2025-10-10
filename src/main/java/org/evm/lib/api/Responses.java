@@ -51,20 +51,17 @@ public final class Responses {
         private final HttpHeaders headers = new HttpHeaders();
 //        private String code;
         private String message;
-        private Map<String, Object> errors;
         private boolean success;
 
         private Builder(HttpStatus status) { this.httpStatus = status; }
 
 //        public Builder<T> code(String code) { this.code = code; return this; }
         public Builder<T> message(String message) { this.message = message; return this; }
-        public Builder<T> errors(Map<String, Object> errors) { this.errors = errors; return this; }
         public Builder<T> header(String name, String value) { this.headers.add(name, value); return this; }
         public Builder<T> success(boolean success) { this.success = success; return this; }
         public ResponseEntity<ApiResponse<T>> body(T data) {
             ApiResponse<T> payload = ApiResponse.<T>builder()
                     .message(message != null ? message : httpStatus.getReasonPhrase())
-                    .errors(errors)
                     .success(success)
                     .data(data)
                     .build();

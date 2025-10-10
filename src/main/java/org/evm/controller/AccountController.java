@@ -7,7 +7,8 @@ import org.evm.domain.dto.AccountDto;
 import org.evm.domain.dto.request.ChangePasswordRequest;
 import org.evm.domain.dto.request.RegisterAccountRequest;
 import org.evm.domain.dto.response.AccountResponse;
-import org.evm.lib.base.dto.BaseResponse;
+import org.evm.lib.api.ApiResponse;
+import org.evm.lib.api.Responses;
 import org.evm.service.AccountService;
 import lombok.AllArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -28,36 +29,36 @@ public class AccountController {
     @Operation(
             summary = "Create a new user account"
     )
-    public ResponseEntity<BaseResponse<AccountResponse>> createAccount(@RequestBody RegisterAccountRequest request) {
+    public ResponseEntity<ApiResponse<AccountResponse>> createAccount(@RequestBody RegisterAccountRequest request) {
         var response = accountService.createAccount(request);
-        return ResponseEntity.ok(response);
+        return Responses.ok(response, "Account created successfully");
     }
 
     @GetMapping({ "{id}" })
     @Operation(
             summary = "Get account by ID"
     )
-    public ResponseEntity<BaseResponse<AccountResponse>> getAccountById(@PathVariable("id") UUID id) {
+    public ResponseEntity<ApiResponse<AccountResponse>> getAccountById(@PathVariable("id") UUID id) {
         var result = accountService.getAccountById(id);
-        return ResponseEntity.ok(result);
+        return Responses.ok(result, "Account retrieved successfully");
     }
 
     @GetMapping
     @Operation(
             summary = "Get all accounts"
     )
-    public ResponseEntity<BaseResponse<List<AccountResponse>>> getAllAccounts() {
+    public ResponseEntity<ApiResponse<List<AccountResponse>>> getAllAccounts() {
         var result = accountService.getAllAccount();
-        return ResponseEntity.ok(result);
+        return Responses.ok(result, "Accounts retrieved successfully");
     }
 
     @PutMapping()
     @Operation(
             summary = "Update account by ID"
     )
-    public ResponseEntity<BaseResponse<AccountResponse>> updateAccount(@RequestBody AccountDto updateAccountResponse) {
+    public ResponseEntity<ApiResponse<AccountResponse>> updateAccount(@RequestBody AccountDto updateAccountResponse) {
         var result = accountService.updateAccount(updateAccountResponse);
-        return ResponseEntity.ok(result);
+        return Responses.ok(result, "Account updated successfully");
     }
 
     @PutMapping("/password")
@@ -65,6 +66,6 @@ public class AccountController {
             summary = "Change account password"
     )
     public ResponseEntity<?> changePassword(@Valid @RequestBody ChangePasswordRequest request) {
-        return ResponseEntity.ok("Feature not implemented yet");
+        return Responses.ok(null, "Feature not implemented yet");
     }
 }

@@ -7,5 +7,5 @@ import org.evm.lib.base.dto.BaseResponse;
 
 public interface AuthService {
     AuthResponse login(AuthRequest authRequest);
-    BaseResponse<AuthResponse> logout();
+    AuthResponse logout();
 }
