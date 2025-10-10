@@ -4,7 +4,6 @@ import lombok.RequiredArgsConstructor;
 import org.evm.domain.constant.JwtTokenType;
 import org.evm.domain.dto.request.AuthRequest;
 import org.evm.domain.dto.response.AuthResponse;
-import org.evm.lib.base.dto.BaseResponse;
 import org.evm.repository.AccountRepository;
 import org.evm.service.AuthService;
 import org.evm.service.JwtService;

@@ -5,7 +5,6 @@ import org.evm.domain.dto.AccountDto;
 import org.evm.domain.dto.request.RegisterAccountRequest;
 import org.evm.domain.dto.response.AccountResponse;
 import org.evm.domain.entity.Account;
-import org.evm.lib.base.dto.BaseResponse;
 import org.evm.lib.base.exception.BaseException;
 import org.evm.mapper.AccountMapper;
 import org.evm.repository.AccountRepository;
