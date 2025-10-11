@@ -1,87 +1,137 @@
 package org.evm.exception;
 
-import org.evm.lib.api.ApiResponse;
-import org.evm.lib.base.exception.BaseException;
-import jakarta.persistence.EntityNotFoundException;
-import jakarta.validation.ConstraintViolationException;
 import lombok.extern.slf4j.Slf4j;
+import org.evm.lib.api.ApiResponse;
+import org.evm.lib.api.Responses;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.AccessDeniedException;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.authorization.AuthorizationDeniedException;
 import org.springframework.security.core.AuthenticationException;
+import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+
+import java.util.HashMap;
+import java.util.Map;
 
 @Slf4j
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
     @ExceptionHandler({
+            AuthException.class,
             AuthenticationException.class,
             BadCredentialsException.class,
     })
     public ResponseEntity<ApiResponse<Object>> handleAuthenticationException(AuthenticationException ex) {
-        log.warn("[Security] Authentication failed: {}", ex.getMessage());
-        var response = ApiResponse.<Object>builder()
+        return Responses.withStatus(HttpStatus.UNAUTHORIZED)
                 .success(false)
-                .message(ex.getMessage()).build();
-        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(response);
+                .message(ex.getMessage())
+                .build();
     }
 
-    @ExceptionHandler(AccessDeniedException.class)
-    public ResponseEntity<ApiResponse<Object>> handleAccessDeniedException(AccessDeniedException ex) {
-        log.warn("[Security] Access denied: {}", ex.getMessage());
-        var response = ApiResponse.<Object>builder()
+    @ExceptionHandler({
+            AuthorizationDeniedException.class,
+    })
+    public ResponseEntity<ApiResponse<Object>> handleAuthorizationDeniedException(AuthorizationDeniedException ex) {
+        return Responses.withStatus(HttpStatus.FORBIDDEN)
                 .success(false)
-                .message(ex.getMessage()).build();
-        return ResponseEntity.status(HttpStatus.FORBIDDEN).body(response);
+                .message(ex.getMessage())
+                .build();
     }
 
-    @ExceptionHandler(EntityNotFoundException.class)
-    public ResponseEntity<ApiResponse<Object>> handleEntityNotFound(EntityNotFoundException ex) {
-        log.warn("[Entity] Not found: {}", ex.getMessage());
-        var response = ApiResponse.<Object>builder()
-                .success(false)
-                .message(ex.getMessage()).build();
-        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
+    /**
+     * Handle custom ValidationException
+     */
+    @ExceptionHandler(ValidationException.class)
+    public ResponseEntity<ApiResponse<Map<String, String>>> handleValidationException(ValidationException ex) {
+        Map<String, String> errors = ex.getErrors();
+        String message = ex.getMessage();
 
+        if (errors.isEmpty()) {
+            return Responses.<Map<String, String>>withStatus(HttpStatus.BAD_REQUEST)
+                    .message(message)
+                    .success(false)
+                    .body(null);
+        }
+
+        return Responses.<Map<String, String>>withStatus(HttpStatus.BAD_REQUEST)
+                .message(message)
+                .success(false)
+                .body(errors);
     }
 
-    @ExceptionHandler(BaseException.class)
-    public ResponseEntity<ApiResponse<Object>> handleBaseException(BaseException ex) {
-        log.error("[Application] BaseException: {}", ex.getMessage());
-        var response = ApiResponse.<Object>builder()
-                .success(false)
-                .message(ex.getMessage()).build();
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
-    }
-
+    /**
+     * Handle Spring's @Valid annotation validation errors
+     */
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<ApiResponse<Object>> handleValidationError(MethodArgumentNotValidException ex) {
-        log.warn("[Validation] Validation failed: {}", ex.getMessage());
-        var response = ApiResponse.<Object>builder()
+    public ResponseEntity<ApiResponse<Map<String, String>>> handleMethodArgumentNotValid(MethodArgumentNotValidException ex) {
+        Map<String, String> errors = new HashMap<>();
+        ex.getBindingResult()
+                .getAllErrors()
+                .forEach(error -> {
+                    String fieldName = ((FieldError) error).getField();
+                    String errorMessage = error.getDefaultMessage();
+                    errors.put(fieldName, errorMessage);
+                });
+
+        return Responses.<Map<String, String>>withStatus(HttpStatus.BAD_REQUEST)
+                .message("Validation failed")
                 .success(false)
-                .message(ex.getMessage()).build();
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
+                .body(errors);
     }
 
-    @ExceptionHandler(ConstraintViolationException.class)
-    public ResponseEntity<ApiResponse<Object>> handleConstraintViolation(ConstraintViolationException ex) {
-        log.warn("[Validation] Constraint violation: {}", ex.getMessage());
-        var response = ApiResponse.<Object>builder()
+    /**
+     * Handle type mismatch errors (e.g., passing string when number expected)
+     */
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    public ResponseEntity<ApiResponse<Void>> handleTypeMismatch(MethodArgumentTypeMismatchException ex) {
+        String message = String.format("Invalid value for parameter '%s': expected type %s",
+                ex.getName(),
+                ex.getRequiredType() != null ? ex.getRequiredType().getSimpleName() : "unknown");
+
+        return Responses.<Void>withStatus(HttpStatus.BAD_REQUEST)
+                .message(message)
                 .success(false)
-                .message(ex.getMessage()).build();
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
+                .build();
     }
 
+    /**
+     * Handle malformed JSON errors
+     */
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ResponseEntity<ApiResponse<Void>> handleHttpMessageNotReadable(HttpMessageNotReadableException ex) {
+        return Responses.<Void>withStatus(HttpStatus.BAD_REQUEST)
+                .message("Malformed JSON request")
+                .success(false)
+                .build();
+    }
+
+    /**
+     * Handle illegal argument exceptions
+     */
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ResponseEntity<ApiResponse<Void>> handleIllegalArgument(IllegalArgumentException ex) {
+        return Responses.<Void>withStatus(HttpStatus.BAD_REQUEST)
+                .message(ex.getMessage())
+                .success(false)
+                .build();
+    }
+
+    /**
+     * Handle all other unhandled exceptions
+     */
     @ExceptionHandler(Exception.class)
-    public ResponseEntity<ApiResponse<Object>> handleGenericException(Exception ex) {
-        log.error("[System] Unexpected error: {}", ex.getMessage(), ex);
-        var response = ApiResponse.<Object>builder()
+    public ResponseEntity<ApiResponse<Void>> handleGeneralException(Exception ex) {
+        log.error("Unhandled exception occurred", ex);
+
+        return Responses.<Void>withStatus(HttpStatus.INTERNAL_SERVER_ERROR)
+                .message("An unexpected error occurred")
                 .success(false)
-                .message(ex.getMessage()).build();
-        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
+                .build();
     }
 }

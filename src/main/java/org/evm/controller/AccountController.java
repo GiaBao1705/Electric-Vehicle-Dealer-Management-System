@@ -12,6 +12,7 @@ import org.evm.lib.api.Responses;
 import org.evm.service.AccountService;
 import lombok.AllArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -20,6 +21,7 @@ import java.util.UUID;
 @AllArgsConstructor
 @RestController
 @RequestMapping("/accounts")
+@PreAuthorize("hasRole('ROLE_ADMIN')")
 @Tag(name = "Account Management", description = "User account management and profile endpoints")
 public class AccountController {
 
@@ -34,7 +36,7 @@ public class AccountController {
         return Responses.ok(response, "Account created successfully");
     }
 
-    @GetMapping({ "{id}" })
+    @GetMapping({"{id}"})
     @Operation(
             summary = "Get account by ID"
     )
@@ -47,6 +49,7 @@ public class AccountController {
     @Operation(
             summary = "Get all accounts"
     )
+
     public ResponseEntity<ApiResponse<List<AccountResponse>>> getAllAccounts() {
         var result = accountService.getAllAccount();
         return Responses.ok(result, "Accounts retrieved successfully");
@@ -56,16 +59,16 @@ public class AccountController {
     @Operation(
             summary = "Update account by ID"
     )
-    public ResponseEntity<ApiResponse<AccountResponse>> updateAccount(@RequestBody AccountDto updateAccountResponse) {
+    public ResponseEntity<ApiResponse<Void>> updateAccount(@RequestBody AccountDto updateAccountResponse) {
         var result = accountService.updateAccount(updateAccountResponse);
-        return Responses.ok(result, "Account updated successfully");
+        return Responses.noContent("Account updated successfully");
     }
 
     @PutMapping("/password")
     @Operation(
             summary = "Change account password"
     )
-    public ResponseEntity<?> changePassword(@Valid @RequestBody ChangePasswordRequest request) {
-        return Responses.ok(null, "Feature not implemented yet");
+    public ResponseEntity<ApiResponse<Void>> changePassword(@Valid @RequestBody ChangePasswordRequest request) {
+        return Responses.noContent("Feature not implemented yet");
     }
 }

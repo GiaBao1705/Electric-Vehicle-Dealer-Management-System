@@ -25,7 +25,7 @@ public class AuthenticationController {
     @Operation(
             summary = "Login with username and password"
     )
-    public ResponseEntity<ApiResponse<AuthResponse>> loginV2(@Valid @RequestBody AuthRequest request) {
+    public ResponseEntity<ApiResponse<AuthResponse>> login(@Valid @RequestBody AuthRequest request) {
         var result = authService.login(request);
         return Responses.ok(result, "Login successful");
 
@@ -37,6 +37,6 @@ public class AuthenticationController {
     )
     public ResponseEntity<ApiResponse<AuthResponse>> logout() {
         var result = authService.logout();
-        return Responses.<AuthResponse>with(HttpStatus.OK).body(result);
+        return Responses.ok(result, "logout successful");
     }
 }

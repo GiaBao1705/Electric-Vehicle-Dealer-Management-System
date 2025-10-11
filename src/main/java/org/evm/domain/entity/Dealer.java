@@ -1,13 +1,10 @@
 package org.evm.domain.entity;
 
 import jakarta.persistence.*;
-import org.evm.lib.base.entity.BaseUUIDEntity;
 import lombok.*;
 
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
 
 @Entity
 @Table(name = ("dealers"))

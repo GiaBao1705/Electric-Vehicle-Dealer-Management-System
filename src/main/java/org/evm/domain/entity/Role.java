@@ -1,7 +1,6 @@
 package org.evm.domain.entity;
 
 import lombok.*;
-import org.evm.lib.base.entity.BaseSequenceEntity;
 import jakarta.persistence.*;
 
 @Entity

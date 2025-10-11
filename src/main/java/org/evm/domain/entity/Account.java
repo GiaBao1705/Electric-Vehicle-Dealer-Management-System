@@ -1,11 +1,9 @@
 package org.evm.domain.entity;
 
-import org.evm.lib.base.entity.BaseUUIDEntity;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.*;
 
-import java.util.List;
 import java.util.Set;
 
 @Entity

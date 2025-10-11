@@ -5,7 +5,8 @@ import org.evm.domain.dto.AccountDto;
 import org.evm.domain.dto.request.RegisterAccountRequest;
 import org.evm.domain.dto.response.AccountResponse;
 import org.evm.domain.entity.Account;
-import org.evm.lib.base.exception.BaseException;
+import org.evm.exception.ValidationException;
+import org.evm.exception.BaseException;
 import org.evm.mapper.AccountMapper;
 import org.evm.repository.AccountRepository;
 import org.evm.service.AccountService;
@@ -34,7 +35,7 @@ public class AccountServiceImpl implements AccountService {
             Account savedAccount = accountRepository.save(account);
             return AccountMapper.mapToAccountDto(savedAccount);
         } catch (BaseException e) {
-            throw new BaseException("Failed to create account: " + e.getMessage());
+            throw new RuntimeException();
         }
     }
 
@@ -57,6 +58,18 @@ public class AccountServiceImpl implements AccountService {
 
     @Override
     public AccountResponse updateAccount(AccountDto accountDto) {
+        //region ON-GOING
+        for (var field : accountDto.getClass().getDeclaredFields()) {
+            field.setAccessible(true);
+            try {
+                if (field.get(accountDto) == null) {
+                    throw new ValidationException("Field " + field.getName() + " is null");
+                }
+            } catch (IllegalAccessException e) {
+                throw new RuntimeException(e);
+            }
+        }
+        //endregion
         var account = accountRepository.findById(accountDto.getId())
                 .orElseThrow(() -> new EntityNotFoundException("Account not found with id: " + accountDto.getId()));
         try {

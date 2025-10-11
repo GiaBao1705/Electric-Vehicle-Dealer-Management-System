@@ -2,7 +2,6 @@ package org.evm.domain.entity;
 
 import jakarta.persistence.*;
 import org.evm.domain.constant.CustomerType;
-import org.evm.lib.base.entity.BaseUUIDEntity;
 import lombok.*;
 
 import java.time.LocalDateTime;

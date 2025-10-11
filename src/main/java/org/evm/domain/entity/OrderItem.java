@@ -3,7 +3,6 @@ package org.evm.domain.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
-import org.evm.lib.base.entity.BaseUUIDEntity;
 
 import java.math.BigDecimal;
 

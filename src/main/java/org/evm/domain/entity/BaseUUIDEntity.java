@@ -1,4 +1,4 @@
-package org.evm.lib.base.entity;
+package org.evm.domain.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
