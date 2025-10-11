@@ -1,10 +1,10 @@
 package org.evm.controller;
 
 import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
-import org.evm.domain.dto.request.DealerRequest;
+import org.evm.domain.dto.request.CreateDealerRequest;
+import org.evm.domain.dto.request.UpdateDealerRequest;
 import org.evm.domain.dto.response.DealerResponse;
 import org.evm.lib.api.ApiResponse;
 import org.evm.lib.api.Responses;
@@ -27,38 +27,30 @@ public class DealerController {
     private final DealerService dealerService;
 
     @PostMapping
-    @Operation(
-            summary = "Create dealer"
-    )
-    public ResponseEntity<ApiResponse<DealerResponse>> createDealer(@Valid @RequestBody DealerRequest request) {
-        var result = dealerService.create(request);
+    @Operation(summary = "Create dealer")
+    public ResponseEntity<ApiResponse<DealerResponse>> createDealer(@Valid @RequestBody CreateDealerRequest request) {
+         var result = dealerService.create(request);
         return Responses.ok(result, "Dealer created successfully");
     }
 
     @GetMapping
-    @Operation(
-            summary = "Get dealers"
-    )
+    @Operation(summary = "Get dealers")
     public ResponseEntity<ApiResponse<List<DealerResponse>>> getDealers() {
         var result = dealerService.findAll();
         return Responses.ok(result, "Dealers retrieved successfully");
     }
 
     @GetMapping("/{id}")
-    @Operation(
-            summary = "Get dealer by ID"
-    )
+    @Operation(summary = "Get dealer by ID")
     public ResponseEntity<ApiResponse<DealerResponse>> getDealerById(@PathVariable UUID id) {
         var result = dealerService.findById(id);
         return Responses.ok(result, "Dealer retrieved successfully");
     }
 
-    @PutMapping("/{id}")
-    @Operation(
-            summary = "Update dealer"
-    )
-    public ResponseEntity<ApiResponse<DealerResponse>> updateDealer(@PathVariable UUID id, @Valid @RequestBody DealerRequest request) {
-        var result = dealerService.update(id, request);
+    @PutMapping("/")
+    @Operation(summary = "Update dealer")
+    public ResponseEntity<ApiResponse<DealerResponse>> updateDealer(@Valid @RequestBody UpdateDealerRequest request) {
+        var result = dealerService.update(request);
         return Responses.ok(result, "Dealer updated successfully");
     }
 
