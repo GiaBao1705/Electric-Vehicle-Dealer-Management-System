@@ -1,7 +1,6 @@
 package org.evm.domain.dto.request;
 
 import jakarta.validation.constraints.Email;
-import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -15,9 +14,6 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 public class UpdateDealerRequest {
-
-    @NotNull
-    private UUID id;
 
     @Size(max = 50)
     private String code;

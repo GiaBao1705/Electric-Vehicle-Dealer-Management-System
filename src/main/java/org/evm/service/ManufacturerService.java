@@ -8,7 +8,10 @@ import java.util.List;
 
 public interface ManufacturerService {
     ManufacturerResponse createManufacturer(CreateManufacturerRequest request);
+
     List<ManufacturerResponse> getAllManufacturer();
+
     ManufacturerResponse getManufacturerById(long id);
-    ManufacturerResponse updateManufacturer(UpdateManufacturerRequest request);
+
+    ManufacturerResponse updateManufacturer(long id, UpdateManufacturerRequest request);
 }

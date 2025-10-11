@@ -34,24 +34,24 @@ public class DealerServiceImpl implements DealerService {
     @Transactional
     public DealerResponse create(CreateDealerRequest request) {
         // uniqueness check
-        try{
-        dealerRepository.findByCode(request.getCode()).ifPresent(d -> {
-            throw new EntityExistsException("Dealer with code " + request.getCode() + " already exists");
-        });
-        Manufacturer manufacturer = manufacturerRepository.findById(request.getManufacturerId())
-                .orElseThrow(() -> new EntityNotFoundException(
-                        "Manufacturer not found with id: " + request.getManufacturerId()));
-        Dealer dealer = Dealer.builder()
-                .code(request.getCode())
-                .name(request.getName())
-                .phone(request.getPhone())
-                .email(request.getEmail())
-                .address(request.getAddress())
-                .manufacturer(manufacturer)
-                .build();
-        Dealer saved = dealerRepository.save(dealer);
-        return DealerMapper.toDto(saved);
-        } catch (IllegalArgumentException e){
+        try {
+            dealerRepository.findByCode(request.getCode()).ifPresent(d -> {
+                throw new EntityExistsException("Dealer with code " + request.getCode() + " already exists");
+            });
+            Manufacturer manufacturer = manufacturerRepository.findById(request.getManufacturerId())
+                    .orElseThrow(() -> new EntityNotFoundException(
+                            "Manufacturer not found with id: " + request.getManufacturerId()));
+            Dealer dealer = Dealer.builder()
+                    .code(request.getCode())
+                    .name(request.getName())
+                    .phone(request.getPhone())
+                    .email(request.getEmail())
+                    .address(request.getAddress())
+                    .manufacturer(manufacturer)
+                    .build();
+            Dealer saved = dealerRepository.save(dealer);
+            return DealerMapper.toDto(saved);
+        } catch (IllegalArgumentException e) {
             throw new IllegalArgumentException(e.getMessage());
         }
 
@@ -71,9 +71,9 @@ public class DealerServiceImpl implements DealerService {
 
     @Override
     @Transactional
-    public DealerResponse update(UpdateDealerRequest request) {
-        Dealer dealer = dealerRepository.findById(request.getId())
-                .orElseThrow(() -> new EntityNotFoundException("Dealer not found with id: " + request.getId()));
+    public DealerResponse update(UUID id, UpdateDealerRequest request) {
+        Dealer dealer = dealerRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Dealer not found with id: " + id));
         if (!dealer.getCode().equals(request.getCode())) {
             dealerRepository.findByCode(request.getCode()).ifPresent(d -> {
                 throw new EntityExistsException("Dealer with code " + request.getCode() + " already exists");

@@ -14,5 +14,5 @@ public interface DealerService {
 
     DealerResponse findById(UUID id);
 
-    DealerResponse update(UpdateDealerRequest request);
+    DealerResponse update(UUID id, UpdateDealerRequest request);
 }

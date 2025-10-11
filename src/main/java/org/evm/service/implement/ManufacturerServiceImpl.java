@@ -50,9 +50,9 @@ public class ManufacturerServiceImpl implements ManufacturerService {
 
     @Override
     @Transactional
-    public ManufacturerResponse updateManufacturer(UpdateManufacturerRequest request) {
-        Manufacturer manufacturer = manufacturerRepository.findById(request.getId())
-                .orElseThrow(() -> new EntityNotFoundException("Manufacturer not found with id: " + request.getId()));
+    public ManufacturerResponse updateManufacturer(long id, UpdateManufacturerRequest request) {
+        Manufacturer manufacturer = manufacturerRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Manufacturer not found with id: " + id));
         if (!manufacturer.getCode().equals(request.getCode())) {
             manufacturerRepository.findByCode(request.getCode()).ifPresent(m -> {
                 throw new IllegalArgumentException("Manufacturer with code " + request.getCode() + " already exists");

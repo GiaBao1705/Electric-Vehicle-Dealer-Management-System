@@ -29,7 +29,7 @@ public class DealerController {
     @PostMapping
     @Operation(summary = "Create dealer")
     public ResponseEntity<ApiResponse<DealerResponse>> createDealer(@Valid @RequestBody CreateDealerRequest request) {
-         var result = dealerService.create(request);
+        var result = dealerService.create(request);
         return Responses.ok(result, "Dealer created successfully");
     }
 
@@ -47,10 +47,10 @@ public class DealerController {
         return Responses.ok(result, "Dealer retrieved successfully");
     }
 
-    @PutMapping("/")
+    @PutMapping("/{id}")
     @Operation(summary = "Update dealer")
-    public ResponseEntity<ApiResponse<DealerResponse>> updateDealer(@Valid @RequestBody UpdateDealerRequest request) {
-        var result = dealerService.update(request);
+    public ResponseEntity<ApiResponse<DealerResponse>> updateDealer(@PathVariable UUID id, @Valid @RequestBody UpdateDealerRequest request) {
+        var result = dealerService.update(id, request);
         return Responses.ok(result, "Dealer updated successfully");
     }
 

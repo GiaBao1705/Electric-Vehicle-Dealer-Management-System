@@ -11,6 +11,7 @@ import org.evm.lib.api.Responses;
 import org.evm.service.ManufacturerService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -18,6 +19,7 @@ import java.util.List;
 @RestController
 @RequiredArgsConstructor
 @RequestMapping(path = "manufacturers")
+@PreAuthorize("hasRole('ROLE_ADMIN')")
 @Tag(name = "Manufacturer Management", description = "Manufacturer management endpoints")
 public class ManufacturerController {
 
@@ -55,8 +57,7 @@ public class ManufacturerController {
             summary = "Update manufacturer"
     )
     public ResponseEntity<ApiResponse<ManufacturerResponse>> updateManufacturer(@PathVariable Long id, @Valid @RequestBody UpdateManufacturerRequest request) {
-        request.setId(id);
-        var result = manufacturerService.updateManufacturer(request);
+        var result = manufacturerService.updateManufacturer(id, request);
         return Responses.ok(result, "Manufacturer updated successfully");
     }
 
