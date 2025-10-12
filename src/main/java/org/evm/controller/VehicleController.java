@@ -3,6 +3,7 @@ package org.evm.controller;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
+import org.evm.domain.dto.request.CreateVehicleRequest;
 import org.evm.domain.entity.Vehicle;
 import org.evm.service.VehicleService;
 import org.springframework.http.ResponseEntity;
@@ -22,9 +23,9 @@ public class VehicleController {
     @Operation(
             summary = "Create vehicle"
     )
-    public ResponseEntity<?> CreateVehicle(@RequestBody Vehicle vehicle) {
-        // Implementation goes here
-        return ResponseEntity.ok(null);
+    public ResponseEntity<Vehicle> createVehicle(@RequestBody CreateVehicleRequest request) {
+        Vehicle created = vehicleService.createVehicle(request);
+        return ResponseEntity.ok(created);
     }
 
     @GetMapping

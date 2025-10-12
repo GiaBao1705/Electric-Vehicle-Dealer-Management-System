@@ -23,6 +23,10 @@ public class VehicleModel extends BaseUUIDEntity {
 //    private double fuel_efficiency; // in MPG or MPGe
 //    private String features; // e.g., Sunroof, Navigation, Bluetooth
 //    private String safety_ratings; // e.g., NHTSA or IIHS ratings
+    private String version;        // Eco, Plus, Premium
+    private Integer rangeKm;       // Quãng đường 1 lần sạc
+    private Double batteryCapacity; // Dung lượng pin
+    private String description;    // Mô tả chi tiết
 
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     @JoinColumn(name = ("manufacturer_id"), nullable = false)

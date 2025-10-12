@@ -122,9 +122,20 @@ public class GlobalExceptionHandler {
                 .build();
     }
 
+
     /**
-     * Handle all other unhandled exceptions
+     * Handle runtime exceptions (business logic errors)
      */
+    @ExceptionHandler(RuntimeException.class)
+    public ResponseEntity<ApiResponse<Void>> handleRuntimeException(RuntimeException ex) {
+        log.warn("Runtime exception: {}", ex.getMessage());
+
+        return Responses.<Void>withStatus(HttpStatus.BAD_REQUEST)
+                .message(ex.getMessage())
+                .success(false)
+                .build();
+    }
+
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ApiResponse<Void>> handleGeneralException(Exception ex) {
         log.error("Unhandled exception occurred", ex);
