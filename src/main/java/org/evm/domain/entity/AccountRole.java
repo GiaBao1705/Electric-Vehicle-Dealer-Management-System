@@ -1,7 +1,6 @@
 package org.evm.domain.entity;
 
 import lombok.*;
-import org.evm.lib.base.entity.BaseUUIDEntity;
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 

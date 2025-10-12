@@ -2,7 +2,7 @@ package org.evm.domain.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
-import org.evm.lib.base.entity.BaseUUIDEntity;
+import org.evm.domain.constant.VehicleStatus;
 
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
@@ -39,6 +39,8 @@ public class Vehicle extends BaseUUIDEntity {
     @Column(length = 50)
     private String color;
 
+    @Enumerated(EnumType.STRING)
+    private VehicleStatus status;
 
     @OneToMany(mappedBy = "vehicles", cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default

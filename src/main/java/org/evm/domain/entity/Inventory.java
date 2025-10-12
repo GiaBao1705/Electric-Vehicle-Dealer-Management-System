@@ -1,6 +1,5 @@
 package org.evm.domain.entity;
 
-import org.evm.lib.base.entity.BaseUUIDEntity;
 import jakarta.persistence.*;
 import lombok.*;
 

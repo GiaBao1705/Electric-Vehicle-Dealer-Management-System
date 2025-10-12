@@ -1,20 +1,23 @@
 package org.evm.domain.dto.request;
 
 import jakarta.validation.constraints.Email;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.util.UUID;
 
 @Data
-public class DealerRequest {
-    @NotBlank
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+public class UpdateDealerRequest {
+
     @Size(max = 50)
     private String code;
 
-    @NotBlank
     @Size(max = 150)
     private String name;
 
@@ -27,9 +30,6 @@ public class DealerRequest {
 
     @Size(max = 255)
     private String address;
-
-    @NotNull
-    private Long manufacturerId; // changed from UUID to Long
 
     private UUID promotionId; // optional
 }

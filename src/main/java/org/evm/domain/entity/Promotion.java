@@ -4,7 +4,6 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 import lombok.*;
-import org.evm.lib.base.entity.BaseUUIDEntity;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -23,7 +22,7 @@ public class Promotion extends BaseUUIDEntity {
 
     @Column(length = 200)
     private String description;
-    
+
     private BigDecimal discountPercentage;
 
     private LocalDateTime startDate;

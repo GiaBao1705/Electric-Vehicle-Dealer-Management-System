@@ -4,7 +4,6 @@ import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.NoArgsConstructor;
-import org.evm.lib.base.entity.BaseUUIDEntity;
 
 import java.time.LocalDateTime;
 import java.util.UUID;

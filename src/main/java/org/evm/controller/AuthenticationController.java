@@ -6,8 +6,10 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.evm.domain.dto.request.AuthRequest;
 import org.evm.domain.dto.response.AuthResponse;
-import org.evm.lib.base.dto.BaseResponse;
+import org.evm.lib.api.ApiResponse;
+import org.evm.lib.api.Responses;
 import org.evm.service.AuthService;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -23,17 +25,18 @@ public class AuthenticationController {
     @Operation(
             summary = "Login with username and password"
     )
-    public ResponseEntity<BaseResponse<AuthResponse>> login(@Valid @RequestBody AuthRequest request) {
+    public ResponseEntity<ApiResponse<AuthResponse>> login(@Valid @RequestBody AuthRequest request) {
         var result = authService.login(request);
-        return ResponseEntity.status(result.getStatus()).body(result);
+        return Responses.ok(result, "Login successful");
+
     }
 
     @PostMapping("/logout")
     @Operation(
             summary = "Logout the current user"
     )
-    public ResponseEntity<BaseResponse<AuthResponse>> logout() {
+    public ResponseEntity<ApiResponse<AuthResponse>> logout() {
         var result = authService.logout();
-        return ResponseEntity.status(result.getStatus()).body(result);
+        return Responses.ok(result, "logout successful");
     }
 }
