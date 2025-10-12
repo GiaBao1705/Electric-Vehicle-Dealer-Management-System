@@ -8,5 +8,5 @@ import java.util.UUID;
 
 @Repository
 public interface VehicleModelRepository extends JpaRepository<VehicleModel, UUID> {
-
+    boolean existsByNameIgnoreCase(String name);
 }

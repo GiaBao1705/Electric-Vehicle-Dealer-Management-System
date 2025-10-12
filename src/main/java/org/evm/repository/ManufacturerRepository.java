@@ -9,4 +9,6 @@ import java.util.Optional;
 @Repository
 public interface ManufacturerRepository extends JpaRepository<Manufacturer, Long> {
     Optional<Manufacturer> findByCode(String code);
+    Optional<Manufacturer> findByNameIgnoreCase(String name);
+
 }

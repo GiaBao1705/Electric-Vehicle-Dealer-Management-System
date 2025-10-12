@@ -1,5 +1,6 @@
 package org.evm.domain.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.*;
 import org.evm.domain.constant.VehicleStatus;
@@ -49,4 +50,14 @@ public class Vehicle extends BaseUUIDEntity {
     //    @ManyToOne
 //    @JoinColumn(name = "current_dealer_id")
 //    private Dealer currentDealer;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "model_id", nullable = false)
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler", "manufacturer"})
+    private VehicleModel model;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "manufacturer_id", nullable = false)
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler", "vehicleModels"})
+    private Manufacturer manufacturer;
 }
