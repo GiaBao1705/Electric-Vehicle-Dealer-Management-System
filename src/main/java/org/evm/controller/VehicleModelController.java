@@ -1,6 +1,7 @@
 package org.evm.controller;
 
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.evm.domain.dto.request.CreateVehicleModelRequest;
 import org.evm.domain.entity.VehicleModel;
@@ -14,6 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/api/vehicle-models")
 @RequiredArgsConstructor
+@Tag(name = "Vehicle Model Management", description = "Vehicle Model management endpoints")
 public class VehicleModelController {
 
     private final VehicleModelService vehicleModelService;
