@@ -4,6 +4,7 @@ import lombok.Data;
 
 @Data
 public class CreateVehicleModelRequest {
+    private Long id;
     private String name;
     private int year;
     private int horsepower;

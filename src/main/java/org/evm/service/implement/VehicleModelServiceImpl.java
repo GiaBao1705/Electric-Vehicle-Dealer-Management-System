@@ -22,8 +22,8 @@ public class VehicleModelServiceImpl implements VehicleModelService {
     @Transactional
     public VehicleModel createVehicleModel (CreateVehicleModelRequest request) {
 
-        Manufacturer vinfast = manufacturerRepository.findByNameIgnoreCase("VinFast")
-                .orElseThrow(() -> new RuntimeException("VinFast manufacturer not found"));
+        Manufacturer vinfast = manufacturerRepository.findById(request.getId())
+                .orElseThrow(() -> new RuntimeException("manufacturer not found"));
 
         // Kiểm tra model đã tồn tại chưa
         boolean exists = vehicleModelRepository.existsByNameIgnoreCase(request.getName());
