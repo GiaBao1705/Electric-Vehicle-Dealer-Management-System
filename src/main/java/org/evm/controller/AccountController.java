@@ -6,6 +6,7 @@ import jakarta.validation.Valid;
 import org.evm.domain.dto.AccountDto;
 import org.evm.domain.dto.request.ChangePasswordRequest;
 import org.evm.domain.dto.request.RegisterAccountRequest;
+import org.evm.domain.dto.request.UpdateAccountRequest;
 import org.evm.domain.dto.response.AccountResponse;
 import org.evm.lib.api.ApiResponse;
 import org.evm.lib.api.Responses;
@@ -59,9 +60,9 @@ public class AccountController {
     @Operation(
             summary = "Update account by ID"
     )
-    public ResponseEntity<ApiResponse<Void>> updateAccount(@RequestBody AccountDto updateAccountResponse) {
-        var result = accountService.updateAccount(updateAccountResponse);
-        return Responses.noContent("Account updated successfully");
+    public ResponseEntity<ApiResponse<Void>> updateAccount(@RequestBody UpdateAccountRequest updateAccountResponse) {
+        accountService.updateAccount(updateAccountResponse);
+        return Responses.ok(null,"Account updated successfully");
     }
 
     @PutMapping("/password")

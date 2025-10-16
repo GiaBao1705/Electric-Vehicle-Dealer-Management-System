@@ -1,6 +1,7 @@
 package org.evm.service;
 
 import org.evm.domain.dto.AccountDto;
+import org.evm.domain.dto.request.UpdateAccountRequest;
 import org.evm.domain.dto.response.AccountResponse;
 import org.evm.domain.dto.request.RegisterAccountRequest;
 
@@ -14,5 +15,5 @@ public interface AccountService {
 
     AccountResponse createAccount(RegisterAccountRequest request);
 
-    AccountResponse updateAccount(AccountDto accountDto);
+    void updateAccount(UpdateAccountRequest accountDto);
 }
