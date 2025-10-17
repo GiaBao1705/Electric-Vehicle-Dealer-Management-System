@@ -95,7 +95,7 @@ public class VehicleModelServiceImpl implements VehicleModelService {
         VehicleModel updated = vehicleModelRepository.save(model);
         return ApiResponse.<VehicleModelResponse>builder()
                 .success(true)
-                .message("Update VehicleModel successful.")
+                .message("Update VehicleModel successful")
                 .data(toResponse(updated))
                 .build();
     }
