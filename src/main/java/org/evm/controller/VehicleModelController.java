@@ -17,7 +17,7 @@ import java.util.List;
 import java.util.UUID;
 
 @RestController
-@RequestMapping("/api/vehicle-models")
+@RequestMapping("/vehicle-models")
 @RequiredArgsConstructor
 @Tag(name = "Vehicle Model Management", description = "Vehicle Model management endpoints")
 public class VehicleModelController {
