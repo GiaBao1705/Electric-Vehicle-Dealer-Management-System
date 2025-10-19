@@ -28,7 +28,7 @@ public class VehicleModelServiceImpl implements VehicleModelService {
     @Override
     @Transactional
     public VehicleModel createVehicleModel(CreateVehicleModelRequest request) {
-        Manufacturer manufacturer = manufacturerRepository.findById(request.getId())
+        Manufacturer manufacturer = manufacturerRepository.findById(request.getManufacturerId())
                 .orElseThrow(() -> new RuntimeException("Manufacturer not found"));
 
         boolean exists = vehicleModelRepository.existsByNameIgnoreCase(request.getName());
