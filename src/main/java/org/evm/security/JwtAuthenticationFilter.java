@@ -42,19 +42,17 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
         log.debug("[JWT] Authorization header detected for path {}", path);
 
-        if (accessToken != null) {
-            var accountClaims = jwtService.getAccountClaimsFromJwt(accessToken, JwtTokenType.ACCESS_TOKEN);
-            if (accountClaims.isPresent()) {
-                var claims = accountClaims.get();
-                log.debug("[JWT] Token valid for user {} roles {}", claims.getUsername(), claims.getRoles());
-                var userDetails = userDetailService.loadUserByUsername(claims.getUsername());
-                UsernamePasswordAuthenticationToken authenticationToken = new UsernamePasswordAuthenticationToken(
-                        userDetails, null, userDetails.getAuthorities());
-                authenticationToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
-                SecurityContextHolder.getContext().setAuthentication(authenticationToken);
-            } else {
-                log.debug("[JWT] Token invalid or expired for path {}", path);
-            }
+        var accountClaims = jwtService.getAccountClaimsFromJwt(accessToken, JwtTokenType.ACCESS_TOKEN);
+        if (accountClaims.isPresent()) {
+            var claims = accountClaims.get();
+            log.debug("[JWT] Token valid for user {} roles {}", claims.getUsername(), claims.getRoles());
+            var userDetails = userDetailService.loadUserByUsername(claims.getUsername());
+            UsernamePasswordAuthenticationToken authenticationToken = new UsernamePasswordAuthenticationToken(
+                    userDetails, null, userDetails.getAuthorities());
+            authenticationToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
+            SecurityContextHolder.getContext().setAuthentication(authenticationToken);
+        } else {
+            log.debug("[JWT] Token invalid or expired for path {}", path);
         }
         filterChain.doFilter(request, response);
     }
