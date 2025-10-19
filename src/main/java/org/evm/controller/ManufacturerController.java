@@ -20,7 +20,7 @@ import java.util.List;
 @RequiredArgsConstructor
 @RequestMapping(path = "manufacturers")
 @PreAuthorize("hasRole(@roles.Admin)")
-@Tag(name = "Manufacturer", description = "Manufacturer management endpoints")
+@Tag(name = "Manufacturer", description = "Manufacturer management endpoints, accessible only to Admin users")
 public class ManufacturerController {
 
     private final ManufacturerService manufacturerService;
@@ -35,8 +35,10 @@ public class ManufacturerController {
     }
 
     @GetMapping
+    @PreAuthorize("permitAll()")
     @Operation(
-            summary = "Get manufacturers"
+            summary = "Get manufacturers",
+            description = "Retrieve all manufacturers, accessible to all users."
     )
     public ResponseEntity<ApiResponse<List<ManufacturerResponse>>> getManufacturers() {
         var result = manufacturerService.getAllManufacturer();
@@ -44,8 +46,10 @@ public class ManufacturerController {
     }
 
     @GetMapping("/{id}")
+    @PreAuthorize("permitAll()")
     @Operation(
-            summary = "Get manufacturer by ID"
+            summary = "Get manufacturer by ID",
+            description = "Retrieve a specific manufacturer by its ID, accessible to all users."
     )
     public ResponseEntity<ApiResponse<ManufacturerResponse>> getManufacturerById(@PathVariable Long id) {
         var result = manufacturerService.getManufacturerById(id);
