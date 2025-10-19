@@ -21,7 +21,6 @@ import java.util.UUID;
 @AllArgsConstructor
 @RestController
 @RequestMapping("/accounts")
-@PreAuthorize("hasRole(@roles.Admin)")
 @Tag(name = "Account", description = "User account management and profile endpoints")
 public class AccountController {
 
