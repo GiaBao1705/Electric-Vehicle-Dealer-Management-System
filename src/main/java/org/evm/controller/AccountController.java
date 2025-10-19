@@ -3,7 +3,6 @@ package org.evm.controller;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
-import org.evm.domain.dto.AccountDto;
 import org.evm.domain.dto.request.ChangePasswordRequest;
 import org.evm.domain.dto.request.RegisterAccountRequest;
 import org.evm.domain.dto.request.UpdateAccountRequest;
@@ -22,15 +21,17 @@ import java.util.UUID;
 @AllArgsConstructor
 @RestController
 @RequestMapping("/accounts")
-@PreAuthorize("hasRole('ROLE_ADMIN')")
-@Tag(name = "Account Management", description = "User account management and profile endpoints")
+@PreAuthorize("hasRole(@roles.Admin)")
+@Tag(name = "Account", description = "User account management and profile endpoints")
 public class AccountController {
 
     private final AccountService accountService;
 
     @PostMapping
+    @PreAuthorize("hasRole(@roles.Admin)")
     @Operation(
-            summary = "Create a new user account"
+            summary = "Create a new user account",
+            description = "Create a new user account. Accessible only by ADMIN users."
     )
     public ResponseEntity<ApiResponse<AccountResponse>> createAccount(@RequestBody RegisterAccountRequest request) {
         var response = accountService.createAccount(request);
@@ -62,7 +63,7 @@ public class AccountController {
     )
     public ResponseEntity<ApiResponse<Void>> updateAccount(@RequestBody UpdateAccountRequest updateAccountResponse) {
         accountService.updateAccount(updateAccountResponse);
-        return Responses.ok(null,"Account updated successfully");
+        return Responses.ok(null, "Account updated successfully");
     }
 
     @PutMapping("/password")

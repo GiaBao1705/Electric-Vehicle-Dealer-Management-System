@@ -20,13 +20,13 @@ import java.util.UUID;
 @RestController
 @RequiredArgsConstructor
 @RequestMapping(path = "orders")
-@Tag(name = "Order Management", description = "Order management endpoints")
+@Tag(name = "Order", description = "Order management endpoints")
 public class OrderController {
 
     private final OrderService orderService;
 
     @PostMapping
-    @PreAuthorize("hasAnyRole('ROLE_ADMIN', 'ROLE_DEALER_MANAGER', 'ROLE_DEALER_STAFF')")
+    @PreAuthorize("hasAnyRole(@roles.Admin, @roles.DealerManager, @roles.DealerStaff)")
     @Operation(summary = "Create order", description = "Create a new order and update inventory. Requires ADMIN, DEALER_MANAGER, or DEALER_STAFF role.")
     public ResponseEntity<ApiResponse<OrderResponse>> createOrder(@Valid @RequestBody CreateOrderRequest request) {
         var result = orderService.create(request);
@@ -34,7 +34,7 @@ public class OrderController {
     }
 
     @GetMapping
-    @PreAuthorize("hasAnyRole('ROLE_ADMIN', 'ROLE_DEALER_MANAGER', 'ROLE_DEALER_STAFF')")
+    @PreAuthorize("hasAnyRole(@roles.Admin, @roles.DealerManager, @roles.DealerStaff)")
     @Operation(summary = "Get all orders", description = "Retrieve all orders. Requires ADMIN, DEALER_MANAGER, or DEALER_STAFF role.")
     public ResponseEntity<ApiResponse<List<OrderResponse>>> getOrders() {
         var result = orderService.findAll();
@@ -42,7 +42,7 @@ public class OrderController {
     }
 
     @GetMapping("/{id}")
-    @PreAuthorize("hasAnyRole('ROLE_ADMIN', 'ROLE_DEALER_MANAGER', 'ROLE_DEALER_STAFF')")
+    @PreAuthorize("hasAnyRole(@roles.Admin, @roles.DealerManager, @roles.DealerStaff)")
     @Operation(summary = "Get order by ID", description = "Retrieve a specific order by ID. Requires ADMIN, DEALER_MANAGER, or DEALER_STAFF role.")
     public ResponseEntity<ApiResponse<OrderResponse>> getOrderById(@PathVariable UUID id) {
         var result = orderService.findById(id);
@@ -50,7 +50,7 @@ public class OrderController {
     }
 
     @GetMapping("/dealer/{dealerId}")
-    @PreAuthorize("hasAnyRole('ROLE_ADMIN', 'ROLE_DEALER_MANAGER', 'ROLE_DEALER_STAFF')")
+    @PreAuthorize("hasAnyRole(@roles.Admin, @roles.DealerManager, @roles.DealerStaff)")
     @Operation(summary = "Get orders by dealer", description = "Retrieve all orders for a specific dealer. Requires ADMIN, DEALER_MANAGER, or DEALER_STAFF role.")
     public ResponseEntity<ApiResponse<List<OrderResponse>>> getOrdersByDealer(@PathVariable UUID dealerId) {
         var result = orderService.findByDealerId(dealerId);
@@ -58,7 +58,7 @@ public class OrderController {
     }
 
     @PutMapping("/{id}")
-    @PreAuthorize("hasAnyRole('ROLE_ADMIN', 'ROLE_DEALER_MANAGER')")
+    @PreAuthorize("hasAnyRole(@roles.Admin, @roles.DealerManager, @roles.DealerStaff)")
     @Operation(summary = "Update order", description = "Update order status. Requires ADMIN or DEALER_MANAGER role.")
     public ResponseEntity<ApiResponse<OrderResponse>> updateOrder(
             @PathVariable UUID id,
@@ -68,7 +68,7 @@ public class OrderController {
     }
 
     @DeleteMapping("/{id}")
-    @PreAuthorize("hasAnyRole('ROLE_ADMIN', 'ROLE_DEALER_MANAGER')")
+    @PreAuthorize("hasAnyRole(@roles.Admin, @roles.DealerManager)")
     @Operation(summary = "Delete order", description = "Delete an order (only PENDING or CANCELLED). Requires ADMIN or DEALER_MANAGER role.")
     public ResponseEntity<ApiResponse<Void>> deleteOrder(@PathVariable UUID id) {
         orderService.delete(id);

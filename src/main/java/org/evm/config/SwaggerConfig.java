@@ -20,63 +20,63 @@ import java.util.List;
 @Configuration
 @RequiredArgsConstructor
 public class SwaggerConfig {
-        @Value("${server.servlet.context-path}")
-        private String contextPath;
-        @Value("${server.port}")
-        private String port;
-        private final HostConfig hostConfig;
+    @Value("${server.servlet.context-path}")
+    private String contextPath;
+    @Value("${server.port}")
+    private String port;
+    private final HostConfig hostConfig;
 
-        @Bean
-        public OpenAPI openAPI() {
-                List<Server> serverList = getServerList();
+    @Bean
+    public OpenAPI openAPI() {
+        List<Server> serverList = getServerList();
 
-                Contact contact = new Contact()
-                                .name("EVM System Development Team")
-                                .email("khanhtien.dev@gmail.com");
+        Contact contact = new Contact()
+                .name("EVM System Development Team")
+                .email("khanhtien.dev@gmail.com");
 
-                License license = new License()
-                                .name("MIT License")
-                                .url("https://opensource.org/licenses/MIT");
+        License license = new License()
+                .name("MIT License")
+                .url("https://opensource.org/licenses/MIT");
 
-                Info info = new Info()
-                                .title("EVM API")
-                                .version("1.0.0")
-                                .contact(contact)
-                                .license(license);
+        Info info = new Info()
+                .title("EVM API")
+                .version("1.0.0")
+                .contact(contact)
+                .license(license);
 
-                Components components = new Components()
-                                .addSecuritySchemes("bearerAuth", new SecurityScheme()
-                                                .type(SecurityScheme.Type.HTTP)
-                                                .scheme("bearer")
-                                                .bearerFormat("JWT")
-                                                .description("JWT Bearer Token Authentication\n\n" +
-                                                                "Enter your JWT token in the format: `your-jwt-token`\n"
-                                                                +
-                                                                "You can get this token from the `/auth/login` endpoint."));
+        Components components = new Components()
+                .addSecuritySchemes("bearerAuth", new SecurityScheme()
+                        .type(SecurityScheme.Type.HTTP)
+                        .scheme("bearer")
+                        .bearerFormat("JWT")
+                        .description("JWT Bearer Token Authentication\n\n" +
+                                "Enter your JWT token in the format: `your-jwt-token`\n"
+                                +
+                                "You can get this token from the `/auth/login` endpoint."));
 
-                List<SecurityRequirement> securityRequirements = new ArrayList<>();
-                securityRequirements.add(new SecurityRequirement().addList("bearerAuth"));
+        List<SecurityRequirement> securityRequirements = new ArrayList<>();
+        securityRequirements.add(new SecurityRequirement().addList("bearerAuth"));
 
-                return new OpenAPI()
-                                .info(info)
-                                .servers(serverList)
-                                .components(components)
-                                .security(securityRequirements);
+        return new OpenAPI()
+                .info(info)
+                .servers(serverList)
+                .components(components)
+                .security(securityRequirements);
+    }
+
+    private List<Server> getServerList() {
+        List<Server> serverList = new ArrayList<>();
+        if (!hostConfig.getBaseHost().equals("localhost")) {
+            var productionServer = new Server();
+            productionServer.setUrl(String.format("https://%s%s", hostConfig.getSwaggerHost(), hostConfig.getSwaggerContextPath()));
+            productionServer.setDescription("Production Server");
+            serverList.add(productionServer);
+            return serverList;
         }
-
-        private List<Server> getServerList() {
-                List<Server> serverList = new ArrayList<>();
-                if(!hostConfig.getBaseHost().equals("localhost")) {
-                        var productionServer = new Server();
-                        productionServer.setUrl(String.format("https://%s%s", hostConfig.getSwaggerHost(), hostConfig.getSwaggerContextPath()));
-                        productionServer.setDescription("Production Server");
-                        serverList.add(productionServer);
-                        return serverList;
-                }
-                var localServer = new Server();
-                localServer.setUrl(String.format("http://localhost:%s%s", port, contextPath));
-                localServer.setDescription("Local Development Server");
-                serverList.add(localServer);
-                return serverList;
-        }
+        var localServer = new Server();
+        localServer.setUrl(String.format("http://localhost:%s%s", port, contextPath));
+        localServer.setDescription("Local Development Server");
+        serverList.add(localServer);
+        return serverList;
+    }
 }

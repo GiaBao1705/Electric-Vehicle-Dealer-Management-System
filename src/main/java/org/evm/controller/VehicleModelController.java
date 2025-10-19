@@ -11,6 +11,7 @@ import org.evm.lib.api.ApiResponse;
 import org.evm.lib.api.Responses;
 import org.evm.service.VehicleModelService;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -19,19 +20,24 @@ import java.util.UUID;
 @RestController
 @RequestMapping("/vehicle-models")
 @RequiredArgsConstructor
-@Tag(name = "Vehicle Model Management", description = "Vehicle Model management endpoints")
+@PreAuthorize("hasAnyRole(@roles.Admin, @roles.EvmStaff)")
+@Tag(name = "Vehicle Model", description = "Vehicle Model management endpoints")
 public class VehicleModelController {
 
     private final VehicleModelService vehicleModelService;
 
     @PostMapping
-    @Operation(summary = "Create vehicle model")
+    @Operation(
+            summary = "Create vehicle model",
+            description = "Create a new vehicle model entry. Requires ADMIN or EVM_STAFF role."
+    )
     public ResponseEntity<VehicleModel> createVehicleModel(@RequestBody CreateVehicleModelRequest request) {
         VehicleModel created = vehicleModelService.createVehicleModel(request);
         return ResponseEntity.ok(created);
     }
 
     @GetMapping("/{id}")
+    @PreAuthorize("isAuthenticated()")
     @Operation(summary = "GetById vehicle model")
     public ResponseEntity<VehicleModelResponse> getById(@PathVariable UUID id) {
         return ResponseEntity.ok(vehicleModelService.getById(id));
@@ -44,7 +50,9 @@ public class VehicleModelController {
     }
 
     @PutMapping("/{id}")
-    @Operation(summary = "Update vehicle model")
+    @Operation(summary = "Update vehicle model",
+            description = "Update a vehicle model entry. Requires ADMIN or EVM_STAFF role."
+    )
     public ResponseEntity<ApiResponse<VehicleModelResponse>> update(
             @PathVariable UUID id,
             @RequestBody UpdateVehicleModelRequest request) {
@@ -52,7 +60,9 @@ public class VehicleModelController {
     }
 
     @DeleteMapping("/{id}")
-    @Operation(summary = "Delete vehicle model")
+    @Operation(summary = "Delete vehicle model",
+            description = "Remove a vehicle model entry. Requires ADMIN or EVM_STAFF role."
+    )
     public ResponseEntity<ApiResponse<Void>> delete(@PathVariable UUID id) {
         vehicleModelService.delete(id);
         return Responses.noContent("Delete Successfully");

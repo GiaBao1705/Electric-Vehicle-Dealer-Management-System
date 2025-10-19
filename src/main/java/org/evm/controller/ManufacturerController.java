@@ -19,8 +19,8 @@ import java.util.List;
 @RestController
 @RequiredArgsConstructor
 @RequestMapping(path = "manufacturers")
-@PreAuthorize("hasRole('ROLE_ADMIN')")
-@Tag(name = "Manufacturer Management", description = "Manufacturer management endpoints")
+@PreAuthorize("hasRole(@roles.Admin)")
+@Tag(name = "Manufacturer", description = "Manufacturer management endpoints")
 public class ManufacturerController {
 
     private final ManufacturerService manufacturerService;
