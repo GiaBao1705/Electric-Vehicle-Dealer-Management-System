@@ -37,10 +37,6 @@ public class VehicleServiceImpl implements VehicleService {
         VehicleModel model = vehicleModelRepository.findById(request.getModelId())
                 .orElseThrow(() -> new RuntimeException("VehicleModel not found"));
 
-        Manufacturer vinfast = manufacturerRepository.findByNameIgnoreCase("VinFast")
-                .orElseThrow(() -> new RuntimeException("VinFast manufacturer not found"));
-
-
         VehicleStatus status = VehicleStatus.valueOf(
                 request.getStatus() != null ? request.getStatus().toUpperCase() : "NEW"
         );
@@ -58,7 +54,6 @@ public class VehicleServiceImpl implements VehicleService {
                 .color(request.getColor())
                 .status(status)
                 .model(model)
-                .manufacturer(vinfast)
                 .build();
 
         Vehicle saved = vehicleRepository.save(vehicle);
@@ -130,7 +125,6 @@ public class VehicleServiceImpl implements VehicleService {
                 .batteryKwh(vehicle.getBatteryKwh())
                 .price(vehicle.getPrice() != null ? vehicle.getPrice().doubleValue() : null)
                 .modelName(vehicle.getModel() != null ? vehicle.getModel().getName() : null)
-                .manufacturerName(vehicle.getManufacturer() != null ? vehicle.getManufacturer().getName() : null)
                 .build();
     }
 }
