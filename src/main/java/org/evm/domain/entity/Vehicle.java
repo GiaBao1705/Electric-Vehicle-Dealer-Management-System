@@ -17,6 +17,7 @@ import java.util.Set;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
+@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
 public class Vehicle extends BaseUUIDEntity {
 
     @Column(unique = true, nullable = false, length = 40)
@@ -47,9 +48,9 @@ public class Vehicle extends BaseUUIDEntity {
     @Builder.Default
     private Set<Inventory> inventories = new HashSet<>();
 
-    //    @ManyToOne
-//    @JoinColumn(name = "current_dealer_id")
-//    private Dealer currentDealer;
+        @ManyToOne
+    @JoinColumn(name = "current_dealer_id")
+    private Dealer currentDealer;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "model_id", nullable = false)
