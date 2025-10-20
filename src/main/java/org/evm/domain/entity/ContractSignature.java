@@ -4,6 +4,8 @@ import jakarta.persistence.*;
 import java.time.Instant;
 import java.util.UUID;
 import lombok.*;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 @Entity
 @Table(name = "contract_signatures")
@@ -31,6 +33,7 @@ public class ContractSignature {
     private String signerIdNo;
 
     @Column(name = "signature_meta", columnDefinition = "jsonb")
+    @JdbcTypeCode(SqlTypes.JSON)
     private String signatureMeta;
 
     @Column(name = "signed_at", nullable = false)

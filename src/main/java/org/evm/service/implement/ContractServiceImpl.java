@@ -1,6 +1,8 @@
 package org.evm.service.implement;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+
+import java.io.File;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.LocalDate;
@@ -23,6 +25,16 @@ import org.evm.service.ContractService;
 import org.evm.util.AuthUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import com.itextpdf.io.image.ImageDataFactory;
+import com.itextpdf.kernel.pdf.PdfDocument;
+import com.itextpdf.kernel.pdf.PdfWriter;
+import com.itextpdf.layout.Document;
+import com.itextpdf.layout.element.Image;
+import com.itextpdf.layout.element.Paragraph;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import java.util.Base64;
+
 
 @Service
 @RequiredArgsConstructor
@@ -91,39 +103,44 @@ public class ContractServiceImpl implements ContractService {
     @Override
     @Transactional
     public ContractResponse signContract(SignContractRequest req) {
-        Contract c = contractRepo.findById(req.getContractId())
+        Contract contract = contractRepo.findById(req.getContractId())
                 .orElseThrow(() -> new IllegalArgumentException("Contract not found"));
-        if (c.getStatus() == ContractStatus.CANCELLED) {
-            throw new IllegalStateException("Contract cancelled");
+
+        if (contract.getStatus() == ContractStatus.CANCELLED) {
+            throw new IllegalStateException("Contract already cancelled");
         }
 
+        // Convert payload JSON (lưu chữ ký base64)
         String meta = null;
         try {
-            meta = req.getSignaturePayload() == null ? null : objectMapper.writeValueAsString(req.getSignaturePayload());
-        } catch (Exception ignored) {
-        }
+            meta = req.getSignaturePayload() == null
+                    ? null
+                    : objectMapper.writeValueAsString(req.getSignaturePayload());
+        } catch (Exception ignored) {}
 
+        // Lưu bản ghi chữ ký
         sigRepo.save(ContractSignature.builder()
-                .contractId(c.getId())
+                .contractId(contract.getId())
                 .signerRole(req.getSignerRole())
                 .signerName(req.getSignerName())
                 .signerIdNo(req.getSignerIdNo())
                 .signatureMeta(meta)
                 .build());
 
-        var sigs = sigRepo.findByContractId(c.getId());
+        // Kiểm tra đủ 2 chữ ký chưa
+        var sigs = sigRepo.findByContractId(contract.getId());
         boolean hasBuyer = sigs.stream().anyMatch(s -> "BUYER".equalsIgnoreCase(s.getSignerRole()));
         boolean hasSeller = sigs.stream().anyMatch(s -> "SELLER".equalsIgnoreCase(s.getSignerRole()));
 
         if (hasBuyer && hasSeller) {
-            c.setStatus(ContractStatus.COMPLETED);
-            c.setSignedAt(Instant.now());
+            contract.setStatus(ContractStatus.COMPLETED);
+            contract.setSignedAt(Instant.now());
         } else {
-            c.setStatus(ContractStatus.PENDING);
+            contract.setStatus(ContractStatus.PENDING);
         }
 
-        contractRepo.save(c);
-        return toResponse(c);
+        contractRepo.save(contract);
+        return toResponse(contract);
     }
 
     @Override
@@ -139,12 +156,56 @@ public class ContractServiceImpl implements ContractService {
 
     @Override
     public String generateContractPdf(UUID id) {
-        Contract c = contractRepo.findById(id)
+        Contract contract = contractRepo.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Contract not found"));
-        String url = "/files/contracts/" + c.getCode() + ".pdf";
-        c.setPdfUrl(url);
-        contractRepo.save(c);
-        return url;
+        List<ContractSignature> signatures = sigRepo.findByContractId(id);
+
+        File dir = new File("files/contracts");
+        if (!dir.exists()) {
+            boolean created = dir.mkdirs();
+            System.out.println("📂 Created directory: " + dir.getAbsolutePath() + " -> " + created);
+        }
+
+        String path = "files/contracts/" + contract.getCode() + ".pdf";
+        System.out.println("📄 Writing PDF to: " + new File(path).getAbsolutePath());
+
+        try (PdfWriter writer = new PdfWriter(path)) {
+            PdfDocument pdf = new PdfDocument(writer);
+            Document doc = new Document(pdf);
+
+            doc.add(new Paragraph("HỢP ĐỒNG BÁN XE #" + contract.getCode()).setBold());
+            doc.add(new Paragraph(" "));
+
+            doc.add(new Paragraph("Người mua ID: " + contract.getBuyerId()));
+            doc.add(new Paragraph("Người bán (Đại lý): " + contract.getSellerDealerId()));
+            doc.add(new Paragraph("Tổng giá trị: " + contract.getTotal() + " VND"));
+            doc.add(new Paragraph(" "));
+
+            for (ContractSignature sig : signatures) {
+                doc.add(new Paragraph(sig.getSignerRole() + " - " + sig.getSignerName()));
+                if (sig.getSignatureMeta() != null) {
+                    try {
+                        JsonNode node = new ObjectMapper().readTree(sig.getSignatureMeta());
+                        String base64 = node.get("value").asText().split(",")[1];
+                        byte[] bytes = Base64.getDecoder().decode(base64);
+                        Image img = new Image(ImageDataFactory.create(bytes));
+                        img.scaleToFit(120, 60);
+                        doc.add(img);
+                    } catch (Exception e) {
+                        e.printStackTrace();
+                    }
+                }
+                doc.add(new Paragraph(" "));
+            }
+
+            doc.close();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        contract.setPdfUrl("/files/contracts/" + contract.getCode() + ".pdf");
+        contractRepo.save(contract);
+        return contract.getPdfUrl();
     }
 
     private String nextCode() {

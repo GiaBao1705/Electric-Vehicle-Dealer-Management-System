@@ -11,8 +11,17 @@ import lombok.*;
 @Builder
 public class SignContractRequest {
     private UUID contractId;
-    private String signerRole; // BUYER/SELLER
+    private String signerRole;   // "BUYER"  "SELLER"
     private String signerName;
     private String signerIdNo;
-    private Map<String, Object> signaturePayload;
+    private SignaturePayload signaturePayload;
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class SignaturePayload {
+        private String type;
+        private String value;
+    }
 }
