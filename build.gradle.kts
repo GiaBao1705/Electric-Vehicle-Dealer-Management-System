@@ -31,9 +31,9 @@ dependencies {
 	implementation("org.springframework.boot:spring-boot-starter-data-jpa")
 	implementation("org.springframework.boot:spring-boot-starter-security")
     implementation("org.springframework.boot:spring-boot-starter-actuator")
-    implementation("com.itextpdf:kernel:8.0.2")
-    implementation("com.itextpdf:layout:8.0.2")
-    implementation("com.itextpdf:io:8.0.2")
+	implementation("com.itextpdf:kernel:7.2.5")
+	implementation("com.itextpdf:layout:7.2.5")
+	implementation("com.itextpdf:io:7.2.5")
     implementation("com.itextpdf:font-asian:8.0.2")
     implementation("com.fasterxml.jackson.core:jackson-databind:2.17.2")
 
