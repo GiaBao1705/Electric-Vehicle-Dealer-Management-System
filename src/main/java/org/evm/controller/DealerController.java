@@ -34,6 +34,7 @@ public class DealerController {
     }
 
     @GetMapping
+    @PreAuthorize("permitAll()")
     @Operation(summary = "Get dealers")
     public ResponseEntity<ApiResponse<List<DealerResponse>>> getDealers() {
         var result = dealerService.findAll();
@@ -41,6 +42,7 @@ public class DealerController {
     }
 
     @GetMapping("/{id}")
+    @PreAuthorize("permitAll()")
     @Operation(summary = "Get dealer by ID")
     public ResponseEntity<ApiResponse<DealerResponse>> getDealerById(@PathVariable UUID id) {
         var result = dealerService.findById(id);
