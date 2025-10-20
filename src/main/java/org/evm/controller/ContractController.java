@@ -7,6 +7,8 @@ import lombok.RequiredArgsConstructor;
 import org.evm.domain.dto.request.CreateContractRequest;
 import org.evm.domain.dto.request.SignContractRequest;
 import org.evm.domain.dto.response.ContractResponse;
+import org.evm.lib.api.ApiResponse;
+import org.evm.lib.api.Responses;
 import org.evm.service.ContractService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -20,30 +22,35 @@ public class ContractController {
     private final ContractService service;
 
     @PostMapping
-    public ResponseEntity<ContractResponse> create(@RequestBody CreateContractRequest req) {
-        return ResponseEntity.ok(service.createContract(req));
+    public ResponseEntity<ApiResponse<ContractResponse>> create(@RequestBody CreateContractRequest req) {
+        var result = service.createContract(req);
+        return Responses.ok(result, "Contract created successfully");
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<ContractResponse> get(@PathVariable UUID id) {
-        return ResponseEntity.ok(service.getContract(id));
+    public ResponseEntity<ApiResponse<ContractResponse>> get(@PathVariable UUID id) {
+        var result = service.getContract(id);
+        return Responses.ok(result, "Contract retrieved successfully");
     }
 
     @PostMapping("/{id}/sign")
-    public ResponseEntity<ContractResponse> sign(
+    public ResponseEntity<ApiResponse<ContractResponse>> sign(
             @PathVariable UUID id, @RequestBody SignContractRequest req) {
         req.setContractId(id);
-        return ResponseEntity.ok(service.signContract(req));
+        var result = service.signContract(req);
+        return Responses.ok(result, "Contract signed successfully");
     }
 
     @PostMapping("/{id}/cancel")
-    public ResponseEntity<ContractResponse> cancel(
+    public ResponseEntity<ApiResponse<ContractResponse>> cancel(
             @PathVariable UUID id, @RequestParam String reason) {
-        return ResponseEntity.ok(service.cancelContract(id, reason));
+        var result = service.cancelContract(id, reason);
+        return Responses.ok(result, "Contract cancelled successfully");
     }
 
     @PostMapping("/{id}/pdf")
-    public ResponseEntity<String> pdf(@PathVariable UUID id) {
-        return ResponseEntity.ok(service.generateContractPdf(id));
+    public ResponseEntity<ApiResponse<String>> pdf(@PathVariable UUID id) {
+        var pdfPath = service.generateContractPdf(id);
+        return Responses.ok(pdfPath, "PDF generated successfully");
     }
 }

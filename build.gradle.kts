@@ -31,6 +31,11 @@ dependencies {
 	implementation("org.springframework.boot:spring-boot-starter-data-jpa")
 	implementation("org.springframework.boot:spring-boot-starter-security")
     implementation("org.springframework.boot:spring-boot-starter-actuator")
+    implementation("com.itextpdf:kernel:8.0.2")
+    implementation("com.itextpdf:layout:8.0.2")
+    implementation("com.itextpdf:io:8.0.2")
+    implementation("com.itextpdf:font-asian:8.0.2")
+    implementation("com.fasterxml.jackson.core:jackson-databind:2.17.2")
 
     implementation("io.jsonwebtoken:jjwt-api:0.11.5")
     runtimeOnly("io.jsonwebtoken:jjwt-impl:0.11.5")

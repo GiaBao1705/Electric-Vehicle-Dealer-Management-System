@@ -4,12 +4,16 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.evm.domain.dto.request.CreateVehicleRequest;
+import org.evm.domain.dto.request.UpdateVehicleRequest;
+import org.evm.domain.dto.response.VehicleResponse;
 import org.evm.domain.entity.Vehicle;
+import org.evm.lib.api.ApiResponse;
 import org.evm.service.VehicleService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.UUID;
 
 @RestController
@@ -25,9 +29,9 @@ public class VehicleController {
     @Operation(
             summary = "Create vehicle"
     )
-    public ResponseEntity<Vehicle> createVehicle(@RequestBody CreateVehicleRequest request) {
-        Vehicle created = vehicleService.createVehicle(request);
-        return ResponseEntity.ok(created);
+    public ResponseEntity<ApiResponse<VehicleResponse>> createVehicle(
+            @RequestBody CreateVehicleRequest request) {
+        return ResponseEntity.ok(vehicleService.createVehicle(request));
     }
 
     @GetMapping
@@ -37,8 +41,7 @@ public class VehicleController {
             description = "Retrieve a list of all vehicles. Accessible by any authenticated user."
     )
     public ResponseEntity<?> getVehicles() {
-        // Implementation goes here
-        return ResponseEntity.ok(null);
+        return ResponseEntity.ok(vehicleService.getAll());
     }
 
     @GetMapping("{id}")
@@ -47,28 +50,32 @@ public class VehicleController {
             summary = "Get vehicle by ID",
             description = "Retrieve a specific vehicle by its ID. Accessible by any authenticated user."
     )
-    public ResponseEntity<?> getVehicleById(@PathVariable UUID id) {
-        // Implementation goes here
-        return ResponseEntity.ok(null);
+    public ResponseEntity<VehicleResponse> getVehicleById(@PathVariable UUID id) {
+        return ResponseEntity.ok(vehicleService.getById(id));
     }
 
     @PutMapping()
     @Operation(
             summary = "Update vehicle"
     )
-    public ResponseEntity<?> updateVehicle(@RequestBody Vehicle vehicle) {
-        // Implementation goes here
-        return ResponseEntity.ok(null);
+    public ResponseEntity<VehicleResponse> updateVehicle(@RequestBody UpdateVehicleRequest request) {
+        return ResponseEntity.ok(vehicleService.updateVehicle(request));
     }
 
     @GetMapping("{dealerId}/stock")
     @Operation(
             summary = "Get vehicles available in stock of a dealer"
     )
-    public ResponseEntity<?> getVehiclesInStock(UUID dealerId) {
-        // Implementation goes here
-        return ResponseEntity.ok(null);
+    public ResponseEntity<List<VehicleResponse>> getVehiclesInStock(@PathVariable UUID dealerId) {
+        return ResponseEntity.ok(vehicleService.getVehiclesInStock(dealerId));
     }
 
+    @DeleteMapping("/{id}")
+    @PreAuthorize("hasRole(@roles.Admin)")
+    @Operation(summary = "Delete vehicle by ID")
+    public ResponseEntity<Void> deleteVehicle(@PathVariable UUID id) {
+        vehicleService.deleteVehicle(id);
+        return ResponseEntity.noContent().build();
+    }
 
 }
