@@ -28,29 +28,31 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     private final JwtService jwtService;
 
     @Override
-    protected void doFilterInternal(@NonNull HttpServletRequest request, @NonNull HttpServletResponse response, @NonNull FilterChain filterChain) throws ServletException, IOException {
+    protected void doFilterInternal(@NonNull HttpServletRequest request,
+                                    @NonNull HttpServletResponse response,
+                                    @NonNull FilterChain filterChain) throws ServletException, IOException {
         String path = request.getRequestURI();
         String accessToken = TokenUtils.getTokenFromHeader(request);
 
         if (accessToken == null) {
             log.debug("[JWT] No Authorization header for path {}", path);
-        } else {
-            log.debug("[JWT] Authorization header detected for path {}", path);
+            filterChain.doFilter(request, response);
+            return;
         }
 
-        if (accessToken != null) {
-            var accountClaims = jwtService.getAccountClaimsFromJwt(accessToken, JwtTokenType.ACCESS_TOKEN);
-            if (accountClaims.isPresent()) {
-                var claims = accountClaims.get();
-                log.debug("[JWT] Token valid for user {} roles {}", claims.getUsername(), claims.getRoles());
-                var userDetails = userDetailService.loadUserByUsername(claims.getUsername());
-                UsernamePasswordAuthenticationToken authenticationToken = new UsernamePasswordAuthenticationToken(
-                        userDetails, null, userDetails.getAuthorities());
-                authenticationToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
-                SecurityContextHolder.getContext().setAuthentication(authenticationToken);
-            } else {
-                log.debug("[JWT] Token invalid or expired for path {}", path);
-            }
+        log.debug("[JWT] Authorization header detected for path {}", path);
+
+        var accountClaims = jwtService.getAccountClaimsFromJwt(accessToken, JwtTokenType.ACCESS_TOKEN);
+        if (accountClaims.isPresent()) {
+            var claims = accountClaims.get();
+            log.debug("[JWT] Token valid for user {} roles {}", claims.getUsername(), claims.getRoles());
+            var userDetails = userDetailService.loadUserByUsername(claims.getUsername());
+            UsernamePasswordAuthenticationToken authenticationToken = new UsernamePasswordAuthenticationToken(
+                    userDetails, null, userDetails.getAuthorities());
+            authenticationToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
+            SecurityContextHolder.getContext().setAuthentication(authenticationToken);
+        } else {
+            log.debug("[JWT] Token invalid or expired for path {}", path);
         }
         filterChain.doFilter(request, response);
     }

@@ -20,8 +20,8 @@ import java.util.UUID;
 @RestController
 @RequiredArgsConstructor
 @RequestMapping(path = "dealers")
-@PreAuthorize("hasRole('ROLE_ADMIN')")
-@Tag(name = "Dealer Management", description = "Dealer management endpoints, accessible only by ADMIN users")
+@PreAuthorize("hasRole(@roles.Admin)")
+@Tag(name = "Dealer", description = "Dealer management endpoints, accessible only by ADMIN users")
 public class DealerController {
 
     private final DealerService dealerService;

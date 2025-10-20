@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("contracts")
 @RequiredArgsConstructor
-@Tag(name = "Contract Management", description = "Contract management endpoints")
+@Tag(name = "Contract", description = "Contract management endpoints")
 public class ContractController {
 
     private final ContractService service;

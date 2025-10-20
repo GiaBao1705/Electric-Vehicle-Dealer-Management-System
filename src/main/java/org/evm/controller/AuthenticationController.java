@@ -9,7 +9,6 @@ import org.evm.domain.dto.response.AuthResponse;
 import org.evm.lib.api.ApiResponse;
 import org.evm.lib.api.Responses;
 import org.evm.service.AuthService;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 

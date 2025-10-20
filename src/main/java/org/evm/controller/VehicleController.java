@@ -7,6 +7,7 @@ import org.evm.domain.dto.request.CreateVehicleRequest;
 import org.evm.domain.entity.Vehicle;
 import org.evm.service.VehicleService;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.UUID;
@@ -14,7 +15,8 @@ import java.util.UUID;
 @RestController
 @RequiredArgsConstructor
 @RequestMapping(path = "vehicles")
-@Tag(name = "Vehicle Management", description = "Vehicle management endpoints")
+@PreAuthorize("hasAnyRole(@roles.Admin, @roles.EvmStaff)")
+@Tag(name = "Vehicle", description = "Vehicle management endpoints")
 public class VehicleController {
 
     private final VehicleService vehicleService;
@@ -29,8 +31,10 @@ public class VehicleController {
     }
 
     @GetMapping
+    @PreAuthorize("isAuthenticated()")
     @Operation(
-            summary = "Get vehicles"
+            summary = "Get vehicles",
+            description = "Retrieve a list of all vehicles. Accessible by any authenticated user."
     )
     public ResponseEntity<?> getVehicles() {
         // Implementation goes here
@@ -38,8 +42,10 @@ public class VehicleController {
     }
 
     @GetMapping("{id}")
+    @PreAuthorize("isAuthenticated()")
     @Operation(
-            summary = "Get vehicle by ID"
+            summary = "Get vehicle by ID",
+            description = "Retrieve a specific vehicle by its ID. Accessible by any authenticated user."
     )
     public ResponseEntity<?> getVehicleById(@PathVariable UUID id) {
         // Implementation goes here
