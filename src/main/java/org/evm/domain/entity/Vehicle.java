@@ -57,8 +57,8 @@ public class Vehicle extends BaseUUIDEntity {
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler", "manufacturer"})
     private VehicleModel model;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "manufacturer_id", nullable = false)
-    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler", "vehicleModels"})
-    private Manufacturer manufacturer;
+//    @ManyToOne(fetch = FetchType.LAZY)
+//    @JoinColumn(name = "manufacturer_id", nullable = false)
+//    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler", "vehicleModels"})
+//    private Manufacturer manufacturer;
 }
