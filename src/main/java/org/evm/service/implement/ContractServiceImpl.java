@@ -34,6 +34,11 @@ import com.itextpdf.layout.element.Paragraph;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.Base64;
+import com.itextpdf.kernel.font.PdfFont;
+import com.itextpdf.kernel.font.PdfFontFactory;
+import com.itextpdf.io.font.PdfEncodings;
+import com.itextpdf.kernel.font.PdfFontFactory.EmbeddingStrategy;
+
 
 
 @Service
@@ -110,7 +115,6 @@ public class ContractServiceImpl implements ContractService {
             throw new IllegalStateException("Contract already cancelled");
         }
 
-        // Convert payload JSON (lưu chữ ký base64)
         String meta = null;
         try {
             meta = req.getSignaturePayload() == null
@@ -118,7 +122,7 @@ public class ContractServiceImpl implements ContractService {
                     : objectMapper.writeValueAsString(req.getSignaturePayload());
         } catch (Exception ignored) {}
 
-        // Lưu bản ghi chữ ký
+
         sigRepo.save(ContractSignature.builder()
                 .contractId(contract.getId())
                 .signerRole(req.getSignerRole())
@@ -127,7 +131,6 @@ public class ContractServiceImpl implements ContractService {
                 .signatureMeta(meta)
                 .build());
 
-        // Kiểm tra đủ 2 chữ ký chưa
         var sigs = sigRepo.findByContractId(contract.getId());
         boolean hasBuyer = sigs.stream().anyMatch(s -> "BUYER".equalsIgnoreCase(s.getSignerRole()));
         boolean hasSeller = sigs.stream().anyMatch(s -> "SELLER".equalsIgnoreCase(s.getSignerRole()));
@@ -163,26 +166,56 @@ public class ContractServiceImpl implements ContractService {
         File dir = new File("files/contracts");
         if (!dir.exists()) {
             boolean created = dir.mkdirs();
-            System.out.println("📂 Created directory: " + dir.getAbsolutePath() + " -> " + created);
+            System.out.println("Created directory: " + dir.getAbsolutePath() + " -> " + created);
         }
 
         String path = "files/contracts/" + contract.getCode() + ".pdf";
-        System.out.println("📄 Writing PDF to: " + new File(path).getAbsolutePath());
+        System.out.println(" Writing PDF to: " + new File(path).getAbsolutePath());
 
         try (PdfWriter writer = new PdfWriter(path)) {
             PdfDocument pdf = new PdfDocument(writer);
             Document doc = new Document(pdf);
 
-            doc.add(new Paragraph("HỢP ĐỒNG BÁN XE #" + contract.getCode()).setBold());
+            PdfFont vietnameseFont = PdfFontFactory.createFont(
+                    "src/main/resources/fonts/Roboto-Regular.ttf",
+                    PdfEncodings.IDENTITY_H,
+                    EmbeddingStrategy.PREFER_EMBEDDED
+            );
+
+            doc.setFont(vietnameseFont);
+
+            doc.add(new Paragraph("HỢP ĐỒNG BÁN XE #" + contract.getCode())
+                    .setFont(vietnameseFont)
+                    .setBold()
+                    .setFontSize(16));
+
+            doc.add(new Paragraph(" "));
+            doc.add(new Paragraph("Người mua ID: " + contract.getBuyerId()).setFont(vietnameseFont));
+            doc.add(new Paragraph("Người bán (Đại lý): " + contract.getSellerDealerId()).setFont(vietnameseFont));
+            doc.add(new Paragraph("Tổng giá trị: " + contract.getTotal() + " VND").setFont(vietnameseFont));
+            doc.add(new Paragraph("Ngày lập hợp đồng: " + LocalDate.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy")))
+                    .setFont(vietnameseFont));
             doc.add(new Paragraph(" "));
 
-            doc.add(new Paragraph("Người mua ID: " + contract.getBuyerId()));
-            doc.add(new Paragraph("Người bán (Đại lý): " + contract.getSellerDealerId()));
-            doc.add(new Paragraph("Tổng giá trị: " + contract.getTotal() + " VND"));
+            doc.add(new Paragraph("Hai bên thống nhất các điều khoản như sau:")
+                    .setFont(vietnameseFont)
+                    .setFontSize(13));
+            doc.add(new Paragraph("1. Bên mua thanh toán đúng hạn và nhận xe tại đại lý.")
+                    .setFont(vietnameseFont));
+            doc.add(new Paragraph("2. Bên bán chịu trách nhiệm bàn giao xe và các giấy tờ liên quan.")
+                    .setFont(vietnameseFont));
+            doc.add(new Paragraph("3. Mọi tranh chấp được giải quyết trên tinh thần hợp tác.")
+                    .setFont(vietnameseFont));
+            doc.add(new Paragraph(" "));
+
+            doc.add(new Paragraph("Chữ ký các bên:").setFont(vietnameseFont).setBold());
             doc.add(new Paragraph(" "));
 
             for (ContractSignature sig : signatures) {
-                doc.add(new Paragraph(sig.getSignerRole() + " - " + sig.getSignerName()));
+                doc.add(new Paragraph(sig.getSignerRole() + " - " + sig.getSignerName())
+                        .setFont(vietnameseFont)
+                        .setFontSize(12));
+
                 if (sig.getSignatureMeta() != null) {
                     try {
                         JsonNode node = new ObjectMapper().readTree(sig.getSignatureMeta());
