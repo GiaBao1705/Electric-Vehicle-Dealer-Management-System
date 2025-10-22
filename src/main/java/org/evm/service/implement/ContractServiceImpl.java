@@ -106,6 +106,14 @@ public class ContractServiceImpl implements ContractService {
     }
 
     @Override
+    public List<ContractResponse> getAllContracts() {
+        var list = contractRepo.findAll();
+        return list.stream()
+                .map(this::toResponse)
+                .collect(Collectors.toList());
+    }
+
+    @Override
     @Transactional
     public ContractResponse signContract(SignContractRequest req) {
         Contract contract = contractRepo.findById(req.getContractId())
