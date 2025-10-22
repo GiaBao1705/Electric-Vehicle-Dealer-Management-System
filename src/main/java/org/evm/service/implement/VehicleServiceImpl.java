@@ -125,6 +125,7 @@ public class VehicleServiceImpl implements VehicleService {
                 .batteryKwh(vehicle.getBatteryKwh())
                 .price(vehicle.getPrice() != null ? vehicle.getPrice().doubleValue() : null)
                 .modelName(vehicle.getModel() != null ? vehicle.getModel().getName() : null)
+                .dealerId(vehicle.getCurrentDealer() != null ? vehicle.getCurrentDealer().getId() : null)
                 .build();
     }
 }

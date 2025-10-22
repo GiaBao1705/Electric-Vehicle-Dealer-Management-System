@@ -54,4 +54,9 @@ public class Dealer extends BaseUUIDEntity {
     @Builder.Default
     @OneToMany(mappedBy = "dealer", fetch = FetchType.LAZY)
     private List<Order> orders = new ArrayList<>();
+
+    @Builder.Default
+    @OneToMany(mappedBy = "currentDealer", fetch = FetchType.LAZY)
+    private List<Vehicle> vehicles = new ArrayList<>();
+
 }

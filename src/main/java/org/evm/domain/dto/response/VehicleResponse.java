@@ -20,4 +20,5 @@ public class VehicleResponse {
     private Double price;
     private String modelName;
     private String manufacturerName;
+    private UUID dealerId;
 }
