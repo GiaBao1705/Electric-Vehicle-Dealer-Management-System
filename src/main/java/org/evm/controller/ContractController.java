@@ -1,5 +1,6 @@
 package org.evm.controller;
 
+import java.util.List;
 import java.util.UUID;
 
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -31,6 +32,12 @@ public class ContractController {
     public ResponseEntity<ApiResponse<ContractResponse>> get(@PathVariable UUID id) {
         var result = service.getContract(id);
         return Responses.ok(result, "Contract retrieved successfully");
+    }
+
+    @GetMapping
+    public ResponseEntity<ApiResponse<List<ContractResponse>>> getAll() {
+        var result = service.getAllContracts();
+        return Responses.ok(result, "All contracts retrieved successfully");
     }
 
     @PostMapping("/{id}/sign")
