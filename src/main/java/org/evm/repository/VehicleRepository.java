@@ -12,5 +12,4 @@ import java.util.UUID;
 public interface VehicleRepository extends JpaRepository<Vehicle, UUID> {
     boolean existsByVin(String vin);
     List<Vehicle> findByCurrentDealer_IdAndStatus(UUID dealerId, VehicleStatus status);
-
 }
