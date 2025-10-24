@@ -31,7 +31,7 @@ jobs:
 
   api-deploy:
     name: Deploy / API
-    runs-on: [self-hosted, linux, x64]
+    runs-on: [self-hosted, x64]
     needs: api-image-build
     permissions:
       contents: read
