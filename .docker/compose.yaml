@@ -1,9 +1,30 @@
 services:
     evm-api:
         container_name: api-server
-        image: evm-api:latest
+        image: ${REGISTRY}/evm-api:latest
         restart: on-failure:5
-        env_file: ../.env
+        environment:
+            PORT: 8080
+            CONTEXT_PATH: /api/v1
+            ADDRESS_HOST: 0.0.0.0
+            DB_USER: postgres
+            DB_PASSWORD: ${DB_PASSWORD}
+            DB_HOST: evm-db
+            DB_PORT: 5432
+            DB_NAME: evm_db
+            JWT_ACCESS_KEY: ${JWT_ACCESS_KEY}
+            JWT_ACCESS_EX: 2400000
+            JWT_REFRESH_KEY: ${JWT_REFRESH_KEY}
+            JWT_REFRESH_EX: 5600000
+            ORIGIN_ALLOWS: "*"
+            BASE_HOST: ${BASE_HOST}
+            FRONTEND_URL: ${FRONTEND_URL}
+            SWAGGER_CONTEXT_PATH: /api/v1
+            SWAGGER_HOST: ${SWAGGER_HOST}
+            DEVELOP_MODE: "true"
+            PAYOS_CLIENT_ID: ${PAYOS_CLIENT_ID}
+            PAYOS_API_KEY: ${PAYOS_API_KEY}
+            PAYOS_CHECKSUM_KEY: ${PAYOS_CHECKSUM_KEY}
         networks:
             - evm-network
         ports:
@@ -17,16 +38,15 @@ services:
             timeout: 5s
             retries: 5
         depends_on:
-            evm_db:
+            evm-db:
                 condition: service_healthy
-    evm_db:
-        container_name: evm_db-postgres
-        image: postgres:latest
-        env_file: ../.env
+    evm-db:
+        container_name: evm-db-postgres
+        image: postgres:17-alpine
         environment:
             POSTGRES_DB: evm_db
             POSTGRES_USER: postgres
-            POSTGRES_PASSWORD: 12345
+            POSTGRES_PASSWORD: ${DB_PASSWORD}
         networks:
             - evm-network
         healthcheck:
@@ -35,10 +55,11 @@ services:
             timeout: 5s
             retries: 10
         volumes:
-            - pgdata:/var/lib/postgresql/data
+            - evm-pg-data:/var/lib/postgresql/data
 
 volumes:
-    pgdata:
+    evm-pg-data:
+        name: env_pv_data
         driver: local
 networks:
     evm-network:
