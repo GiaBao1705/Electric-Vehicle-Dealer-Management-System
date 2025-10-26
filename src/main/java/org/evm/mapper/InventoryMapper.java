@@ -9,7 +9,7 @@ public class InventoryMapper {
             return null;
         return InventoryResponse.builder()
                 .id(inventory.getId())
-                .name(inventory.getName())
+//                .name(inventory.getName())
                 .qtyOnHand(inventory.getQtyOnHand())
                 .qtyReserved(inventory.getQtyReserved())
                 .qtyIncoming(inventory.getQtyIncoming())

@@ -43,7 +43,6 @@ public class InventoryServiceImpl implements InventoryService {
                         () -> new EntityNotFoundException("Vehicle model not found with id: " + request.getModelId()));
 
         Inventory inventory = Inventory.builder()
-                .name(request.getName())
                 .qtyOnHand(request.getQuantity())
                 .qtyReserved(0)
                 .qtyIncoming(0)
@@ -75,9 +74,9 @@ public class InventoryServiceImpl implements InventoryService {
         Inventory inventory = inventoryRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Inventory not found with id: " + id));
 
-        if (request.getName() != null) {
-            inventory.setName(request.getName());
-        }
+//        if (request.getName() != null) {
+//            inventory.setName(request.getName());
+//        }
         if (request.getQuantity() != null) {
             inventory.setQtyOnHand(request.getQuantity());
         }

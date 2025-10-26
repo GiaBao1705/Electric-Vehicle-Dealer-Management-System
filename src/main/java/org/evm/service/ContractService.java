@@ -5,7 +5,6 @@ import java.util.UUID;
 import org.evm.domain.dto.request.CreateContractRequest;
 import org.evm.domain.dto.request.SignContractRequest;
 import org.evm.domain.dto.response.ContractResponse;
-import org.evm.domain.entity.Contract;
 
 public interface ContractService {
     ContractResponse createContract(CreateContractRequest request);

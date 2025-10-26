@@ -5,6 +5,7 @@ import lombok.RequiredArgsConstructor;
 import org.evm.domain.constant.OrderStatus;
 import org.evm.domain.dto.request.CreateOrderRequest;
 import org.evm.domain.dto.request.OrderItemRequest;
+import org.evm.domain.dto.request.UpdateOrderItemRequest;
 import org.evm.domain.dto.request.UpdateOrderRequest;
 import org.evm.domain.dto.response.OrderItemResponse;
 import org.evm.domain.dto.response.OrderResponse;
@@ -191,6 +192,84 @@ public class OrderServiceImpl implements OrderService {
             // restoration
             // In a real system, you'd need to link OrderItem to Inventory
         }
+    }
+
+    @Override
+    public OrderResponse removeItem(UUID orderId, UUID itemId) {
+        Order order = orderRepository.findById(orderId)
+                .orElseThrow(() -> new EntityNotFoundException("Order not found with id: " + orderId));
+
+        OrderItem item = orderItemRepository.findById(itemId)
+                .orElseThrow(() -> new EntityNotFoundException("Order item not found with id: " + itemId));
+
+        if (!item.getOrder().getId().equals(order.getId())) {
+            throw new IllegalArgumentException("Order item does not belong to the specified order");
+        }
+
+        // Restore inventory quantity
+        // Note: We need to track which inventory was used, for now we'll skip
+        // restoration
+        // In a real system, you'd need to link OrderItem to Inventory
+
+        // Update order total price
+        BigDecimal newTotal = order.getTotalPrice().subtract(item.getLineTotal());
+        order.setTotalPrice(newTotal);
+        orderRepository.save(order);
+
+        // Remove order item
+        orderItemRepository.delete(item);
+
+        return buildOrderResponseWithItems(order);
+    }
+
+    @Override
+    @Transactional
+    public OrderResponse updateItem(UUID orderId, UUID itemId, UpdateOrderItemRequest request) {
+        Order order = orderRepository.findById(orderId)
+                .orElseThrow(() -> new EntityNotFoundException("Order not found with id: " + orderId));
+
+        OrderItem item = orderItemRepository.findById(itemId)
+                .orElseThrow(() -> new EntityNotFoundException("Order item not found with id: " + itemId));
+
+        if (!item.getOrder().getId().equals(order.getId())) {
+            throw new IllegalArgumentException("Order item does not belong to the specified order");
+        }
+
+        if (request.getQuantity() == null && request.getDiscountAmount() == null) {
+            throw new IllegalArgumentException("At least one field must be provided to update an order item");
+        }
+
+        int newQuantity = request.getQuantity() != null ? request.getQuantity() : item.getQuantity();
+        if (newQuantity < 1) {
+            throw new IllegalArgumentException("Quantity must be at least 1");
+        }
+
+        BigDecimal discountAmount = request.getDiscountAmount() != null
+                ? request.getDiscountAmount()
+                : item.getDiscountAmount() != null ? item.getDiscountAmount() : BigDecimal.ZERO;
+
+        BigDecimal unitPrice = item.getUnitPrice();
+        if (unitPrice == null) {
+            throw new IllegalStateException("Order item unit price is not set");
+        }
+
+        BigDecimal newLineTotal = unitPrice.multiply(BigDecimal.valueOf(newQuantity)).subtract(discountAmount);
+        if (newLineTotal.compareTo(BigDecimal.ZERO) < 0) {
+            throw new IllegalArgumentException("Line total cannot be negative");
+        }
+
+        BigDecimal originalLineTotal = item.getLineTotal() != null ? item.getLineTotal() : BigDecimal.ZERO;
+        BigDecimal currentOrderTotal = order.getTotalPrice() != null ? order.getTotalPrice() : BigDecimal.ZERO;
+
+        item.setQuantity(newQuantity);
+        item.setDiscountAmount(discountAmount);
+        item.setLineTotal(newLineTotal);
+        orderItemRepository.save(item);
+
+        order.setTotalPrice(currentOrderTotal.subtract(originalLineTotal).add(newLineTotal));
+        Order updatedOrder = orderRepository.save(order);
+
+        return buildOrderResponseWithItems(updatedOrder);
     }
 
     @Override

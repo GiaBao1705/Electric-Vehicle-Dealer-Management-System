@@ -12,7 +12,7 @@ import lombok.*;
 @Builder
 public class Inventory extends BaseUUIDEntity {
 
-    private String name;
+//    private String name;
 
     @Column(nullable = false)
     private int qtyOnHand;

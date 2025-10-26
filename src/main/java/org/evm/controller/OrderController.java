@@ -5,6 +5,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.evm.domain.dto.request.CreateOrderRequest;
+import org.evm.domain.dto.request.UpdateOrderItemRequest;
 import org.evm.domain.dto.request.UpdateOrderRequest;
 import org.evm.domain.dto.response.OrderResponse;
 import org.evm.lib.api.ApiResponse;
@@ -75,13 +76,25 @@ public class OrderController {
 //        return Responses.ok(result, "Order cancelled successfully");
 //    }
 
-//    @DeleteMapping("/items/{orderItemId}")
-//    @PreAuthorize("hasAnyRole(@roles.Admin, @roles.DealerManager, @roles.DealerStaff)")
-//    @Operation(summary = "Cancel all orders for dealer", description = "Cancel all orders for a specific dealer. Requires ADMIN, DEALER_MANAGER, or DEALER_STAFF role.")
-//    public ResponseEntity<ApiResponse<Void>> cancelAllOrdersForDealer(@PathVariable UUID orderItemId) {
-//        orderService.cancelAllForDealer(orderItemId);
-//        return Responses.ok(null, "All orders for dealer cancelled successfully");
-//    }
+
+    @DeleteMapping("/{orderId}/items/{itemId}")
+    @PreAuthorize("hasAnyRole(@roles.Admin, @roles.DealerManager, @roles.DealerStaff)")
+    @Operation(summary = "Remove Item Order", description = "Remove specific item of an Order. Requires ADMIN, DEALER_MANAGER, or DEALER_STAFF role.")
+    public ResponseEntity<ApiResponse<OrderResponse>> removeItemOrder(@PathVariable UUID orderId, @PathVariable UUID itemId) {
+        var result = orderService.removeItem(orderId, itemId);
+        return Responses.ok(result, "Item removed from order successfully");
+    }
+
+    @PutMapping("/{orderId}/items/{itemId}")
+    @PreAuthorize("hasAnyRole(@roles.Admin, @roles.DealerManager, @roles.DealerStaff)")
+    @Operation(summary = "Update Item Order", description = "Update a specific item of an Order. Requires ADMIN, DEALER_MANAGER, or DEALER_STAFF role.")
+    public ResponseEntity<ApiResponse<OrderResponse>> updateItemOrder(
+            @PathVariable UUID orderId,
+            @PathVariable UUID itemId,
+            @Valid @RequestBody UpdateOrderItemRequest request) {
+        var result = orderService.updateItem(orderId, itemId, request);
+        return Responses.ok(result, "Order item updated successfully");
+    }
 
     @DeleteMapping("/{id}")
     @PreAuthorize("hasAnyRole(@roles.Admin, @roles.DealerManager)")
