@@ -26,5 +26,5 @@ public class CreateOrderRequest {
 
     @NotNull
     private List<OrderItemRequest> items;
-}
 
+}
