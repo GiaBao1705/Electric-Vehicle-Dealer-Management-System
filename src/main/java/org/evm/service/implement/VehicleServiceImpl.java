@@ -4,6 +4,7 @@ import lombok.RequiredArgsConstructor;
 import org.evm.domain.constant.VehicleStatus;
 import org.evm.domain.dto.request.CreateVehicleRequest;
 import org.evm.domain.dto.request.UpdateVehicleRequest;
+import org.evm.domain.dto.request.VehicleSearchRequest;
 import org.evm.domain.dto.response.VehicleResponse;
 import org.evm.domain.dto.response.VehicleResponse2;
 import org.evm.domain.entity.Vehicle;
@@ -13,10 +14,12 @@ import org.evm.repository.ManufacturerRepository;
 import org.evm.repository.VehicleModelRepository;
 import org.evm.repository.VehicleRepository;
 import org.evm.service.VehicleService;
+import org.evm.specification.VehicleSpecification;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.evm.domain.constant.VehicleColor;
-
+import org.evm.domain.constant.VehicleVersion;
 
 import java.util.List;
 import java.util.UUID;
@@ -30,7 +33,7 @@ public class VehicleServiceImpl implements VehicleService {
 
     @Override
     @Transactional
-    public ApiResponse<VehicleResponse> createVehicle(CreateVehicleRequest request) {
+    public VehicleResponse createVehicle(CreateVehicleRequest request) {
 
         if (vehicleRepository.existsByVin(request.getVin())) {
             throw new RuntimeException("Vehicle with VIN '" + request.getVin() + "' already exists");
@@ -38,7 +41,6 @@ public class VehicleServiceImpl implements VehicleService {
 
         VehicleModel model = vehicleModelRepository.findById(request.getModelId())
                 .orElseThrow(() -> new RuntimeException("VehicleModel not found"));
-
 
         Vehicle vehicle = Vehicle.builder()
                 .vin(request.getVin())
@@ -54,19 +56,20 @@ public class VehicleServiceImpl implements VehicleService {
 
         Vehicle saved = vehicleRepository.save(vehicle);
 
-        return ApiResponse.<VehicleResponse>builder()
-                .success(true)
-                .message("Vehicle created successfully")
-                .data(toResponse(saved))
-                .build();
+        return toResponse(saved);
     }
 
     @Override
     @Transactional(readOnly = true)
     public List<VehicleResponse2> getVehicleByModelId(UUID modelId) {
-        return vehicleRepository.getVehicleByModelId(modelId);
-    }
+        // Cách 1: Dùng method naming - fetch data rồi group ở Java
+        // List<Vehicle> vehicles = vehicleRepository.findByModel_IdAndStatus(modelId,
+        // VehicleStatus.IN_FACTORY);
+        // return groupVehiclesToResponse2(vehicles);
 
+        // Cách 2: Dùng JPQL Query - Performance tốt hơn (GROUP BY ở DB)
+        return vehicleRepository.getVehicleCountsByModelIdAndStatus(modelId, VehicleStatus.IN_FACTORY);
+    }
 
     @Override
     @Transactional(readOnly = true)
@@ -105,7 +108,8 @@ public class VehicleServiceImpl implements VehicleService {
         }
         if (request.getStatus() != null)
             vehicle.setStatus(VehicleStatus.valueOf(request.getStatus().toUpperCase()));
-        if (request.getRangeKm() != null) vehicle.setRangeKm(request.getRangeKm());
+        if (request.getRangeKm() != null)
+            vehicle.setRangeKm(request.getRangeKm());
 
         return toResponse(vehicleRepository.save(vehicle));
     }
@@ -123,7 +127,7 @@ public class VehicleServiceImpl implements VehicleService {
                 .id(vehicle.getId())
                 .vin(vehicle.getVin())
                 .code(vehicle.getCode())
-                .color(vehicle.getColor() != null ? vehicle.getColor().name() : null)
+                .color(vehicle.getColor() != null ? vehicle.getColor() : null)
                 .status(vehicle.getStatus().name())
                 .rangeKm(vehicle.getRangeKm())
                 .seat(vehicle.getSeat())
@@ -131,5 +135,66 @@ public class VehicleServiceImpl implements VehicleService {
                 .modelName(vehicle.getModel() != null ? vehicle.getModel().getName() : null)
                 .dealerId(vehicle.getCurrentDealer() != null ? vehicle.getCurrentDealer().getId() : null)
                 .build();
+    }
+
+    /**
+     * Helper method: Group vehicles by color and version, then count
+     * Sử dụng khi dùng method naming convention thay vì JPQL query
+     */
+    private List<VehicleResponse2> groupVehiclesToResponse2(List<Vehicle> vehicles) {
+        return vehicles.stream()
+                .collect(java.util.stream.Collectors.groupingBy(
+                        v -> new VehicleGroupKey(
+                                v.getModel().getId(),
+                                v.getModel().getName(),
+                                v.getColor(),
+                                v.getVersion()),
+                        java.util.stream.Collectors.counting()))
+                .entrySet().stream()
+                .map(entry -> new VehicleResponse2(
+                        entry.getKey().modelId,
+                        entry.getKey().modelName,
+                        entry.getKey().color,
+                        entry.getKey().version,
+                        entry.getValue()))
+                .toList();
+    }
+
+    /**
+     * Inner class để làm key cho grouping
+     */
+    private record VehicleGroupKey(
+            UUID modelId,
+            String modelName,
+            VehicleColor color,
+            VehicleVersion version) {
+    }
+
+    /**
+     * Dynamic search using Specification API
+     * Example: Search vehicles with multiple optional filters
+     */
+    @Override
+    @Transactional(readOnly = true)
+    public List<VehicleResponse> searchVehicles(VehicleSearchRequest request) {
+        // Build specification từ request
+        Specification<Vehicle> spec = VehicleSpecification.hasModelId(request.getModelId())
+                .and(VehicleSpecification.hasStatus(request.getStatus()))
+                .and(VehicleSpecification.hasColor(request.getColor()))
+                .and(VehicleSpecification.hasVersion(request.getVersion()))
+                .and(VehicleSpecification.hasVin(request.getVin()))
+                .and(VehicleSpecification.vinContains(request.getVinContains()))
+                .and(VehicleSpecification.hasMinRangeKm(request.getMinRangeKm()))
+                .and(VehicleSpecification.hasDealerId(request.getDealerId()))
+                .and(VehicleSpecification.hasStatusIn(request.getStatuses()))
+                .and(VehicleSpecification.hasManufacturerName(request.getManufacturerName()));
+
+        // Execute query
+        List<Vehicle> vehicles = vehicleRepository.findAll(spec);
+
+        // Convert to response DTO
+        return vehicles.stream()
+                .map(this::toResponse)
+                .toList();
     }
 }

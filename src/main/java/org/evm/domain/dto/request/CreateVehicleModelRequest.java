@@ -9,7 +9,8 @@ public class CreateVehicleModelRequest {
     private int year;
     private int horsepower;
     private String version;
-    private int rangeKm;  // Quãng đường 1 lần sạc
+    private String price;
+    private int rangeKm; // Quãng đường 1 lần sạc
     private double batteryCapacity;
     private String description;
 }
