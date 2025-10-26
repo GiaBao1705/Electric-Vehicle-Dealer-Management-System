@@ -13,7 +13,7 @@ public class VehicleResponse {
     private UUID id;
     private String vin;
     private String code;
-    private String  color;
+    private VehicleColor color;
     private String status;
     private Integer rangeKm;
     private Integer seat;

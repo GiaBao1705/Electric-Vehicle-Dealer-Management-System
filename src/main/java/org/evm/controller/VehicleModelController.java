@@ -31,22 +31,22 @@ public class VehicleModelController {
             summary = "Create vehicle model",
             description = "Create a new vehicle model entry. Requires ADMIN or EVM_STAFF role."
     )
-    public ResponseEntity<VehicleModel> createVehicleModel(@RequestBody CreateVehicleModelRequest request) {
+    public ResponseEntity<ApiResponse<VehicleModel>> createVehicleModel(@RequestBody CreateVehicleModelRequest request) {
         VehicleModel created = vehicleModelService.createVehicleModel(request);
-        return ResponseEntity.ok(created);
+        return Responses.ok(created, "VehicleModel created successfully");
     }
 
     @GetMapping("/{id}")
     @PreAuthorize("isAuthenticated()")
     @Operation(summary = "GetById vehicle model")
-    public ResponseEntity<VehicleModelResponse> getById(@PathVariable UUID id) {
-        return ResponseEntity.ok(vehicleModelService.getById(id));
+    public ResponseEntity<ApiResponse<VehicleModelResponse>> getById(@PathVariable UUID id) {
+        return Responses.ok(vehicleModelService.getById(id), "Fetch VehicleModel by ID successful");
     }
 
     @GetMapping
     @Operation(summary = "GetAll vehicle model")
-    public ResponseEntity<List<VehicleModelResponse>> getAll() {
-        return ResponseEntity.ok(vehicleModelService.getAll());
+    public ResponseEntity<ApiResponse<List<VehicleModelResponse>>> getAll() {
+        return Responses.ok(vehicleModelService.getAll(), "Fetch all VehicleModels successful");
     }
 
     @PutMapping("/{id}")
@@ -56,7 +56,7 @@ public class VehicleModelController {
     public ResponseEntity<ApiResponse<VehicleModelResponse>> update(
             @PathVariable UUID id,
             @RequestBody UpdateVehicleModelRequest request) {
-        return ResponseEntity.ok(vehicleModelService.update(id, request));
+        return Responses.ok(vehicleModelService.update(id, request), "Update VehicleModel successful");
     }
 
     @DeleteMapping("/{id}")

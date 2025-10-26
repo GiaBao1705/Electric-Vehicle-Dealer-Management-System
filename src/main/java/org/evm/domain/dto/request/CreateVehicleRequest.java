@@ -9,13 +9,11 @@ import java.util.UUID;
 public class CreateVehicleRequest {
     private String vin;
     private OffsetDateTime mfgDate;
-    private BigDecimal price;
     private BigDecimal batteryKwh;
     private int rangeKm;
     private int seat;
     private int baseWarrantyMonths;
     private String color;
-    private String status; // NEW, IN_STOCK, SOLD
 
     private UUID modelId; // VehicleModel liên kết
 }

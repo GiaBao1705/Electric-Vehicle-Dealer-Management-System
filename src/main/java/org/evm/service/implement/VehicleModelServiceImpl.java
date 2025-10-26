@@ -65,10 +65,9 @@ public class VehicleModelServiceImpl implements VehicleModelService {
     }
 
 
-
     @Override
     @Transactional
-    public ApiResponse<VehicleModelResponse> update(UUID id, UpdateVehicleModelRequest request) {
+    public VehicleModelResponse update(UUID id, UpdateVehicleModelRequest request) {
         VehicleModel model = vehicleModelRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Vehicle model not found with id: " + id));
 
@@ -92,11 +91,7 @@ public class VehicleModelServiceImpl implements VehicleModelService {
         }
 
         VehicleModel updated = vehicleModelRepository.save(model);
-        return ApiResponse.<VehicleModelResponse>builder()
-                .success(true)
-                .message("Update VehicleModel successful")
-                .data(toResponse(updated))
-                .build();
+        return toResponse(updated);
     }
 
     @Override
