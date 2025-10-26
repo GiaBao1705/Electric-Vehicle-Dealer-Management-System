@@ -64,6 +64,8 @@ public class VehicleModelServiceImpl implements VehicleModelService {
                 .toList();
     }
 
+
+
     @Override
     @Transactional
     public ApiResponse<VehicleModelResponse> update(UUID id, UpdateVehicleModelRequest request) {

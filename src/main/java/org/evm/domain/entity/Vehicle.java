@@ -3,6 +3,7 @@ package org.evm.domain.entity;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.*;
+import org.evm.domain.constant.VehicleColor;
 import org.evm.domain.constant.VehicleStatus;
 import org.evm.domain.constant.VehicleVersion;
 
@@ -38,8 +39,9 @@ public class Vehicle extends BaseUUIDEntity {
 
     private Integer baseWarrantyMonths;
 
+    @Enumerated(EnumType.STRING)
     @Column(length = 50)
-    private String color;
+    private VehicleColor color;
 
     @Enumerated(EnumType.STRING)
     private VehicleStatus status;

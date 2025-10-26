@@ -3,6 +3,7 @@ package org.evm.service;
 import org.evm.domain.dto.request.CreateVehicleRequest;
 import org.evm.domain.dto.request.UpdateVehicleRequest;
 import org.evm.domain.dto.response.VehicleResponse;
+import org.evm.domain.dto.response.VehicleResponse2;
 import org.evm.domain.entity.Vehicle;
 import org.evm.lib.api.ApiResponse;
 
@@ -16,4 +17,6 @@ public interface VehicleService {
     List<VehicleResponse> getVehiclesInStock(UUID dealerId);
     VehicleResponse updateVehicle(UpdateVehicleRequest request);
     void deleteVehicle(UUID id);
+    List<VehicleResponse2> getVehicleByModelId(UUID modelId);
+
 }

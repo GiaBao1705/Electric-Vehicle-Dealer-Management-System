@@ -6,6 +6,7 @@ import lombok.RequiredArgsConstructor;
 import org.evm.domain.dto.request.CreateVehicleRequest;
 import org.evm.domain.dto.request.UpdateVehicleRequest;
 import org.evm.domain.dto.response.VehicleResponse;
+import org.evm.domain.dto.response.VehicleResponse2;
 import org.evm.domain.entity.Vehicle;
 import org.evm.lib.api.ApiResponse;
 import org.evm.service.VehicleService;
@@ -18,7 +19,7 @@ import java.util.UUID;
 
 @RestController
 @RequiredArgsConstructor
-@RequestMapping(path = "vehicles")
+@RequestMapping(path = "/vehicles")
 @PreAuthorize("hasAnyRole(@roles.Admin, @roles.EvmStaff)")
 @Tag(name = "Vehicle", description = "Vehicle management endpoints")
 public class VehicleController {
@@ -52,6 +53,27 @@ public class VehicleController {
     )
     public ResponseEntity<VehicleResponse> getVehicleById(@PathVariable UUID id) {
         return ResponseEntity.ok(vehicleService.getById(id));
+    }
+
+    @GetMapping("/{modelId}/counts")
+    public ResponseEntity<ApiResponse<List<VehicleResponse2>>> getVehicleByModelId(
+            @PathVariable UUID modelId,
+            @RequestParam(required = false) String color,
+            @RequestParam(required = false) String version
+    ) {
+        List<VehicleResponse2> all = vehicleService.getVehicleByModelId(modelId);
+
+
+        List<VehicleResponse2> filtered = all.stream()
+                .filter(v -> color == null || v.getColor().name().equalsIgnoreCase(color))
+                .filter(v -> version == null || v.getVersion().name().equalsIgnoreCase(version))
+                .toList();
+
+        return ResponseEntity.ok(ApiResponse.<List<VehicleResponse2>>builder()
+                .success(true)
+                .message("Vehicle summary retrieved successfully")
+                .data(filtered)
+                .build());
     }
 
     @PutMapping()

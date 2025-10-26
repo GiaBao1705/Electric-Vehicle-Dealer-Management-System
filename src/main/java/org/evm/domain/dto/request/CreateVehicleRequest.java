@@ -8,7 +8,6 @@ import java.util.UUID;
 @Data
 public class CreateVehicleRequest {
     private String vin;
-    private String code;
     private OffsetDateTime mfgDate;
     private BigDecimal price;
     private BigDecimal batteryKwh;
