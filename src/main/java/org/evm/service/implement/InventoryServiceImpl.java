@@ -33,10 +33,7 @@ public class InventoryServiceImpl implements InventoryService {
     @Transactional
     public InventoryResponse create(CreateInventoryRequest request) {
         // Check if inventory already exists for this dealer and vehicle model
-        inventoryRepository.findByDealerIdAndModelsId(request.getDealerId(), request.getModelId())
-                .ifPresent(inv -> {
-                    throw new EntityExistsException("Inventory already exists for this dealer and vehicle model");
-                });
+
 
         Dealer dealer = dealerRepository.findById(request.getDealerId())
                 .orElseThrow(() -> new EntityNotFoundException("Dealer not found with id: " + request.getDealerId()));
@@ -71,16 +68,6 @@ public class InventoryServiceImpl implements InventoryService {
         return InventoryMapper.toDto(inventory);
     }
 
-    @Override
-    public List<InventoryResponse> findByDealerId(UUID dealerId) {
-        // Verify dealer exists
-        dealerRepository.findById(dealerId)
-                .orElseThrow(() -> new EntityNotFoundException("Dealer not found with id: " + dealerId));
-
-        return inventoryRepository.findByDealerId(dealerId).stream()
-                .map(InventoryMapper::toDto)
-                .toList();
-    }
 
     @Override
     @Transactional

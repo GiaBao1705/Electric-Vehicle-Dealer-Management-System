@@ -47,12 +47,6 @@ public class InventoryController {
         return Responses.ok(result, "Inventory retrieved successfully");
     }
 
-    @GetMapping("/dealer/{dealerId}")
-    @Operation(summary = "Get inventories by dealer", description = "Retrieve all inventory entries for a specific dealer. Requires ADMIN, DEALER_MANAGER, or DEALER_STAFF role.")
-    public ResponseEntity<ApiResponse<List<InventoryResponse>>> getInventoriesByDealer(@PathVariable UUID dealerId) {
-        var result = inventoryService.findByDealerId(dealerId);
-        return Responses.ok(result, "Dealer inventories retrieved successfully");
-    }
 
     @PutMapping("/{id}")
     @PreAuthorize("hasAnyRole(@roles.Admin, @roles.EvmStaff)")

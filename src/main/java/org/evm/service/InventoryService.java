@@ -14,8 +14,6 @@ public interface InventoryService {
 
     InventoryResponse findById(UUID id);
 
-    List<InventoryResponse> findByDealerId(UUID dealerId);
-
     InventoryResponse update(UUID id, UpdateInventoryRequest request);
 
     void delete(UUID id);

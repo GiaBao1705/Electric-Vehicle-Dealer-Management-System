@@ -5,6 +5,7 @@ import org.evm.domain.constant.VehicleStatus;
 import org.evm.domain.dto.request.CreateVehicleRequest;
 import org.evm.domain.dto.request.UpdateVehicleRequest;
 import org.evm.domain.dto.response.VehicleResponse;
+import org.evm.domain.dto.response.VehicleResponse2;
 import org.evm.domain.entity.Vehicle;
 import org.evm.domain.entity.VehicleModel;
 import org.evm.lib.api.ApiResponse;
@@ -14,6 +15,8 @@ import org.evm.repository.VehicleRepository;
 import org.evm.service.VehicleService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.evm.domain.constant.VehicleColor;
+
 
 import java.util.List;
 import java.util.UUID;
@@ -39,14 +42,14 @@ public class VehicleServiceImpl implements VehicleService {
 
         Vehicle vehicle = Vehicle.builder()
                 .vin(request.getVin())
-                .code(request.getCode())
                 .mfgDate(request.getMfgDate())
                 .batteryKwh(request.getBatteryKwh())
                 .rangeKm(request.getRangeKm())
                 .seat(request.getSeat())
                 .baseWarrantyMonths(request.getBaseWarrantyMonths())
-                .color(request.getColor())
+                .color(VehicleColor.valueOf(request.getColor().toUpperCase()))
                 .model(model)
+                .status(VehicleStatus.IN_FACTORY)
                 .build();
 
         Vehicle saved = vehicleRepository.save(vehicle);
@@ -57,6 +60,13 @@ public class VehicleServiceImpl implements VehicleService {
                 .data(toResponse(saved))
                 .build();
     }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<VehicleResponse2> getVehicleByModelId(UUID modelId) {
+        return vehicleRepository.getVehicleByModelId(modelId);
+    }
+
 
     @Override
     @Transactional(readOnly = true)
@@ -90,7 +100,9 @@ public class VehicleServiceImpl implements VehicleService {
         Vehicle vehicle = vehicleRepository.findById(request.getId())
                 .orElseThrow(() -> new RuntimeException("Vehicle not found with id: " + request.getId()));
 
-        if (request.getColor() != null) vehicle.setColor(request.getColor());
+        if (request.getColor() != null) {
+            vehicle.setColor(VehicleColor.valueOf(request.getColor().toUpperCase()));
+        }
         if (request.getStatus() != null)
             vehicle.setStatus(VehicleStatus.valueOf(request.getStatus().toUpperCase()));
         if (request.getRangeKm() != null) vehicle.setRangeKm(request.getRangeKm());
@@ -111,7 +123,7 @@ public class VehicleServiceImpl implements VehicleService {
                 .id(vehicle.getId())
                 .vin(vehicle.getVin())
                 .code(vehicle.getCode())
-                .color(vehicle.getColor())
+                .color(vehicle.getColor() != null ? vehicle.getColor().name() : null)
                 .status(vehicle.getStatus().name())
                 .rangeKm(vehicle.getRangeKm())
                 .seat(vehicle.getSeat())
