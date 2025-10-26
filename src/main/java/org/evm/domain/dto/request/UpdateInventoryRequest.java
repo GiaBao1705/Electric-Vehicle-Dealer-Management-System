@@ -20,9 +20,8 @@ public class UpdateInventoryRequest {
     private Integer quantity;
 
     @Min(0)
-    private Integer minLevel;
+    private Integer qtyReserved;
 
     @Min(0)
-    private Integer maxLevel;
+    private Integer qtyIncoming;
 }
-

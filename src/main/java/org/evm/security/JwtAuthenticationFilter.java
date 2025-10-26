@@ -33,15 +33,6 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                                     @NonNull FilterChain filterChain) throws ServletException, IOException {
         String path = request.getRequestURI();
         String accessToken = TokenUtils.getTokenFromHeader(request);
-
-        if (accessToken == null) {
-            log.debug("[JWT] No Authorization header for path {}", path);
-            filterChain.doFilter(request, response);
-            return;
-        }
-
-        log.debug("[JWT] Authorization header detected for path {}", path);
-
         var accountClaims = jwtService.getAccountClaimsFromJwt(accessToken, JwtTokenType.ACCESS_TOKEN);
         if (accountClaims.isPresent()) {
             var claims = accountClaims.get();

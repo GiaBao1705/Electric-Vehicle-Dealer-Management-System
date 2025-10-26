@@ -8,11 +8,11 @@ import org.evm.domain.dto.request.UpdateInventoryRequest;
 import org.evm.domain.dto.response.InventoryResponse;
 import org.evm.domain.entity.Dealer;
 import org.evm.domain.entity.Inventory;
-import org.evm.domain.entity.Vehicle;
+import org.evm.domain.entity.VehicleModel;
 import org.evm.mapper.InventoryMapper;
 import org.evm.repository.DealerRepository;
 import org.evm.repository.InventoryRepository;
-import org.evm.repository.VehicleRepository;
+import org.evm.repository.VehicleModelRepository;
 import org.evm.service.InventoryService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -27,30 +27,30 @@ public class InventoryServiceImpl implements InventoryService {
 
     private final InventoryRepository inventoryRepository;
     private final DealerRepository dealerRepository;
-    private final VehicleRepository vehicleRepository;
+    private final VehicleModelRepository vehicleModelRepository;
 
     @Override
     @Transactional
     public InventoryResponse create(CreateInventoryRequest request) {
-        // Check if inventory already exists for this dealer and vehicle
-        inventoryRepository.findByDealerIdAndVehiclesId(request.getDealerId(), request.getVehicleId())
+        // Check if inventory already exists for this dealer and vehicle model
+        inventoryRepository.findByDealerIdAndModelsId(request.getDealerId(), request.getModelId())
                 .ifPresent(inv -> {
-                    throw new EntityExistsException("Inventory already exists for this dealer and vehicle");
+                    throw new EntityExistsException("Inventory already exists for this dealer and vehicle model");
                 });
 
         Dealer dealer = dealerRepository.findById(request.getDealerId())
                 .orElseThrow(() -> new EntityNotFoundException("Dealer not found with id: " + request.getDealerId()));
 
-        Vehicle vehicle = vehicleRepository.findById(request.getVehicleId())
-                .orElseThrow(() -> new EntityNotFoundException("Vehicle not found with id: " + request.getVehicleId()));
+        VehicleModel model = vehicleModelRepository.findById(request.getModelId())
+                .orElseThrow(
+                        () -> new EntityNotFoundException("Vehicle model not found with id: " + request.getModelId()));
 
         Inventory inventory = Inventory.builder()
                 .name(request.getName())
-                .quantity(request.getQuantity())
-                .minLevel(request.getMinLevel())
-                .maxLevel(request.getMaxLevel())
-                .dealer(dealer)
-                .vehicles(vehicle)
+                .qtyOnHand(request.getQuantity())
+                .qtyReserved(0)
+                .qtyIncoming(0)
+                .models(model)
                 .build();
 
         Inventory saved = inventoryRepository.save(inventory);
@@ -92,13 +92,13 @@ public class InventoryServiceImpl implements InventoryService {
             inventory.setName(request.getName());
         }
         if (request.getQuantity() != null) {
-            inventory.setQuantity(request.getQuantity());
+            inventory.setQtyOnHand(request.getQuantity());
         }
-        if (request.getMinLevel() != null) {
-            inventory.setMinLevel(request.getMinLevel());
+        if (request.getQtyReserved() != null) {
+            inventory.setQtyReserved(request.getQtyReserved());
         }
-        if (request.getMaxLevel() != null) {
-            inventory.setMaxLevel(request.getMaxLevel());
+        if (request.getQtyIncoming() != null) {
+            inventory.setQtyIncoming(request.getQtyIncoming());
         }
 
         Inventory updated = inventoryRepository.save(inventory);

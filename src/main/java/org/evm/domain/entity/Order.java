@@ -6,6 +6,8 @@ import org.evm.domain.constant.OrderStatus;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = ("orders"))
@@ -27,6 +29,9 @@ public class Order extends BaseUUIDEntity {
     @JoinColumn(name = ("customer_id"))
     private Customer customer;
 
+    @Column(nullable = false, unique = true, length = 36)
+    private String code; // public-facing order code (UUID short)
+
     @Column(unique = true)
     private String orderNo;
     private BigDecimal totalPrice;
@@ -38,9 +43,13 @@ public class Order extends BaseUUIDEntity {
     @Column(nullable = false)
     private LocalDateTime orderDate;
 
-//    private LocalDateTime expectedDeliveryDate;
+    @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true)
+    @Builder.Default
+    private List<OrderItem> items = new ArrayList<>();
 
-    //    @OneToOne
-//    @JoinColumn(name = "quote_id")
-//    private Quote quote;
+    // private LocalDateTime expectedDeliveryDate;
+
+    // @OneToOne
+    // @JoinColumn(name = "quote_id")
+    // private Quote quote;
 }

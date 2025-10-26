@@ -45,10 +45,6 @@ public class Dealer extends BaseUUIDEntity {
 
     @Builder.Default
     @OneToMany(mappedBy = "dealer")
-    private List<Inventory> stocks = new ArrayList<>();
-
-    @Builder.Default
-    @OneToMany(mappedBy = "dealer")
     private List<Staff> staffs = new ArrayList<>();
 
     @Builder.Default

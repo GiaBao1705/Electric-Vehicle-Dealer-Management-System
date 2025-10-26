@@ -5,7 +5,6 @@ import org.evm.domain.constant.VehicleStatus;
 import org.evm.domain.dto.request.CreateVehicleRequest;
 import org.evm.domain.dto.request.UpdateVehicleRequest;
 import org.evm.domain.dto.response.VehicleResponse;
-import org.evm.domain.entity.Manufacturer;
 import org.evm.domain.entity.Vehicle;
 import org.evm.domain.entity.VehicleModel;
 import org.evm.lib.api.ApiResponse;
@@ -37,22 +36,16 @@ public class VehicleServiceImpl implements VehicleService {
         VehicleModel model = vehicleModelRepository.findById(request.getModelId())
                 .orElseThrow(() -> new RuntimeException("VehicleModel not found"));
 
-        VehicleStatus status = VehicleStatus.valueOf(
-                request.getStatus() != null ? request.getStatus().toUpperCase() : "NEW"
-        );
-
 
         Vehicle vehicle = Vehicle.builder()
                 .vin(request.getVin())
                 .code(request.getCode())
                 .mfgDate(request.getMfgDate())
-                .price(request.getPrice())
                 .batteryKwh(request.getBatteryKwh())
                 .rangeKm(request.getRangeKm())
                 .seat(request.getSeat())
                 .baseWarrantyMonths(request.getBaseWarrantyMonths())
                 .color(request.getColor())
-                .status(status)
                 .model(model)
                 .build();
 
@@ -64,6 +57,7 @@ public class VehicleServiceImpl implements VehicleService {
                 .data(toResponse(saved))
                 .build();
     }
+
     @Override
     @Transactional(readOnly = true)
     public List<VehicleResponse> getAll() {
@@ -99,7 +93,6 @@ public class VehicleServiceImpl implements VehicleService {
         if (request.getColor() != null) vehicle.setColor(request.getColor());
         if (request.getStatus() != null)
             vehicle.setStatus(VehicleStatus.valueOf(request.getStatus().toUpperCase()));
-        if (request.getPrice() != null) vehicle.setPrice(request.getPrice());
         if (request.getRangeKm() != null) vehicle.setRangeKm(request.getRangeKm());
 
         return toResponse(vehicleRepository.save(vehicle));
@@ -123,7 +116,6 @@ public class VehicleServiceImpl implements VehicleService {
                 .rangeKm(vehicle.getRangeKm())
                 .seat(vehicle.getSeat())
                 .batteryKwh(vehicle.getBatteryKwh())
-                .price(vehicle.getPrice() != null ? vehicle.getPrice().doubleValue() : null)
                 .modelName(vehicle.getModel() != null ? vehicle.getModel().getName() : null)
                 .dealerId(vehicle.getCurrentDealer() != null ? vehicle.getCurrentDealer().getId() : null)
                 .build();

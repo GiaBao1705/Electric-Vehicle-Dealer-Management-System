@@ -12,7 +12,7 @@ import java.util.UUID;
 public interface InventoryRepository extends JpaRepository<Inventory, UUID> {
     List<Inventory> findByDealerId(UUID dealerId);
 
-    Optional<Inventory> findByDealerIdAndVehiclesId(UUID dealerId, UUID vehicleId);
+    Optional<Inventory> findByDealerIdAndModelsId(UUID dealerId, UUID modelId);
 
-    List<Inventory> findByVehiclesId(UUID vehicleId);
+    List<Inventory> findByModelsId(UUID modelId);
 }

@@ -10,17 +10,15 @@ public class InventoryMapper {
         return InventoryResponse.builder()
                 .id(inventory.getId())
                 .name(inventory.getName())
-                .quantity(inventory.getQuantity())
-                .minLevel(inventory.getMinLevel())
-                .maxLevel(inventory.getMaxLevel())
-                .dealerId(inventory.getDealer() != null ? inventory.getDealer().getId() : null)
-                .dealerName(inventory.getDealer() != null ? inventory.getDealer().getName() : null)
-                .vehicleId(inventory.getVehicles() != null ? inventory.getVehicles().getId() : null)
-                .vehicleVin(inventory.getVehicles() != null ? inventory.getVehicles().getVin() : null)
-                .vehicleCode(inventory.getVehicles() != null ? inventory.getVehicles().getCode() : null)
+                .qtyOnHand(inventory.getQtyOnHand())
+                .qtyReserved(inventory.getQtyReserved())
+                .qtyIncoming(inventory.getQtyIncoming())
+                .available(inventory.available())
+                .vehicleModelId(inventory.getModels() != null ? inventory.getModels().getId() : null)
+                .vehicleModelName(inventory.getModels() != null ? inventory.getModels().getName() : null)
                 .createdAt(inventory.getCreatedAt() != null ? inventory.getCreatedAt().toLocalDateTime() : null)
-                .updatedAt(inventory.getLastModifiedAt() != null ? inventory.getLastModifiedAt().toLocalDateTime() : null)
+                .updatedAt(
+                        inventory.getLastModifiedAt() != null ? inventory.getLastModifiedAt().toLocalDateTime() : null)
                 .build();
     }
 }
-

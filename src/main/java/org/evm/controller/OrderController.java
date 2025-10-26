@@ -67,6 +67,22 @@ public class OrderController {
         return Responses.ok(result, "Order updated successfully");
     }
 
+//    @PutMapping("/{id}/cancel")
+//    @PreAuthorize("hasAnyRole(@roles.Admin, @roles.DealerManager, @roles.DealerStaff)")
+//    @Operation(summary = "Cancel order", description = "Cancel an order. Requires ADMIN, DEALER_MANAGER, or DEALER_STAFF role.")
+//    public ResponseEntity<ApiResponse<OrderResponse>> cancelOrder(@PathVariable UUID id) {
+//        var result = orderService.cancel(id);
+//        return Responses.ok(result, "Order cancelled successfully");
+//    }
+
+//    @DeleteMapping("/items/{orderItemId}")
+//    @PreAuthorize("hasAnyRole(@roles.Admin, @roles.DealerManager, @roles.DealerStaff)")
+//    @Operation(summary = "Cancel all orders for dealer", description = "Cancel all orders for a specific dealer. Requires ADMIN, DEALER_MANAGER, or DEALER_STAFF role.")
+//    public ResponseEntity<ApiResponse<Void>> cancelAllOrdersForDealer(@PathVariable UUID orderItemId) {
+//        orderService.cancelAllForDealer(orderItemId);
+//        return Responses.ok(null, "All orders for dealer cancelled successfully");
+//    }
+
     @DeleteMapping("/{id}")
     @PreAuthorize("hasAnyRole(@roles.Admin, @roles.DealerManager)")
     @Operation(summary = "Delete order", description = "Delete an order (only PENDING or CANCELLED). Requires ADMIN or DEALER_MANAGER role.")

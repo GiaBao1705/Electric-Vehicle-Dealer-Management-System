@@ -8,6 +8,8 @@ import lombok.NoArgsConstructor;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
+
 @Data
 @Builder
 @NoArgsConstructor
@@ -15,15 +17,16 @@ import java.util.UUID;
 public class InventoryResponse {
     private UUID id;
     private String name;
-    private Integer quantity;
-    private Integer minLevel;
-    private Integer maxLevel;
+    private Integer qtyOnHand;
+    private Integer qtyReserved;
+    private Integer qtyIncoming;
+    private Integer available;
     private UUID dealerId;
     private String dealerName;
-    private UUID vehicleId;
-    private String vehicleVin;
-    private String vehicleCode;
+    private UUID vehicleModelId;
+    private String vehicleModelName;
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private LocalDateTime createdAt;
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private LocalDateTime updatedAt;
 }
-
