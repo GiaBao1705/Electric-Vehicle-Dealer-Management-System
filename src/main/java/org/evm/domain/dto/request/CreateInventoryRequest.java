@@ -23,16 +23,9 @@ public class CreateInventoryRequest {
     @Min(0)
     private Integer quantity;
 
-    @Min(0)
-    private Integer minLevel;
-
-    @Min(0)
-    private Integer maxLevel;
-
     @NotNull
     private UUID dealerId;
 
     @NotNull
-    private UUID vehicleId;
+    private UUID modelId;
 }
-

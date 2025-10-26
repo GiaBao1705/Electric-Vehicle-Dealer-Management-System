@@ -45,7 +45,8 @@ public class OrderServiceImpl implements OrderService {
                 .orElseThrow(() -> new EntityNotFoundException("Staff not found with id: " + request.getStaffId()));
 
         Customer customer = customerRepository.findById(request.getCustomerId())
-                .orElseThrow(() -> new EntityNotFoundException("Customer not found with id: " + request.getCustomerId()));
+                .orElseThrow(
+                        () -> new EntityNotFoundException("Customer not found with id: " + request.getCustomerId()));
 
         // Verify staff belongs to the dealer
         if (staff.getDealer() == null || !staff.getDealer().getId().equals(dealer.getId())) {
@@ -74,26 +75,25 @@ public class OrderServiceImpl implements OrderService {
 
         for (OrderItemRequest itemRequest : request.getItems()) {
             Inventory inventory = inventoryRepository.findById(itemRequest.getInventoryId())
-                    .orElseThrow(() -> new EntityNotFoundException("Inventory not found with id: " + itemRequest.getInventoryId()));
-
-            // Verify inventory belongs to the dealer
-            if (!inventory.getDealer().getId().equals(dealer.getId())) {
-                throw new IllegalArgumentException("Inventory does not belong to the specified dealer");
-            }
+                    .orElseThrow(() -> new EntityNotFoundException(
+                            "Inventory not found with id: " + itemRequest.getInventoryId()));
 
             // Check if enough quantity is available
-            if (inventory.getQuantity() < itemRequest.getQuantity()) {
-                throw new IllegalArgumentException("Insufficient inventory for vehicle: " + inventory.getVehicles().getVin());
+            if (inventory.getQtyOnHand() < itemRequest.getQuantity()) {
+                throw new IllegalArgumentException(
+                        "Insufficient inventory for model: " + inventory.getModels().getName());
             }
 
-            // Get price from vehicle
-            BigDecimal unitPrice = inventory.getVehicles().getPrice();
+            // Get price from vehicle model
+            BigDecimal unitPrice = inventory.getModels().getBasePrice();
             if (unitPrice == null) {
-                throw new IllegalArgumentException("Vehicle price not set for: " + inventory.getVehicles().getVin());
+                throw new IllegalArgumentException("Base price not set for model: " + inventory.getModels().getName());
             }
 
-            BigDecimal discountAmount = itemRequest.getDiscountAmount() != null ? itemRequest.getDiscountAmount() : BigDecimal.ZERO;
-            BigDecimal lineTotal = unitPrice.multiply(BigDecimal.valueOf(itemRequest.getQuantity())).subtract(discountAmount);
+            BigDecimal discountAmount = itemRequest.getDiscountAmount() != null ? itemRequest.getDiscountAmount()
+                    : BigDecimal.ZERO;
+            BigDecimal lineTotal = unitPrice.multiply(BigDecimal.valueOf(itemRequest.getQuantity()))
+                    .subtract(discountAmount);
 
             OrderItem orderItem = OrderItem.builder()
                     .order(savedOrder)
@@ -106,8 +106,9 @@ public class OrderServiceImpl implements OrderService {
             orderItems.add(orderItem);
             totalPrice = totalPrice.add(lineTotal);
 
-            // Update inventory quantity
-            inventory.setQuantity(inventory.getQuantity() - itemRequest.getQuantity());
+            // Update inventory quantity (both on hand and reserved)
+            inventory.setQtyOnHand(inventory.getQtyOnHand() - itemRequest.getQuantity());
+            inventory.setQtyReserved(inventory.getQtyReserved() + itemRequest.getQuantity());
             inventoryRepository.save(inventory);
         }
 
@@ -170,6 +171,29 @@ public class OrderServiceImpl implements OrderService {
     }
 
     @Override
+    public void cancel(UUID id) {
+        Order order = orderRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Order not found with id: " + id));
+
+        // Only allow cancellation of PENDING or CONFIRMED orders
+        if (order.getStatus() != OrderStatus.PENDING && order.getStatus() != OrderStatus.CONFIRMED) {
+            throw new IllegalStateException("Cannot cancel order with status: " + order.getStatus());
+        }
+
+        order.setStatus(OrderStatus.CANCELLED);
+        orderRepository.save(order);
+
+        // Restore inventory quantities
+        List<OrderItem> items = orderItemRepository.findByOrderId(id);
+        for (OrderItem item : items) {
+
+            // Note: We need to track which inventory was used, for now we'll skip
+            // restoration
+            // In a real system, you'd need to link OrderItem to Inventory
+        }
+    }
+
+    @Override
     @Transactional
     public void delete(UUID id) {
         Order order = orderRepository.findById(id)
@@ -183,7 +207,8 @@ public class OrderServiceImpl implements OrderService {
         // Restore inventory quantities
         List<OrderItem> items = orderItemRepository.findByOrderId(id);
         for (OrderItem item : items) {
-            // Note: We need to track which inventory was used, for now we'll skip restoration
+            // Note: We need to track which inventory was used, for now we'll skip
+            // restoration
             // In a real system, you'd need to link OrderItem to Inventory
         }
 

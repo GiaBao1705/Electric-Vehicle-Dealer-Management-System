@@ -18,5 +18,7 @@ public interface OrderService {
 
     OrderResponse update(UUID id, UpdateOrderRequest request);
 
+    void cancel(UUID id);
+
     void delete(UUID id);
 }

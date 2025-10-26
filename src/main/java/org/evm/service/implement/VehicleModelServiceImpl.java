@@ -38,7 +38,6 @@ public class VehicleModelServiceImpl implements VehicleModelService {
                 .name(request.getName())
                 .year(request.getYear())
                 .horsepower(request.getHorsepower())
-                .version(request.getVersion())
                 .rangeKm(request.getRangeKm())
                 .batteryCapacity(request.getBatteryCapacity())
                 .description(request.getDescription())
@@ -77,8 +76,6 @@ public class VehicleModelServiceImpl implements VehicleModelService {
             model.setYear(request.getYear());
         if (request.getHorsepower() != 0)
             model.setHorsepower(request.getHorsepower());
-        if (request.getVersion() != null)
-            model.setVersion(request.getVersion());
         if (request.getRangeKm() != null)
             model.setRangeKm(request.getRangeKm());
         if (request.getBatteryCapacity() != null)
@@ -114,7 +111,6 @@ public class VehicleModelServiceImpl implements VehicleModelService {
                 .name(model.getName())
                 .year(model.getYear())
                 .horsepower(model.getHorsepower())
-                .version(model.getVersion())
                 .rangeKm(model.getRangeKm())
                 .batteryCapacity(model.getBatteryCapacity())
                 .description(model.getDescription())

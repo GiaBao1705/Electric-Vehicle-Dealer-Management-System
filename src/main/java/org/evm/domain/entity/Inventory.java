@@ -15,20 +15,19 @@ public class Inventory extends BaseUUIDEntity {
     private String name;
 
     @Column(nullable = false)
-    private int quantity;
+    private int qtyOnHand;
 
-    private int minLevel;
-    private int maxLevel;
+    @Column(nullable = false)
+    private int qtyReserved;
+
+    @Column(nullable = false)
+    private int qtyIncoming;
+
+    public int available() {
+        return qtyOnHand - qtyReserved;
+    }
 
     @ManyToOne
-    @JoinColumn(name = ("dealer_id"))
-    private Dealer dealer;
-
-    @ManyToOne
-    @JoinColumn(name = ("vehicle_id"))
-    private Vehicle vehicles;
-
-//    @ManyToOne
-//    @JoinColumn(name = "vehicle_model_id")
-//    private VehicleModel vehicles;
+    @JoinColumn(name = ("model_id"))
+    private VehicleModel models;
 }
