@@ -20,6 +20,7 @@ public class Customer extends BaseUUIDEntity {
     private String fullName;
 
     private String email;
+    @Column(nullable = false)
     private String phone;
     private String address;
     private LocalDateTime dob;
