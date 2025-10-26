@@ -56,12 +56,12 @@ public class AccountController {
         return Responses.ok(result, "Accounts retrieved successfully");
     }
 
-    @PutMapping()
+    @PutMapping("{id}")
     @Operation(
             summary = "Update account by ID"
     )
-    public ResponseEntity<ApiResponse<Void>> updateAccount(@RequestBody UpdateAccountRequest updateAccountResponse) {
-        accountService.updateAccount(updateAccountResponse);
+    public ResponseEntity<ApiResponse<Void>> updateAccount(@PathVariable UUID id, @RequestBody UpdateAccountRequest updateAccountResponse) {
+        accountService.updateAccount(id, updateAccountResponse);
         return Responses.ok(null, "Account updated successfully");
     }
 

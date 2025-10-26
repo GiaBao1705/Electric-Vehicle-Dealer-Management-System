@@ -1,12 +1,10 @@
 package org.evm.service.implement;
 
 import jakarta.persistence.EntityNotFoundException;
-import org.evm.domain.dto.AccountDto;
 import org.evm.domain.dto.request.RegisterAccountRequest;
 import org.evm.domain.dto.request.UpdateAccountRequest;
 import org.evm.domain.dto.response.AccountResponse;
 import org.evm.domain.entity.Account;
-import org.evm.exception.ValidationException;
 import org.evm.exception.BaseException;
 import org.evm.mapper.AccountMapper;
 import org.evm.repository.AccountRepository;
@@ -45,7 +43,12 @@ public class AccountServiceImpl implements AccountService {
         var accounts = accountRepository.findAll();
         List<AccountResponse> accountDtos = new ArrayList<>();
         for (Account account : accounts) {
-            accountDtos.add(AccountMapper.mapToAccountDto(account));
+            // Skip accounts with admin role
+            boolean isAdmin = account.getAccountRoles().stream()
+                    .anyMatch(accountRole -> "ADMIN".equalsIgnoreCase(accountRole.getRole().getCode()));
+            if (!isAdmin) {
+                accountDtos.add(AccountMapper.mapToAccountDto(account));
+            }
         }
         return accountDtos;
     }
@@ -58,26 +61,18 @@ public class AccountServiceImpl implements AccountService {
     }
 
     @Override
-    public void updateAccount(UpdateAccountRequest accountDto) {
-        //region ON-GOING
-        for (var field : accountDto.getClass().getDeclaredFields()) {
-            field.setAccessible(true);
-            try {
-                if (field.get(accountDto) == null) {
-                    throw new ValidationException("Field " + field.getName() + " is null");
-                }
-            } catch (IllegalAccessException e) {
-                throw new RuntimeException(e);
-            }
+    public void updateAccount(UUID id, UpdateAccountRequest accountDto) {
+        var account = accountRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Account not found with id: " + id));
+
+        // Update fields if provided
+        if (accountDto.getUsername() != null) {
+            account.setUsername(accountDto.getUsername());
         }
-        //endregion
-        var account = accountRepository.findById(accountDto.getId())
-                .orElseThrow(() -> new EntityNotFoundException("Account not found with id: " + accountDto.getId()));
-//        try {
-            var updateAccountObj = accountRepository.save(account);
-//            return AccountMapper.mapToAccountDto(updateAccountObj);
-//        } catch (RuntimeException e) {
-//            throw new RuntimeException(e.getMessage());
-//        }
+        if (accountDto.getPhoneNumber() != null) {
+            account.setPhoneNumber(accountDto.getPhoneNumber());
+        }
+
+        accountRepository.save(account);
     }
 }

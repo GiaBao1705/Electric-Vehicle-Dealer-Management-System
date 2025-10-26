@@ -1,6 +1,5 @@
 package org.evm.service;
 
-import org.evm.domain.dto.AccountDto;
 import org.evm.domain.dto.request.UpdateAccountRequest;
 import org.evm.domain.dto.response.AccountResponse;
 import org.evm.domain.dto.request.RegisterAccountRequest;
@@ -15,5 +14,5 @@ public interface AccountService {
 
     AccountResponse createAccount(RegisterAccountRequest request);
 
-    void updateAccount(UpdateAccountRequest accountDto);
+    void updateAccount(UUID id, UpdateAccountRequest accountDto);
 }
