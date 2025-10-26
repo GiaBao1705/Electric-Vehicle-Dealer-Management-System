@@ -186,7 +186,7 @@ public class VehicleServiceImpl implements VehicleService {
                 .and(VehicleSpecification.vinContains(request.getVinContains()))
                 .and(VehicleSpecification.hasMinRangeKm(request.getMinRangeKm()))
                 .and(VehicleSpecification.hasDealerId(request.getDealerId()))
-                .and(VehicleSpecification.hasStatusIn(request.getStatuses()))
+                // .and(VehicleSpecification.hasStatusIn(request.getStatuses()))
                 .and(VehicleSpecification.hasManufacturerName(request.getManufacturerName()));
 
         // Execute query
