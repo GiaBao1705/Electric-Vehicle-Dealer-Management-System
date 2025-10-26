@@ -86,11 +86,6 @@ public class OrderServiceImpl implements OrderService {
                 throw new IllegalArgumentException("Insufficient inventory for vehicle: " + inventory.getVehicles().getVin());
             }
 
-            // Get price from vehicle
-            BigDecimal unitPrice = inventory.getVehicles().getPrice();
-            if (unitPrice == null) {
-                throw new IllegalArgumentException("Vehicle price not set for: " + inventory.getVehicles().getVin());
-            }
 
             BigDecimal discountAmount = itemRequest.getDiscountAmount() != null ? itemRequest.getDiscountAmount() : BigDecimal.ZERO;
             BigDecimal lineTotal = unitPrice.multiply(BigDecimal.valueOf(itemRequest.getQuantity())).subtract(discountAmount);
