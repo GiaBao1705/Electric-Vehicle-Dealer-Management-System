@@ -11,6 +11,7 @@ import org.evm.domain.dto.response.VehicleResponse2;
 import org.evm.lib.api.ApiResponse;
 import org.evm.lib.api.Responses;
 import org.evm.service.VehicleService;
+import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
@@ -76,15 +77,14 @@ public class VehicleController {
         return Responses.noContent("Vehicle deleted successfully");
     }
 
-    @PostMapping("/search")
+    @GetMapping("/search")
     @PreAuthorize("isAuthenticated()")
     @Operation(summary = "Dynamic search vehicles", description = "Search vehicles with multiple optional filters using Specification API. "
-            +
-            "All fields are optional - only non-null fields will be used for filtering.")
+            + "All fields are optional - only non-null fields will be used for filtering. "
+            + "For 'statuses' parameter, you can pass multiple values like: ?statuses=IN_STOCK&statuses=ALLOCATED")
     public ResponseEntity<ApiResponse<List<VehicleResponse>>> searchVehicles(
-            @RequestBody VehicleSearchRequest searchRequest) {
+            @ParameterObject VehicleSearchRequest searchRequest) {
         List<VehicleResponse> results = vehicleService.searchVehicles(searchRequest);
         return Responses.ok(results, "Vehicles found: " + results.size());
     }
-
 }

@@ -29,9 +29,8 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
     @Override
     protected void doFilterInternal(@NonNull HttpServletRequest request,
-                                    @NonNull HttpServletResponse response,
-                                    @NonNull FilterChain filterChain) throws ServletException, IOException {
-        String path = request.getRequestURI();
+            @NonNull HttpServletResponse response,
+            @NonNull FilterChain filterChain) throws ServletException, IOException {
         String accessToken = TokenUtils.getTokenFromHeader(request);
         var accountClaims = jwtService.getAccountClaimsFromJwt(accessToken, JwtTokenType.ACCESS_TOKEN);
         if (accountClaims.isPresent()) {
@@ -42,8 +41,6 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                     userDetails, null, userDetails.getAuthorities());
             authenticationToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
             SecurityContextHolder.getContext().setAuthentication(authenticationToken);
-        } else {
-            log.debug("[JWT] Token invalid or expired for path {}", path);
         }
         filterChain.doFilter(request, response);
     }
