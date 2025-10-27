@@ -11,7 +11,6 @@ import java.util.UUID;
 @Data
 public class CreateVehicleRequest {
     private String vin;
-    private String code;
     private VehicleColor color;
     private VehicleVersion version;
     private OffsetDateTime mfgDate;
