@@ -42,14 +42,36 @@ public class VehicleServiceImpl implements VehicleService {
         VehicleModel model = vehicleModelRepository.findById(request.getModelId())
                 .orElseThrow(() -> new RuntimeException("VehicleModel not found"));
 
+        long count = vehicleRepository.countByModel_IdAndColorAndVersion(
+                model.getId(),
+                request.getColor(),
+                request.getVersion()
+        );
+        long nextNumber = count + 1;
+
+        String modelCode = model.getName()
+                .substring(0, Math.min(model.getName().length(), 3))
+                .toUpperCase();
+
+        String code = String.format(
+                "%s-%s-%s-%03d",
+                modelCode,
+                request.getColor().name(),
+                request.getVersion().name(),
+                nextNumber
+        );
+
+
         Vehicle vehicle = Vehicle.builder()
                 .vin(request.getVin())
+                .code(code)
                 .mfgDate(request.getMfgDate())
                 .batteryKwh(request.getBatteryKwh())
                 .rangeKm(request.getRangeKm())
                 .seat(request.getSeat())
                 .baseWarrantyMonths(request.getBaseWarrantyMonths())
-                .color(VehicleColor.valueOf(request.getColor().toUpperCase()))
+                .color(request.getColor())
+                .version(request.getVersion())
                 .model(model)
                 .status(VehicleStatus.IN_FACTORY)
                 .build();

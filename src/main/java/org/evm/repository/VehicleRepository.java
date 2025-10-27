@@ -1,6 +1,8 @@
 package org.evm.repository;
 
+import org.evm.domain.constant.VehicleColor;
 import org.evm.domain.constant.VehicleStatus;
+import org.evm.domain.constant.VehicleVersion;
 import org.evm.domain.dto.response.VehicleResponse2;
 import org.evm.domain.entity.Vehicle;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -29,4 +31,7 @@ public interface VehicleRepository extends JpaRepository<Vehicle, UUID>, JpaSpec
             "GROUP BY v.model.id, v.model.name, v.color, v.version")
     List<VehicleResponse2> getVehicleCountsByModelIdAndStatus(@Param("modelId") UUID modelId,
             @Param("status") VehicleStatus status);
+
+    long countByModel_IdAndColorAndVersion(UUID modelId, VehicleColor color, VehicleVersion version);
+
 }

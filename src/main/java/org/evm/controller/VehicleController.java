@@ -28,10 +28,11 @@ public class VehicleController {
 
     private final VehicleService vehicleService;
 
-    @PostMapping
-    @Operation(summary = "Create vehicle")
+    @PostMapping(consumes = {"multipart/form-data"})
+    @Operation(summary = "Create vehicle (multipart, enum visible in Swagger)")
     public ResponseEntity<ApiResponse<VehicleResponse>> createVehicle(
-            @RequestBody CreateVehicleRequest request) {
+            @ModelAttribute CreateVehicleRequest request
+    ) {
         return Responses.ok(vehicleService.createVehicle(request), "Vehicle created successfully");
     }
 
