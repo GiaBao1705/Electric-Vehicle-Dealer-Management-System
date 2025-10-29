@@ -77,9 +77,9 @@ public class InventoryServiceImpl implements InventoryService {
         Inventory inventory = inventoryRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Inventory not found with id: " + id));
 
-//        if (request.getName() != null) {
-//            inventory.setName(request.getName());
-//        }
+        if (request.getName() != null) {
+            inventory.setName(request.getName());
+        }
         if (request.getQuantity() != null) {
             inventory.setQtyOnHand(request.getQuantity());
         }
