@@ -47,6 +47,13 @@ public class InventoryController {
         return Responses.ok(result, "Inventory retrieved successfully");
     }
 
+    @GetMapping("/model/{modelId}/quantity")
+    @Operation(summary = "Get total quantity in inventory by model ID")
+    public ResponseEntity<ApiResponse<Long>> getQuantityByModel(@PathVariable UUID modelId) {
+        Long quantity = inventoryService.getQuantityByModelId(modelId);
+        return Responses.ok(quantity, "Inventory quantity retrieved successfully");
+    }
+
 
     @PutMapping("/{id}")
     @PreAuthorize("hasAnyRole(@roles.Admin, @roles.EvmStaff)")

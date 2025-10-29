@@ -17,4 +17,7 @@ public interface InventoryService {
     InventoryResponse update(UUID id, UpdateInventoryRequest request);
 
     void delete(UUID id);
+
+    Long getQuantityByModelId(UUID modelId);
+
 }

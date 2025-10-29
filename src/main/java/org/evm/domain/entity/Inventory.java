@@ -12,7 +12,7 @@ import lombok.*;
 @Builder
 public class Inventory extends BaseUUIDEntity {
 
-//    private String name;
+    private String name;
 
     @Column(nullable = false)
     private int qtyOnHand;
@@ -23,6 +23,9 @@ public class Inventory extends BaseUUIDEntity {
     @Column(nullable = false)
     private int qtyIncoming;
 
+    @Column(nullable = false)
+    private int quantity;
+
     public int available() {
         return qtyOnHand - qtyReserved;
     }
@@ -30,4 +33,8 @@ public class Inventory extends BaseUUIDEntity {
     @ManyToOne
     @JoinColumn(name = ("model_id"))
     private VehicleModel models;
+
+    @ManyToOne
+    @JoinColumn(name = "dealer_id")
+    private Dealer dealer;
 }
