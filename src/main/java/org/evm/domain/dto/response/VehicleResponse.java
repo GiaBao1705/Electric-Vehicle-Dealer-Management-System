@@ -3,6 +3,7 @@ package org.evm.domain.dto.response;
 import lombok.Builder;
 import lombok.Data;
 import org.evm.domain.constant.VehicleColor;
+import org.evm.domain.constant.VehicleVersion;
 
 import java.math.BigDecimal;
 import java.util.UUID;
@@ -18,7 +19,7 @@ public class VehicleResponse {
     private Integer rangeKm;
     private Integer seat;
     private BigDecimal batteryKwh;
-    private Double price;
+    private VehicleVersion version;
     private String modelName;
     private String manufacturerName;
     private UUID dealerId;

@@ -113,10 +113,10 @@ public class VehicleServiceImpl implements VehicleService {
                 .orElseThrow(() -> new RuntimeException("Vehicle not found with id: " + request.getId()));
 
         if (request.getColor() != null) {
-            vehicle.setColor(VehicleColor.valueOf(request.getColor().toUpperCase()));
+            vehicle.setColor(VehicleColor.valueOf(request.getColor().name().toUpperCase()));
         }
         if (request.getStatus() != null)
-            vehicle.setStatus(VehicleStatus.valueOf(request.getStatus().toUpperCase()));
+            vehicle.setStatus(VehicleStatus.valueOf(request.getStatus().name().toUpperCase()));
         if (request.getRangeKm() != null)
             vehicle.setRangeKm(request.getRangeKm());
 

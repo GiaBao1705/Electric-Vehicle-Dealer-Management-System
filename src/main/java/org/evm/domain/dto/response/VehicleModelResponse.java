@@ -2,6 +2,9 @@ package org.evm.domain.dto.response;
 
 import lombok.Builder;
 import lombok.Data;
+import org.evm.domain.constant.VehicleVersion;
+
+import java.math.BigDecimal;
 import java.util.UUID;
 
 @Data
@@ -9,9 +12,9 @@ import java.util.UUID;
 public class VehicleModelResponse {
     private UUID id;
     private String name;
+    private BigDecimal basePrice;
     private int year;
     private int horsepower;
-    private String version;
     private Integer rangeKm;
     private Double batteryCapacity;
     private String description;
