@@ -35,24 +35,38 @@ public class InventoryServiceImpl implements InventoryService {
         // Check if inventory already exists for this dealer and vehicle model
 
 
-//        Dealer dealer = dealerRepository.findById(request.getDealerId())
-//                .orElseThrow(() -> new EntityNotFoundException("Dealer not found with id: " + request.getDealerId()));
+        Dealer dealer = dealerRepository.findById(request.getDealerId())
+                .orElseThrow(() -> new EntityNotFoundException("Dealer not found with id: " + request.getDealerId()));
 
         VehicleModel model = vehicleModelRepository.findById(request.getModelId())
                 .orElseThrow(
                         () -> new EntityNotFoundException("Vehicle model not found with id: " + request.getModelId()));
 
-        Inventory inventory = Inventory.builder()
-//                .name(dealer.getName())
-                .qtyOnHand(request.getQuantity())
-                .qtyReserved(0)
-                .qtyIncoming(0)
-                .quantity(request.getQuantity())
-//                .dealer(dealer)
-                .models(model)
-                .build();
+        Inventory existing = inventoryRepository.findByDealerId(dealer.getId())
+                .orElse(null);
+
+        Inventory inventory;
+        if (existing != null) {
+
+            existing.setQtyOnHand(existing.getQtyOnHand() + request.getQuantity());
+            existing.setQuantity(existing.getQuantity() + request.getQuantity());
+            inventory = existing;
+        } else {
+
+            inventory = Inventory.builder()
+                    .name(dealer.getName())
+                    .qtyOnHand(request.getQuantity())
+                    .qtyReserved(0)
+                    .qtyIncoming(0)
+                    .quantity(request.getQuantity())
+                    .dealer(dealer)
+                    .models(model)
+                    .build();
+        }
+
 
         Inventory saved = inventoryRepository.save(inventory);
+
         return InventoryMapper.toDto(saved);
     }
 

@@ -16,7 +16,7 @@ import java.util.UUID;
 @AllArgsConstructor
 public class CreateInventoryRequest {
 
-    @Null
+    @NotNull
     private UUID dealerId;
 
     @NotNull

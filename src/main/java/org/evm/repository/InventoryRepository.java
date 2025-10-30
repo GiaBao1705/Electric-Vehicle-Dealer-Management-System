@@ -22,4 +22,6 @@ public interface InventoryRepository extends JpaRepository<Inventory, UUID> {
 """)
     Long findQuantityByModelId(@Param("modelId") UUID modelId);
 
+    Optional<Inventory> findByDealerId(UUID dealerId);
+
 }
