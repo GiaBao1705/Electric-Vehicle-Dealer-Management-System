@@ -32,6 +32,7 @@ public class VehicleServiceImpl implements VehicleService {
     private final VehicleModelRepository vehicleModelRepository;
     private final ManufacturerRepository manufacturerRepository;
 
+
     @Override
     @Transactional
     public VehicleResponse createVehicle(CreateVehicleRequest request) {

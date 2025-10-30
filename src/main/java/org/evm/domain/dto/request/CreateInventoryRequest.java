@@ -2,6 +2,7 @@ package org.evm.domain.dto.request;
 
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Null;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -15,7 +16,7 @@ import java.util.UUID;
 @AllArgsConstructor
 public class CreateInventoryRequest {
 
-    @NotNull
+    @Null
     private UUID dealerId;
 
     @NotNull

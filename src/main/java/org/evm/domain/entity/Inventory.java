@@ -35,6 +35,6 @@ public class Inventory extends BaseUUIDEntity {
     private VehicleModel models;
 
     @ManyToOne
-    @JoinColumn(name = "dealer_id")
+    @JoinColumn(name = "dealer_id", nullable = true)
     private Dealer dealer;
 }

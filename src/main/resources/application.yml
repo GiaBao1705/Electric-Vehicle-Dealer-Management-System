@@ -77,3 +77,8 @@ logging:
     level:
         org.springframework.retry: DEBUG
         org.evm.security.JwtAuthenticationFilter: DEBUG
+
+cloudinary:
+    cloud-name: ${CLOUDINARY_CLOUD_NAME:dqlhjgisk}
+    api-key: ${CLOUDINARY_API_KEY:853535456835647}
+    api-secret: ${CLOUDINARY_API_SECRET:Dk8pNs6X9XXjqb3BbIOVd-y0U2Q}

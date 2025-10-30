@@ -41,4 +41,8 @@ public class VehicleModel extends BaseUUIDEntity {
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     @JoinColumn(name = ("manufacturer_id"), nullable = false)
     private Manufacturer manufacturer;
+
+    @Column(name = "image_url")
+    private String imageUrl;
+
 }

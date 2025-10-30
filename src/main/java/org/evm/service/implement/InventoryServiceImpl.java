@@ -35,20 +35,20 @@ public class InventoryServiceImpl implements InventoryService {
         // Check if inventory already exists for this dealer and vehicle model
 
 
-        Dealer dealer = dealerRepository.findById(request.getDealerId())
-                .orElseThrow(() -> new EntityNotFoundException("Dealer not found with id: " + request.getDealerId()));
+//        Dealer dealer = dealerRepository.findById(request.getDealerId())
+//                .orElseThrow(() -> new EntityNotFoundException("Dealer not found with id: " + request.getDealerId()));
 
         VehicleModel model = vehicleModelRepository.findById(request.getModelId())
                 .orElseThrow(
                         () -> new EntityNotFoundException("Vehicle model not found with id: " + request.getModelId()));
 
         Inventory inventory = Inventory.builder()
-                .name(dealer.getName())
+//                .name(dealer.getName())
                 .qtyOnHand(request.getQuantity())
                 .qtyReserved(0)
                 .qtyIncoming(0)
                 .quantity(request.getQuantity())
-                .dealer(dealer)
+//                .dealer(dealer)
                 .models(model)
                 .build();
 
