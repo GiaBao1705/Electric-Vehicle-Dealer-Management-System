@@ -105,6 +105,7 @@ public class VehicleModelServiceImpl implements VehicleModelService {
     private VehicleModelResponse toResponse(VehicleModel model) {
         return VehicleModelResponse.builder()
                 .id(model.getId())
+                .basePrice((model.getBasePrice()))
                 .name(model.getName())
                 .year(model.getYear())
                 .horsepower(model.getHorsepower())
