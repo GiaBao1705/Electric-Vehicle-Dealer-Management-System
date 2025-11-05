@@ -75,6 +75,8 @@ public class VehicleModelServiceImpl implements VehicleModelService {
             model.setName(request.getName());
         if (request.getYear() != 0)
             model.setYear(request.getYear());
+        if (request.getBasePrice() != null )
+            model.setBasePrice(request.getBasePrice());
         if (request.getHorsepower() != 0)
             model.setHorsepower(request.getHorsepower());
         if (request.getRangeKm() != null)
