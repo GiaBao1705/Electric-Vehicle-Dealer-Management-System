@@ -16,13 +16,17 @@ import org.evm.repository.VehicleRepository;
 import org.evm.service.VehicleService;
 import org.evm.specification.VehicleSpecification;
 import org.evm.util.GenarateVehicleCodeUtils;
+import org.springframework.data.domain.Page;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.evm.domain.constant.VehicleColor;
 import org.evm.domain.constant.VehicleVersion;
 
+import java.awt.print.Pageable;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 @Service
@@ -206,5 +210,34 @@ public class VehicleServiceImpl implements VehicleService {
         return vehicles.stream()
                 .map(this::toResponse)
                 .toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Page<VehicleResponse> listDealerVehicles(UUID dealerId,
+                                                    VehicleStatus status,
+                                                    String q,
+                                                    Pageable pageable) {
+        var page = vehicleRepository.searchAtDealer(dealerId, status, q, pageable);
+        return page.map(this::toResponse);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Map<String, Long> countDealerVehiclesByStatus(UUID dealerId) {
+        var rows = vehicleRepository.countByStatusAtDealer(dealerId);
+
+        Map<String, Long> map = new LinkedHashMap<>();
+        // đảm bảo đủ key cho FE
+        map.put("IN_STOCK", 0L);
+        map.put("RESERVED", 0L);
+        map.put("SOLD", 0L);
+
+        for (Object[] r : rows) {
+            var st = (VehicleStatus) r[0];
+            var count = (Long) r[1];
+            map.put(st.name(), count);
+        }
+        return map;
     }
 }
